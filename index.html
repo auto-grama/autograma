@@ -3742,12 +3742,20 @@ function aplicarSeleccion(){
 // comparación mostraría un auto fuera del presupuesto. Una versión elegida a mano dentro del rango se respeta.
 function versionesDelPresupuesto(){
   if (precioLibre() || !VERS_DATOS) return;
+  const cambios = [];
   CARS.forEach((_, i) => {
     if (!colVisible[i]) return;
     const actual = preciosConDatos(i).find(x => VERSION_COL[i] ? x.v === VERSION_COL[i] : x.ref);
     if (actual && actual.u >= precioMin && actual.u <= precioMax) return;
     const v = versionEnRango(i, precioMin, precioMax);
-    if (v) elegirVersion(i, v.ref ? null : v.v);
+    if (v) cambios.push(elegirVersion(i, v.ref ? null : v.v, { sinRefrescar: true }));
+  });
+  // Todas las columnas primero y una sola pasada de marcas: con 20 columnas eran 20 recálculos de la tabla entera y el clic se trababa.
+  if (cambios.length) Promise.all(cambios).then(() => {
+    marcarReferencia(); applyFilters();
+    if (barrasSeg) aplicarBarras(); else renderDiferencias();
+    if (!document.getElementById('rankingView').hidden) renderRanking();
+    urlGuardar();
   });
 }
 function actualizarResumen(){

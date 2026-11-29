@@ -63,17 +63,23 @@ test.describe('link compartible', () => {
 test.describe('presupuesto', () => {
   test('el tope deja solo los autos que entran, y los sin precio según el tilde', async ({ page }) => {
     await abrir(page);
-    // PRECIO_CMP: el precio en dólares o la lista en pesos pasada a dólares al BNA (issue #60).
-    const precios = await page.evaluate(() => PRECIO_CMP);
+    // PRECIO_CMP: el precio en dólares o la lista en pesos pasada a dólares al BNA (issue #60). Desde la etapa 4 (#224) un modelo
+    // también entra por una versión con su equipamiento cargado, y al comparar su columna muestra esa versión.
     await page.click('#openModalBtn');
     await page.locator('#precioMaxIn').fill('30000');
-    const entran = precios.filter(p => p != null && p <= 30000).length;
-    const sinPrecio = precios.filter(p => p == null).length;
+    await page.waitForFunction(() => VERS_DATOS);
+    const { entran, sinPrecio } = await page.evaluate(() => ({
+      entran: CARS.filter((c, i) => preciosConDatos(i).some(x => x.u <= 30000)).length,
+      sinPrecio: CARS.filter((c, i) => !preciosConDatos(i).length).length }));
     await expect(page.locator('#compareCount')).toHaveText(String(entran + sinPrecio));
     await page.locator('#precioSinDato').uncheck();
     await expect(page.locator('#compareCount')).toHaveText(String(entran));
     await page.click('#compareBtn');
-    for (const i of await idxVisibles(page)) expect(precios[i]).toBeLessThanOrEqual(30000);
+    // Cada columna muestra una versión que entra en el tope (la de la tabla o la elegida por el presupuesto).
+    await expect.poll(() => page.evaluate(() => CARS.map((c, i) => i).filter(i => colVisible[i]).every(i => {
+      const v = preciosConDatos(i).find(x => VERSION_COL[i] ? x.v === VERSION_COL[i] : x.ref);
+      return v && v.u <= 30000;
+    }))).toBe(true);
   });
 
   test('"Sin límite" vuelve a incluir todo', async ({ page }) => {
