@@ -408,6 +408,11 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   quedaba eran zonas táctiles de menos de 24 px (WCAG 2.5.8): los `.mini-btn` de Ayudame a elegir (18 px), «Similares» de la Tabla (18),
   los autos de Grupos (22) y la vista de «Fotos lado a lado» (19) ahora miden 24 de alto como mínimo. Las flechitas y los mangos del
   presupuesto ya tenían zona ampliada con `::before`/`::after`. `zonas-tactiles.spec.js`.
+  **Cuarta pasada, el mismo día** (revisión a fondo con Impeccable, accesibilidad, crítica de diseño y textos): el nombre de cada auto en el
+  encabezado de la Tabla (`.th-nombre`, 17 a 20 px) recibe el toque en 24 px con un `::before` absoluto, sin cambiar el alto del encabezado
+  ni el `top` de `compactarThead`; «Desde … N versiones» va en `<small>` como los pesos y la fecha (en `<span>` salía más grande que ellos) y
+  sin «·»; «Tamaño a escala» y «Fotos lado a lado» tienen un triángulo que gira al abrir (el `display:flex` del `<summary>` lo había sacado);
+  la bajada de Ayudame a elegir dice «Respondé 5 preguntas y te sugerimos N autos…». `zonas-tactiles.spec.js` y `cuarta-pasada.spec.js`.
 - **Arreglos medidos** (2026-10-10, auditoría con Playwright): la portada decide la vista antes de
   pintar (`arranca-elegir` en el `<head>`: el salto medía 0,56 de CLS); las miniaturas llevan
   `loading="lazy"` (el panel cerrado bajaba 124 fotos, 1,15 MB); en el celular la tabla usa
