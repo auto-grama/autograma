@@ -106,7 +106,7 @@ test('los cuatro tamaños (A a D) van en una sola fila, también en el celular, 
     textos: ls.map(l => l.textContent.trim()) }));
   expect(r.n).toBe(4);
   expect(r.tops.length).toBe(1);
-  expect(r.textos).toEqual(['UrbanoA · Kwid, Mobi', 'ChicoB · 208, Cronos, Yaris Cross', 'MedianoC · Corolla, Territory', 'GrandeD · Song Pro, SW4, Hilux']);
+  expect(r.textos).toEqual(['UrbanoAKwid, Mobi', 'ChicoB208, Cronos, Yaris Cross', 'MedianoCCorolla, Territory', 'GrandeDSong Pro, SW4, Hilux']);
   const anchos = await page.locator('.elegir-ops[data-q="seg"] span').evaluateAll(ss => ss.map(s => [Math.round(s.scrollWidth), Math.round(s.clientWidth)]));
   for (const [sw, cw] of anchos) expect(sw).toBeLessThanOrEqual(cw + 1);
 });
