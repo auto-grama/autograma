@@ -1366,7 +1366,11 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
   .dif-fila{color:var(--ink-2)}
   .dif-mejor{font-weight:700;color:var(--yes)}
   .dif-mas{flex:1 1 100%;min-width:0;margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
-  .dif-mas summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+  .dif-mas summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center;gap:6px}
+  /* Con display:flex el <summary> pierde el triángulo del navegador y no se veía que se abre (cuarta pasada, 2026-11-29). */
+  .dif-mas summary::before{content:"\25B8";display:inline-block;transition:transform .15s}
+  .dif-mas[open] summary::before{transform:rotate(90deg)}
+  @media (prefers-reduced-motion:reduce){.dif-mas summary::before{transition:none}}
   .escala{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:14px 28px;margin:6px 0;max-width:900px}
   .esc-fila{border-bottom:1px solid var(--ink-3);align-self:end}
   .esc-nom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:.8rem}
@@ -1609,10 +1613,14 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
   thead th{font-family:var(--fuente-tabla);font-size:.72rem}
   thead th small{font-size:.7rem;opacity:.7}
   /* La fecha de la lista ya viene en --ink-3: con la opacidad encima quedaba en 2,8:1 (2026-11-21). */
-  thead th small.precio-fecha{opacity:1}
+  thead th small.precio-fecha,thead th small.precio-desde{opacity:1}
   .th-nombre{font-family:var(--fuente-titulo);font-weight:700;font-size:.92rem;line-height:1.05;letter-spacing:.005em;
     text-decoration:none;margin-bottom:2px}
   .th-nombre:hover{text-decoration:underline;text-underline-offset:3px}
+  /* Zona de toque de 24 px como mínimo (WCAG 2.5.8, cuarta pasada del 2026-11-29): el renglón mide 17 a 20 px; el ::before
+     agranda solo la zona que recibe el toque, sin cambiar el alto del encabezado (compactarThead mide las fotos, no esto). */
+  .th-nombre{position:relative}
+  .th-nombre::before{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,24px);transform:translateY(-50%)}
   .car-photo{border-radius:2px}
   tbody td{font-size:.8rem;border-color:var(--line)}
   tbody td.feat{font-family:var(--fuente);font-size:.74rem;font-weight:500;color:var(--ink)}
@@ -6242,11 +6250,12 @@ function pintarDesde(){
   TH_AUTO.forEach((th, i) => {
     const vs = versionesDe(i), sp = th.querySelector('.th-precio');
     if (!vs || !sp) return;
-    const ref = vs.find(x => x.ref), min = vs[0], el = document.createElement('span');
+    // Va en <small>, como los pesos y la fecha: en <span> salía más grande que ellos y peleaba con el precio (cuarta pasada, 2026-11-29).
+    const ref = vs.find(x => x.ref), min = vs[0], el = document.createElement('small');
     el.className = 'precio-desde';
     const masBarata = min.u != null && !min.ref && (ref.u == null || min.u < ref.u);
     el.dataset.tip = (masBarata ? 'La versión más barata es ' + min.n + '. ' : '') + 'El precio de arriba es el de la versión de la tabla, ' + ref.n + '. Las versiones y sus precios están en la ficha del auto.';
-    el.textContent = (masBarata ? 'Desde ' + visiblePrecio(min.p) + ' · ' : '') + vs.length + ' versiones';
+    el.textContent = (masBarata ? 'Desde ' + visiblePrecio(min.p) + ', ' : '') + vs.length + ' versiones';
     sp.appendChild(el);
   });
 }
@@ -7633,7 +7642,7 @@ function pintarElegir(cambio){
   // Es una vista de la página, como Tabla y Ranking (2026-10-09): el título del sitio es el de la
   // página, y acá va el de la sección.
   hoja.innerHTML = '<h2 id="elegirTitulo" class="elegir-titulo">Ayudame a elegir</h2>' +
-    '<p class="ficha-nota">5 preguntas, 3 filtros que se arman solos y te sugerimos ' + elegirN() + ' autos. ' +
+    '<p class="ficha-nota">Respondé 5 preguntas y te sugerimos ' + elegirN() + ' autos. Con tus respuestas se arman solos 3 filtros que podés cambiar. ' +
       '<button type="button" class="mini-btn" id="elegirTabla">Ver la tabla</button> ' +
       '<button type="button" class="mini-btn" id="elegirReiniciar" title="Vuelve todas las respuestas y los filtros a como estaban al entrar">Empezar de nuevo</button></p>' +
     '<div class="elegir-cuerpo"><div class="elegir-preg">' + ELEGIR_PREG.map(q => q.deslizador ? presuHTML(r) : q.interruptor ? '' : q.multi ? elegirMultiHTML(q, r) : '<fieldset role="group" aria-label="' + q.t + '"><div class="elegir-leyenda' + (q.k === 'quien' ? ' quien-leyenda' : '') + '">' + q.t + (q.k === 'quien' ? movilidadBtnHTML(r) : '') + '</div><div class="elegir-ops" data-n="' + q.ops.length + '" data-q="' + q.k + '" style="--n:' + q.ops.length + '">' +
