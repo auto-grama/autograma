@@ -585,8 +585,16 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
 - El piloto (los 25 más vendidos) cargó nombre, precio y las 52 filas de 35 versiones. La **etapa 2** (2026-11-28) sumó el nombre y el
   precio de 198 versiones de otros 83 modelos, **sin equipamiento**: llevan `pend` en `VERSIONES_PRECIO` y no están en `versiones.json`
   (una versión trae las 52 filas o ninguna, nunca algunas). La página muestra «Desde … · N versiones» debajo del precio de cada auto
-  (`pintarDesde`) y la lista de versiones con su precio en la ficha (`versionesFichaHTML`); el selector por versión es la etapa 4.
+  (`pintarDesde`) y la lista de versiones con su precio en la ficha (`versionesFichaHTML`).
   Los precios de versión pueden ser de una lista más nueva que la celda de la tabla (cada uno dice su lista).
+- La **etapa 3** (2026-11-28 y 29) cargó las 52 filas de 190 versiones; siguen `pend` las 3 de Tesla y 8 sin ficha vigente. La columna muestra la
+  versión **más completa**: la fila de precio se llama «Precio de lista (versión más completa de la tabla)» (el Emkoo muestra la GL y el Sentra la
+  Exclusive, más barata que la SR). Cambiar la versión de una columna mueve sus celdas a `datos-fuentes.tsv` y la vieja a `versiones.json`, y
+  el historial de precio arranca de nuevo (un cambio de versión no es una suba ni una baja).
+- **Selector de versión** (etapa 4, 2026-11-29): debajo del precio de cada columna, `.version-sel` con las versiones que tienen equipamiento
+  (nunca las `pend`). Cambia en memoria las filas de versión y el precio de esa columna (`ponerCelda`, `DATA_REF`), rehace la de CV
+  (`cvDesdeKw`) y vuelve a marcar con las funciones de siempre. La URL: `?autos=modelo~sufijo` (o `?v=` con todos los autos). Lo que falta de la
+  etapa 4 está en `docs/versiones-por-modelo.md`.
 
 ## Ciclos, potencia total y garantía (2026-10-04)
 

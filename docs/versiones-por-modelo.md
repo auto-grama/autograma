@@ -172,6 +172,14 @@ que el precio de la versión `ref: true` sea el de la fila de precio de `DATA`.
   columna no cambia). Como el Sentra Exclusive es más barato que el SR, la fila de precio pasó a llamarse «Precio de lista (versión
   más completa de la tabla)». El historial de precio de los dos arranca en la versión nueva (un cambio de versión no es una suba
   ni una baja), y la portada del Sentra es la de la Exclusive.
+- **Etapa 4, primera parte (2026-11-29): el selector de versión en la tabla.** Debajo del precio de cada columna con más de una
+  versión con equipamiento va un `<select>` (`.version-sel`) con esas versiones, de la más barata a la más cara; las `pend` no se
+  ofrecen. Elegir una cambia en memoria las filas de `versiones.json` y el precio de esa columna (`ponerCelda`, que guarda el
+  original en `DATA_REF`), rehace la fila en CV desde la de kW (`cvDesdeKw`, la misma cuenta del test) y vuelve a marcar «Mejor»,
+  las ▲▼, «Solo diferencias» y las barras con las funciones de siempre. La fecha de la lista se esconde, porque es la de la versión
+  de la tabla. `versiones.json` se baja recién al elegir. La URL lo guarda: `?autos=nissan-sentra-sr~cvt` (sin la parte que repite
+  el modelo) o, con todos los autos a la vista, `?v=…`. Falta: la tabla de versiones lado a lado en la ficha, `PRECIO_DESDE` en el
+  Presupuesto y en Ayudame a elegir, las promos y el historial por versión, y las páginas estáticas por versión.
 
 ## Decisiones (respuestas de Sebastián del 2026-11-27)
 

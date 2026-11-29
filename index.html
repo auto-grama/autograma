@@ -1047,6 +1047,13 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
   .th-precio{display:block;margin:2px 0 1px;font-family:var(--fuente-tabla);font-weight:600;font-size:.84rem;line-height:1.2}
   .th-precio .precio-pesos,.th-precio .precio-fecha{display:block;font-weight:400}
   .th-precio .precio-desde{display:block;font-weight:400;color:var(--ink-2)}
+  /* Selector de versión (etapa 4 del issue #224): a lo ancho de la columna, con los colores del encabezado y 24 px de alto mínimo. */
+  .version-sel{display:block;width:100%;max-width:100%;min-height:24px;margin:3px 0 1px;padding:1px 2px;font:inherit;font-size:.78rem;font-weight:400;
+    color:var(--h-ink);background:var(--h-bg);border:1px solid rgb(var(--h-rgb) / .35);border-radius:3px;cursor:pointer}
+  .version-sel:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .th-precio .version-aviso{display:block;font-weight:400;color:var(--ink-2)}
+  /* La fecha es la de la lista de la versión de la tabla: con otra versión elegida no corresponde (llega tarde, así que va por CSS). */
+  thead th.con-otra-version small.precio-fecha{display:none}
   .ficha-vers{border-collapse:collapse;width:100%;font-family:var(--fuente-tabla)}
   .ficha-vers th,.ficha-vers td{text-align:left;padding:4px 8px 4px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
   .ficha-vers td{text-align:right;white-space:nowrap}
@@ -3310,12 +3317,16 @@ const FILA_PRECIO_DATOS = DATA[PRECIO_CAT][1].find(r => r[0] === FILA_PRECIO);
 TH_AUTO.forEach((th, i) => {
   const v = FILA_PRECIO_DATOS[i + 1], sp = document.createElement('span');
   sp.className = 'th-precio'; sp.dataset.col = i;
-  const pesosPub = precioPesosPub(v);
-  sp.innerHTML = renderVal(v) + (pesosPub != null
-    ? '<span class="precio-pesos" data-tip="La marca lo publica en pesos. Pasado a dólares al ' + DOLAR_TXT + '.">≈ USD ' + Math.round(pesosPub / DOLAR_BNA.venta).toLocaleString('es-AR') + '</span>'
-    : pesosCeldaHTML(v));
+  // El precio va en .th-precio-val: el selector de versión (etapa 4 del issue #224) lo reescribe sin tocar la fecha ni el «Desde».
+  sp.innerHTML = '<span class="th-precio-val">' + thPrecioValHTML(v) + '</span>';
   th.insertBefore(sp, th.querySelector('small'));
 });
+function thPrecioValHTML(v){
+  const pesosPub = precioPesosPub(v);
+  return renderVal(v) + (pesosPub != null
+    ? '<span class="precio-pesos" data-tip="La marca lo publica en pesos. Pasado a dólares al ' + DOLAR_TXT + '.">≈ USD ' + Math.round(pesosPub / DOLAR_BNA.venta).toLocaleString('es-AR') + '</span>'
+    : pesosCeldaHTML(v));
+}
 // En el celular vertical, los nombres cortos de ETIQUETA_CEL y "Dato" en vez de "Característica".
 const MQ_CEL = window.matchMedia('(max-width: 600px) and (orientation: portrait)');
 function etiquetasCel(){
@@ -5977,12 +5988,13 @@ ordenSel.addEventListener('change', () => {
 function urlCalcular(){
   const p = new URLSearchParams();
   const elegidos = CARS.map((_, i) => i).filter(i => colVisible[i]);
-  if (elegidos.length < CARS.length) p.set('autos', elegidos.map(i => SLUG_AUTO[i]).join(','));
+  if (elegidos.length < CARS.length) p.set('autos', elegidos.map(i => SLUG_AUTO[i] + versionURL(i)).join(','));
+  else if (Object.keys(VERSION_COL).length) p.set('v', Object.keys(VERSION_COL).map(i => SLUG_AUTO[i] + versionURL(i)).join(','));
   if (refIdx !== null) p.set('ref', SLUG_AUTO[refIdx]);
   if (ordenActual) p.set('orden', ordenActual);
   if (fichaActual !== null) p.set('auto', SLUG_AUTO[fichaActual]);
   if (vistaActual === 'grupos' || vistaActual === 'conces') p.set('vista', vistaActual === 'grupos' ? 'grupos' : 'concesionarios');
-  let q = p.toString().replace(/%2C/g, ',');
+  let q = p.toString().replace(/%2C/g, ',').replace(/%7E/gi, '~');
   // Sin otros parámetros, "?tabla" dice que se está en la tabla o el ranking: sin eso, recargar o
   // compartir abría "Ayudame a elegir" (2026-10-10).
   if (!q && vistaActual !== 'elegir') q = 'tabla';
@@ -6037,7 +6049,8 @@ function irAVista(v){ mostrarVista(v); pasoHist({ vista: v, capa: null, visor: f
 // La comparación de la URL (autos, referencia, orden), aplicada si cambió.
 function sincronizarSeleccion(){
   let p; try { p = new URLSearchParams(location.search); } catch (e) { return; }
-  const porSlug = slug => SLUG_AUTO.indexOf(slugVigente(slug));
+  const porSlug = slug => SLUG_AUTO.indexOf(slugVigente(slug.split('~')[0]));
+  aplicarVersionesURL(p);
   const autos = (p.get('autos') || '').split(',').map(porSlug).filter(i => i >= 0);
   const quiere = autos.length ? autos.slice().sort((a, b) => a - b) : CARS.map((_, i) => i);
   const actuales = CARS.map((_, i) => i).filter(i => colVisible[i]);
@@ -6079,7 +6092,7 @@ window.addEventListener('popstate', e => {
 function urlCargar(){
   let p;
   try { p = new URLSearchParams(location.search); } catch (e) { return; }
-  const porSlug = slug => SLUG_AUTO.indexOf(slugVigente(slug));
+  const porSlug = slug => SLUG_AUTO.indexOf(slugVigente(slug.split('~')[0]));
   const autos = (p.get('autos') || '').split(',').map(porSlug).filter(i => i >= 0);
   const ref = porSlug(p.get('ref') || '');
   const orden = p.get('orden') || '';
@@ -6089,6 +6102,7 @@ function urlCargar(){
     simRefrescarSelector();
   }
   refIdx = ref >= 0 && (!autos.length || autos.includes(ref)) ? ref : null;
+  aplicarVersionesURL(p);   // antes de aplicarSeleccion, que guarda la URL
   if (autos.length || refIdx !== null || ordenActual){
     aplicarSeleccion();
   }
@@ -6321,6 +6335,142 @@ function versionesFichaHTML(i){
     '</tbody></table></div><p class="ficha-nota">Las versiones de su misma propulsión, con el precio de lista que publica la marca. La tabla muestra la más completa; ' +
     'el equipamiento de cada versión todavía no se muestra acá. Cada precio dice de qué lista sale al pasar el mouse, y puede ser de otro mes que el de la tabla.</p></section>';
 }
+// ============ Versión de cada columna (etapa 4 del issue #224) ============
+// Debajo del precio, un selector con las versiones que ya tienen su equipamiento cargado. Elegir una reescribe las filas de versión
+// de esa columna (las de versiones.json) y su precio, en DATA en memoria y en la tabla, y vuelve a marcar «Mejor», las ▲▼ y las
+// diferencias con las mismas funciones de siempre. Las versiones con `pend` (solo nombre y precio) no se ofrecen: sus datos no
+// están y nunca se toman de la columna. La URL lo guarda: ?autos=modelo~versión (o ?v=… si se ven todos los autos).
+let VERS_JSON = null;
+const cargarVersiones = () => VERS_JSON || (VERS_JSON = fetch('versiones.json')
+  .then(r => { if (!r.ok) throw new Error('versiones.json ' + r.status); return r.json(); })
+  .catch(e => { VERS_JSON = null; throw e; }));
+var VERSION_COL = {};            // índice del auto -> slug de la versión elegida (la de la tabla no se anota)
+const DATA_REF = new Map();      // 'fila\u0000índice' -> la celda original de DATA, para volver a la versión de la tabla
+const FILA_KW = 'Potencia total del sistema (kW)', FILA_CV = 'Potencia total del sistema (CV)';
+// La fila en CV no se carga: sale de la de kW (issue #210), con la misma cuenta que controla invariantes.spec.js.
+function cvDesdeKw(k){
+  if (k.startsWith('NR:') || k === 'ND') return k;
+  const pre = (k.match(/^(NOTE|EXT|DET):/) || [, 'DET'])[1];
+  const [vis, ...exp] = k.replace(/^(NOTE|EXT|DET):/, '').split('|');
+  const m = vis.match(/^(\d[\d.,]*)(.*)$/);
+  if (!m) return 'NR:s/d|La potencia en kW de esta versión no es una cifra.';
+  const n = parseFloat(m[1].replace(/\./g, '').replace(',', '.'));
+  return pre + ':' + Math.round(n / 0.73549875).toLocaleString('es-AR') + m[2] + '|' +
+    ['Calculado desde los ' + m[1] + ' kW de la ficha (1 CV = 0,7355 kW).', ...(exp.length ? [exp.join('|')] : [])].join(' ');
+}
+// Una celda de la columna i, en DATA y en la tabla, con lo mismo que dibuja la carga (valor, pesos, WLTP estimado y barra).
+function ponerCelda(nombre, i, valor){
+  const row = FILA_POR_NOMBRE[nombre];
+  if (!row) return;
+  const clave = nombre + '\u0000' + i;
+  if (!DATA_REF.has(clave)) DATA_REF.set(clave, row[i + 1]);
+  row[i + 1] = valor;
+  const tr = document.querySelector('#mainTable tr[data-nombre="' + CSS.escape(nombre) + '"]');
+  if (!tr) return;
+  tr.dataset.vals = JSON.stringify(row.slice(1));
+  const td = tr.querySelector('td[data-col="' + i + '"]'), pctl = pctlFila(row);
+  if (!td) return;
+  td.innerHTML = renderVal(valor) + (nombre === FILA_PRECIO ? pesosCeldaHTML(valor) : '') + wltpCeldaHTML(valor, nombre, i) + (pctl ? pctlHTML(pctl[i]) : '');
+  td.classList.toggle('de-otra-version', valor !== DATA_REF.get(clave));
+}
+// Las versiones que se pueden elegir: la de la tabla y las que tienen sus filas cargadas.
+const versionesElegibles = i => (VERSIONES_PRECIO[SLUG_AUTO[i]] || []).filter(x => x.ref || !x.pend);
+// En la URL, la versión va sin la parte que repite el modelo (nissan-sentra-sr~cvt); se lee buscándola entre sus versiones.
+function versionSufijo(i, v){
+  const m = SLUG_AUTO[i].split('-'), p = v.split('-');
+  let k = 0; while (k < m.length && k < p.length - 1 && m[k] === p[k]) k++;
+  return p.slice(k).join('-');
+}
+const versionDeSufijo = (i, suf) => (versionesElegibles(i).find(x => !x.ref && (x.v === suf || versionSufijo(i, x.v) === suf)) || {}).v || null;
+async function elegirVersion(i, slug, opciones){
+  const op = opciones || {};
+  const ref = !slug || slug === SLUG_AUTO[i];
+  const info = versionesElegibles(i).find(x => ref ? x.ref : x.v === slug);
+  if (!info) return false;
+  const sel = TH_AUTO[i] && TH_AUTO[i].querySelector('.version-sel');
+  let vj = null;
+  if (!ref){
+    try { vj = await cargarVersiones(); }
+    catch (e){ delete VERSION_COL[i]; if (sel) sel.value = SLUG_AUTO[i]; avisarVersion(i, 'No se pudieron bajar las versiones. Probá de nuevo en un rato.'); return false; }
+    if (!vj.versiones[slug]){ delete VERSION_COL[i]; return false; }
+  }
+  // Primero se vuelve a la versión de la tabla (así una celda =ref toma el valor original) y después se pone la elegida.
+  for (const [clave, v] of [...DATA_REF]) if (clave.endsWith('\u0000' + i)) ponerCelda(clave.slice(0, clave.lastIndexOf('\u0000')), i, v);
+  if (vj){
+    const celdas = vj.versiones[slug].celdas;
+    vj.filas.forEach(f => { if (celdas[f] != null && celdas[f] !== '=ref') ponerCelda(f, i, celdas[f]); });
+    ponerCelda(FILA_CV, i, cvDesdeKw(FILA_POR_NOMBRE[FILA_KW][i + 1]));
+    ponerCelda(FILA_PRECIO, i, info.p);
+    VERSION_COL[i] = slug;
+  } else delete VERSION_COL[i];
+  const th = TH_AUTO[i], val = th && th.querySelector('.th-precio-val');
+  if (val) val.innerHTML = thPrecioValHTML(FILA_POR_NOMBRE[FILA_PRECIO][i + 1]);
+  if (th){
+    th.classList.toggle('con-otra-version', !ref);   // esconde la fecha de la lista (CSS)
+  }
+  if (sel) sel.value = ref ? SLUG_AUTO[i] : slug;
+  if (!op.sinRefrescar){
+    marcarReferencia(); applyFilters();
+    if (typeof barrasSeg !== 'undefined' && barrasSeg) aplicarBarras(); else renderDiferencias();
+    if (!document.getElementById('rankingView').hidden) renderRanking();
+    if (!op.sinURL) urlGuardar();
+  }
+  return true;
+}
+function avisarVersion(i, txt){
+  const sp = TH_AUTO[i] && TH_AUTO[i].querySelector('.th-precio');
+  if (!sp) return;
+  let a = sp.querySelector('.version-aviso');
+  if (!a){ a = document.createElement('small'); a.className = 'version-aviso'; a.setAttribute('role', 'status'); sp.appendChild(a); }
+  a.textContent = txt;
+}
+function pintarSelectorVersion(){
+  TH_AUTO.forEach((th, i) => {
+    const vs = versionesElegibles(i), sp = th.querySelector('.th-precio');
+    if (vs.length < 2 || !sp) return;
+    const sel = document.createElement('select');
+    sel.className = 'version-sel';
+    sel.setAttribute('aria-label', 'Versión de ' + CARS[i].short);
+    sel.dataset.tip = 'Elegí otra versión: cambian su precio y su equipamiento en esta columna. Las demás filas son del modelo.';
+    vs.map(x => ({ ...x, u: pctlValor(x.p, FILA_PRECIO) }))
+      .sort((a, b) => (a.u == null) - (b.u == null) || a.u - b.u)
+      .forEach(x => {
+        const o = document.createElement('option');
+        o.value = x.ref ? SLUG_AUTO[i] : x.v;
+        o.textContent = x.n + ' · ' + visiblePrecio(x.p) + (x.ref ? ' (la de la tabla)' : '');
+        if (x.ref) o.selected = true;
+        sel.appendChild(o);
+      });
+    sel.addEventListener('change', () => elegirVersion(i, sel.value));
+    sp.appendChild(sel);
+  });
+}
+pintarSelectorVersion();
+// Las versiones de la URL: ?autos=modelo~versión,… y, con todos los autos a la vista, ?v=modelo~versión,…
+function versionesDeURL(p){
+  const pares = [...(p.get('autos') || '').split(','), ...(p.get('v') || '').split(',')].filter(s => s.includes('~'));
+  const quiere = {};
+  pares.forEach(s => {
+    const [m, suf] = s.split('~'), i = SLUG_AUTO.indexOf(slugVigente(m));
+    const v = i >= 0 ? versionDeSufijo(i, suf) : null;
+    if (v) quiere[i] = v;
+  });
+  return quiere;
+}
+function aplicarVersionesURL(p){
+  const quiere = versionesDeURL(p);
+  const tocar = new Set([...Object.keys(VERSION_COL), ...Object.keys(quiere)].map(Number));
+  const cambios = [...tocar].filter(i => (quiere[i] || null) !== (VERSION_COL[i] || null));
+  if (!cambios.length) return;
+  // Se anota ya: la carga guarda la URL antes de que llegue versiones.json, y sin esto la perdía. Si falla, elegirVersion la saca.
+  cambios.forEach(i => { if (quiere[i]) VERSION_COL[i] = quiere[i]; else delete VERSION_COL[i]; });
+  Promise.all(cambios.map(i => elegirVersion(i, quiere[i] || null, { sinRefrescar: true }))).then(() => {
+    marcarReferencia(); applyFilters();
+    if (typeof barrasSeg !== 'undefined' && barrasSeg) aplicarBarras(); else renderDiferencias();
+  });
+}
+// Declaraciones de función y var: urlCalcular las puede usar antes de llegar a esta parte del script.
+function versionURL(i){ return VERSION_COL[i] ? '~' + versionSufijo(i, VERSION_COL[i]) : ''; }
 // Historial del precio de lista en dólares (2026-10-08): por slug, [fecha, USD, versión, fuente].
 // Solo cuenta como cambio un precio nuevo de la MISMA versión cargado desde una lista oficial
 // (los commits de precios y la rutina, tarea D); una corrección de un dato mal cargado reemplaza

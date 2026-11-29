@@ -99,3 +99,39 @@ test('el encabezado dice desde cuánto y cuántas versiones, y la ficha las list
   const conPrecio = precios.filter(u => u != null);
   expect(conPrecio, 'de la más barata a la más cara').toEqual([...conPrecio].sort((a, b) => a - b));
 });
+
+// Etapa 4: el selector de versión de cada columna reescribe sus filas de versión y su precio, lo guarda en la URL (~) y vuelve
+// a la versión de la tabla sin dejar rastros. Solo ofrece las versiones con su equipamiento cargado (nunca las `pend`).
+test('el selector de versión cambia la columna, queda en la URL y vuelve a la versión de la tabla', async ({ page }) => {
+  // Un modelo con una versión cuyo ACC u otra fila de equipamiento dice otra cosa que la de la tabla.
+  const caso = Object.entries(JS.versiones).map(([v, x]) => {
+    const fila = Object.entries(x.celdas).find(([f, c]) => c !== '=ref' && FILAS.has(f) && visible(c) !== visible(FILAS.get(f)[SLUGS.indexOf(x.modelo)]));
+    return fila && { v, modelo: x.modelo, fila: fila[0], celda: fila[1] };
+  }).find(Boolean);
+  test.skip(!caso, 'no hay una versión con una fila distinta');
+  const i = SLUGS.indexOf(caso.modelo), otro = SLUGS[(i + 1) % SLUGS.length];
+  const original = FILAS.get(caso.fila)[i];
+  await page.goto('/index.html?autos=' + caso.modelo + ',' + otro);
+  const sel = page.locator('th[data-idx="' + i + '"] .version-sel');
+  const ofrecidas = await sel.locator('option').evaluateAll(os => os.map(o => o.value));
+  const pend = PRECIOS[caso.modelo].filter(x => x.pend).map(x => x.v);
+  expect(ofrecidas.filter(v => pend.includes(v)), 'no ofrece versiones sin equipamiento').toEqual([]);
+  const celda = page.locator('#mainTable tr[data-nombre="' + caso.fila + '"] td[data-col="' + i + '"]');
+  await sel.selectOption(caso.v);
+  await expect(celda).toContainText(visible(caso.celda).slice(0, 20));
+  await expect(page).toHaveURL(new RegExp(caso.modelo + '~'));
+  const precio = PRECIOS[caso.modelo].find(x => x.v === caso.v).p;
+  await expect(page.locator('th[data-idx="' + i + '"] .th-precio-val')).toContainText(visible(precio));
+  // La potencia en CV sigue a la de kW, con la misma cuenta que invariantes.spec.js.
+  const [kw, cv] = await page.evaluate(j => [FILA_POR_NOMBRE['Potencia total del sistema (kW)'][j + 1], FILA_POR_NOMBRE['Potencia total del sistema (CV)'][j + 1]], i);
+  expect(cv).toBe(await page.evaluate(k => cvDesdeKw(k), kw));
+  // Recargar con la URL deja la misma versión.
+  await page.reload();
+  await expect(sel).toHaveValue(caso.v);
+  await expect(celda).toContainText(visible(caso.celda).slice(0, 20));
+  // Volver a la versión de la tabla deja la celda y el precio como estaban, y la URL sin ~.
+  await sel.selectOption(caso.modelo);
+  await expect(celda).toContainText(visible(original).slice(0, 20));
+  await expect(page).not.toHaveURL(/~/);
+  expect(await page.evaluate(j => FILA_POR_NOMBRE['Precio de lista (versión más completa de la tabla)'][j + 1], i)).toBe(PRECIO_DATA[i]);
+});
