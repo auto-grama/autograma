@@ -1934,6 +1934,9 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
      el primer cuadro salía con la letra de reemplazo y, al cambiar, los botones se reacomodaban de renglón; un salto así, aunque sea
      de unos botones, cuenta sobre toda el área que se movió (CLS 0,48). Esconder toda la página atrasaba la foto en el celular 2 s. */
   html.esperando-letra #catScroll{visibility:hidden}
+/* Zonas táctiles de 24 px como mínimo (WCAG 2.5.8; tercera pasada, 2026-11-29) */
+.mini-btn,.sim-btn,.grupo-auto,#vistaLadoSel{min-height:24px}
+.mini-btn{display:inline-flex;align-items:center}
 </style>
 <!-- Microsoft Clarity: única excepción a "sin JS externo" (ver CLAUDE.md). El ID lo comparte herramientas-paginas.py. -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","z8m6ec1hi3");</script>
