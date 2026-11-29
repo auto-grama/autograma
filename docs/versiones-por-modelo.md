@@ -178,8 +178,13 @@ que el precio de la versión `ref: true` sea el de la fila de precio de `DATA`.
   original en `DATA_REF`), rehace la fila en CV desde la de kW (`cvDesdeKw`, la misma cuenta del test) y vuelve a marcar «Mejor»,
   las ▲▼, «Solo diferencias» y las barras con las funciones de siempre. La fecha de la lista se esconde, porque es la de la versión
   de la tabla. `versiones.json` se baja recién al elegir. La URL lo guarda: `?autos=nissan-sentra-sr~cvt` (sin la parte que repite
-  el modelo) o, con todos los autos a la vista, `?v=…`. Falta: la tabla de versiones lado a lado en la ficha, `PRECIO_DESDE` en el
-  Presupuesto y en Ayudame a elegir, las promos y el historial por versión, y las páginas estáticas por versión.
+  el modelo) o, con todos los autos a la vista, `?v=…`.
+- **Etapa 4, segunda parte (2026-11-29): «En qué se diferencian» en la ficha.** Debajo de la lista de precios, las versiones con
+  equipamiento lado a lado (de la más barata a la más cara), solo las filas de versión que cambian entre ellas (con `cleanVal`, como
+  «Solo diferencias»), y por cada versión lo que suma contra la anterior más barata: lo que tiene ✓ y la otra marca «No» (nunca contra
+  un s/d), con «Por $ X más» si las dos publican en la misma moneda (`pintarVersionesDif`). Los datos de la versión de la tabla son
+  los cargados (`DATA_REF`), aunque en la tabla se haya elegido otra. Falta: `PRECIO_DESDE` en el Presupuesto y en Ayudame a elegir,
+  las promos y el historial por versión, y las páginas estáticas por versión.
 
 ## Decisiones (respuestas de Sebastián del 2026-11-27)
 

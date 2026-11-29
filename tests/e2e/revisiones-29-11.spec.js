@@ -22,10 +22,14 @@ test.describe('a 320 px', () => {
 
   test('la tabla de versiones de la ficha se desliza adentro de su caja y no desborda la ficha', async ({ page }) => {
     await page.goto('/index.html?auto=byd-song-pro');
-    const caja = page.locator('#fichaHoja .ficha-vers-caja');
-    await expect(caja).toHaveAttribute('role', 'region');
-    await expect(caja).toHaveAttribute('aria-label', 'Versiones');
-    await expect(caja).toHaveAttribute('tabindex', '0');
+    // Dos cajas desde la etapa 4: los precios de las versiones y «En qué se diferencian» (que llega con versiones.json).
+    await expect(page.locator('#fichaVersDif .ficha-vers-caja, #fichaVersDif .ficha-vacio')).not.toHaveCount(0);
+    const cajas = page.locator('#fichaHoja .ficha-vers-caja');
+    await expect(cajas.first()).toHaveAttribute('aria-label', 'Versiones');
+    for (const caja of await cajas.all()){
+      await expect(caja).toHaveAttribute('role', 'region');
+      await expect(caja).toHaveAttribute('tabindex', '0');
+    }
     const r = await page.evaluate(() => { const h = document.getElementById('fichaHoja'); return { s: h.scrollWidth, c: h.clientWidth }; });
     expect(r.s).toBeLessThanOrEqual(r.c);
   });

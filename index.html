@@ -1059,6 +1059,13 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
   .ficha-vers td{text-align:right;white-space:nowrap}
   .ficha-vers tr.ref th{font-weight:600}
   .ficha-vers small{color:var(--ink-3);font-size:.8rem}
+  /* En qué se diferencian las versiones (etapa 4 del issue #224): una columna por versión, el texto puede bajar de renglón. */
+  #fichaVersDif h4{margin:14px 0 6px;font-size:1rem}
+  .ficha-vers-dif td{text-align:left;white-space:normal;min-width:7rem}
+  .ficha-vers-dif thead th{font-weight:600;vertical-align:bottom}
+  .ficha-vers-dif thead th.ref{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+  .ficha-vers-suma{margin:8px 0 0;padding-left:1.2rem}
+  .ficha-vers-suma li{margin:2px 0}
   .th-nombre:focus-visible{outline:2px solid var(--h-ink);outline-offset:1px}
   /* Grupos y Concesionarios son vistas de la página como Tabla y Ranking (2026-10-11): en el iPhone,
      como ventanas, la página de atrás se arrastraba y el final quedaba bajo la barra del navegador. */
@@ -6332,8 +6339,56 @@ function versionesFichaHTML(i){
   if (!vs) return '';
   return '<section class="ficha-versiones"><h3>Versiones a la venta (' + vs.length + ')</h3><div class="ficha-vers-caja" role="region" aria-label="Versiones" tabindex="0"><table class="ficha-vers"><tbody>' +
     vs.map(x => '<tr' + (x.ref ? ' class="ref"' : '') + '><th scope="row">' + rkEsc(x.n) + (x.ref ? ' <small>la de la tabla</small>' : '') + '</th><td>' + renderVal(x.p) + '</td></tr>').join('') +
-    '</tbody></table></div><p class="ficha-nota">Las versiones de su misma propulsión, con el precio de lista que publica la marca. La tabla muestra la más completa; ' +
-    'el equipamiento de cada versión todavía no se muestra acá. Cada precio dice de qué lista sale al pasar el mouse, y puede ser de otro mes que el de la tabla.</p></section>';
+    '</tbody></table></div><p class="ficha-nota">Las versiones de su misma propulsión, con el precio de lista que publica la marca. La tabla muestra la más completa. ' +
+    'Cada precio dice de qué lista sale al pasar el mouse, y puede ser de otro mes que el de la tabla.</p>' +
+    (versionesElegibles(i).length > 1 ? '<div id="fichaVersDif" data-idx="' + i + '"><p class="ficha-vacio">Cargando el equipamiento de cada versión…</p></div>' : '') +
+    '</section>';
+}
+// En qué se diferencian (etapa 4 del issue #224): las versiones con equipamiento lado a lado, solo las filas que difieren (con la
+// misma limpieza que «Solo diferencias»), y qué suma cada una contra la anterior más barata. Los datos de la versión de la tabla son
+// los de DATA tal como se cargaron (DATA_REF), aunque en la tabla se haya elegido otra versión.
+const celdaDeTabla = (f, i) => DATA_REF.has(f + '\u0000' + i) ? DATA_REF.get(f + '\u0000' + i) : FILA_POR_NOMBRE[f][i + 1];
+// El precio en su moneda, para la resta de «Por $ X más»: solo si las dos versiones publican en la misma.
+function precioMoneda(c){
+  const v = visiblePrecio(c), m = v.match(/^(USD|\$)\s?([\d.]+)$/);
+  return m ? { mon: m[1], n: parseInt(m[2].replace(/\./g, ''), 10) } : null;
+}
+async function pintarVersionesDif(i){
+  const el = document.getElementById('fichaVersDif');
+  if (!el) return;
+  let vj;
+  try { vj = await cargarVersiones(); }
+  catch (e){ if (fichaActual === i && el.isConnected) el.innerHTML = '<p class="ficha-vacio">No se pudo bajar el equipamiento de cada versión. Probá de nuevo en un rato.</p>'; return; }
+  if (fichaActual !== i || !el.isConnected) return;
+  const vs = versionesElegibles(i).map(x => ({ ...x, u: pctlValor(x.p, FILA_PRECIO) }))
+    .sort((a, b) => (a.u == null) - (b.u == null) || a.u - b.u);
+  const celda = (x, f) => {
+    if (x.ref) return celdaDeTabla(f, i);
+    const c = vj.versiones[x.v].celdas[f];
+    return c == null || c === '=ref' ? celdaDeTabla(f, i) : c;
+  };
+  const filas = vj.filas.filter(f => FILA_POR_NOMBRE[f] && new Set(vs.map(x => cleanVal(celda(x, f)))).size > 1);
+  const pendientes = (VERSIONES_PRECIO[SLUG_AUTO[i]] || []).filter(x => x.pend).length;
+  // Qué suma cada versión contra la anterior más barata: lo que tiene ✓ y la otra marca que no (nunca contra un s/d).
+  const tilde = c => c === 'YES' || (!c.startsWith('NR:') && /^Sí(?!\p{L})/u.test(cleanVal(c)));   // \b no sirve: para JS la «í» no es letra
+  const no = c => c === 'NO' || (!c.startsWith('NR:') && /^No\b/.test(cleanVal(c)));
+  const suma = vs.slice(1).map((x, k) => {
+    const prev = vs[k], items = vj.filas.filter(f => FILA_POR_NOMBRE[f] && tilde(celda(x, f)) && no(celda(prev, f)))
+      .map(f => (rkTitulo(f) || f).replace(/ \(.*\)$/, ''));
+    if (!items.length) return '';
+    const a = precioMoneda(prev.p), b = precioMoneda(x.p);
+    const dif = a && b && a.mon === b.mon && b.n > a.n ? 'Por ' + (b.mon === 'USD' ? 'USD ' : '$ ') + (b.n - a.n).toLocaleString('es-AR') + ' más, l' : 'L';
+    return '<li>' + dif + 'a ' + rkEsc(x.n) + ' suma contra la ' + rkEsc(prev.n) + ': ' + rkEsc(items.join(', ')) + '.</li>';
+  }).filter(Boolean);
+  el.innerHTML = '<h4>En qué se diferencian</h4>' +
+    (filas.length ? '<div class="ficha-vers-caja" role="region" aria-label="Diferencias entre versiones" tabindex="0"><table class="ficha-vers ficha-vers-dif"><thead><tr><th scope="col">Característica</th>' +
+      vs.map(x => '<th scope="col"' + (x.ref ? ' class="ref"' : '') + '>' + rkEsc(x.n) + '</th>').join('') + '</tr></thead><tbody>' +
+      filas.map(f => '<tr><th scope="row">' + rkEsc(rkTitulo(f) || f) + '</th>' + vs.map(x => '<td>' + renderVal(celda(x, f)) + '</td>').join('') + '</tr>').join('') +
+      '</tbody></table></div>' : '<p class="ficha-vacio">Las versiones con equipamiento cargado no se diferencian en las filas de versión.</p>') +
+    (suma.length ? '<ul class="ficha-vers-suma">' + suma.join('') + '</ul>' : '') +
+    '<p class="ficha-nota">Solo las versiones con su equipamiento cargado y las filas que cambian entre ellas; las demás filas son del modelo.' +
+    (pendientes ? ' ' + pendientes + (pendientes === 1 ? ' versión todavía no tiene' : ' versiones todavía no tienen') + ' su equipamiento cargado.' : '') +
+    ' «s/d» es que la fuente no lo dice para esa versión, no que no lo tenga.</p>';
 }
 // ============ Versión de cada columna (etapa 4 del issue #224) ============
 // Debajo del precio, un selector con las versiones que ya tienen su equipamiento cargado. Elegir una reescribe las filas de versión
@@ -6892,6 +6947,7 @@ async function abrirFicha(i){
   urlGuardar('paso'); actualizarTitulo();
   pintarDondeVerlo(i);
   pintarHistorialPesos(i);
+  pintarVersionesDif(i);
   const fuentes = (await cargarManifiesto()).get(c.name) || [];
   if (fichaActual !== i) return;
   document.getElementById('fichaFuentes').outerHTML = fuentes.length
