@@ -319,7 +319,7 @@ test.describe('selector y comparación', () => {
     await page.clock.install({ time: new Date('2026-10-09T12:00:00') });
     await page.clock.pauseAt(new Date('2026-10-09T12:00:01'));
     await page.goto('/index.html?autos=deepal-s05,byd-shark,geely-ex5,chery-tiggo-7-pro-phev');
-    const barra = page.locator(`#mainTable tr[data-nombre="Precio de lista (versión tope de gama de la tabla)"] td[data-col="${indice('Deepal S05')}"] .pct`);
+    const barra = page.locator(`#mainTable tr[data-nombre="Precio de lista (versión más completa de la tabla)"] td[data-col="${indice('Deepal S05')}"] .pct`);
     await expect(barra).toHaveCount(1);
     const g = await barra.getAttribute('data-g');
     expect(parseFloat(await barra.locator('i').evaluate(i => i.style.width))).toBeCloseTo(+g, 0);

@@ -163,6 +163,15 @@ que el precio de la versión `ref: true` sea el de la fila de precio de `DATA`.
   Santa Fe y Tucson HEV) hoy no publica precios. Una versión que ya tiene sus filas y vuelve con solo el precio las conserva. Tres
   Mercedes quedaron afuera a propósito: el A 200 no es versión del AMG A 45 S, ni el GLC SUV del GLC Coupé, ni el GLC 43 Coupé del
   AMG GLC 43 (submarca o carrocería aparte, como el Abarth).
+- **Etapa 3 (2026-11-28 y 29):** las 52 filas de 190 versiones, en cinco PR (#232 a #235 y #242). Siguen con `pend` las tres de
+  Tesla (su sitio se lee solo con Claude in Chrome) y ocho versiones que ninguna ficha vigente nombra.
+- **Primeros cambios de referencia (2026-11-29, decisión de Sebastián):** el validador avisó en cinco columnas que otra versión
+  sumaba más ✓. Mirando fila por fila, en tres la diferencia salía de los `NR` de la versión de la tabla (BMW 118, SW4 y Cayenne)
+  y no se tocaron. En dos la otra versión trae más equipo y pasó a ser la de la tabla: el **GAC Emkoo HEV** muestra la GL (la GE
+  quedó como `gac-emkoo-hev-ge`) y el **Nissan Sentra**, la Exclusive (la SR quedó como `nissan-sentra-sr-cvt`; el slug de la
+  columna no cambia). Como el Sentra Exclusive es más barato que el SR, la fila de precio pasó a llamarse «Precio de lista (versión
+  más completa de la tabla)». El historial de precio de los dos arranca en la versión nueva (un cambio de versión no es una suba
+  ni una baja), y la portada del Sentra es la de la Exclusive.
 
 ## Decisiones (respuestas de Sebastián del 2026-11-27)
 

@@ -682,7 +682,7 @@ test('ranking: un auto no lanzado dice "No lanzado" y el cartel no se monta sobr
   await abrir(page);
   await page.locator('#vistaRanking').click();
   const sel = page.locator('#rkElegirSel');
-  if (await sel.isVisible()) await sel.selectOption('Precio de lista (versión tope de gama de la tabla)');
+  if (await sel.isVisible()) await sel.selectOption('Precio de lista (versión más completa de la tabla)');
   await page.locator('#rkTodos').check().catch(() => {});
   const it = page.locator('#rkLista .rk-item', { has: page.locator('.rk-estado', { hasText: 'No lanzado' }) }).first();
   await expect(it).toBeVisible();

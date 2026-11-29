@@ -198,7 +198,7 @@ def galeria_html(slug, nombre):
 def pagina(i, data, car, slug, credito, colores, videos, vs=(), extra=None):
     nombre = car['name']
     filas = {f[0]: f[i + 1] for cat in data for f in cat[1]}
-    precio, _ = celda(filas['Precio de lista (versión tope de gama de la tabla)'])
+    precio, _ = celda(filas['Precio de lista (versión más completa de la tabla)'])
     largo, _ = celda(filas['Longitud (mm)'])
     tipo = TIPO.get(car['type'], '')
     desc_partes = [f'{nombre}: {tipo}', car.get('body', ''), ESTADO.get(car['status'], '')]
@@ -236,7 +236,7 @@ def pagina(i, data, car, slug, credito, colores, videos, vs=(), extra=None):
     ld = {'@context': 'https://schema.org', '@type': 'Car', 'name': nombre, 'url': url, 'image': foto,
           'brand': {'@type': 'Brand', 'name': car['brand']}, 'bodyType': car.get('body', ''),
           'vehicleConfiguration': tipo}
-    usd = precio_usd(filas['Precio de lista (versión tope de gama de la tabla)'])
+    usd = precio_usd(filas['Precio de lista (versión más completa de la tabla)'])
     if usd and car['status'] == 'venta':
         ld['offers'] = {'@type': 'Offer', 'price': usd, 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock'}
     return f'''<!doctype html>
@@ -426,7 +426,7 @@ def rivales(data, cars, slugs):
     datos = []
     for i, c in enumerate(cars):
         if c['status'] not in ('venta', 'preventa'): continue
-        pr = celda(filas['Precio de lista (versión tope de gama de la tabla)'][i + 1])[0]
+        pr = celda(filas['Precio de lista (versión más completa de la tabla)'][i + 1])[0]
         largo = numero(celda(filas['Longitud (mm)'][i + 1])[0])
         if not pr.startswith('USD ') or not largo: continue
         grupo = 'todoterreno' if slugs[i] in todoterreno else GRUPO.get(c.get('body'), c.get('body'))
@@ -591,7 +591,7 @@ def generar():
     # Los botones de las categorías de la tabla (2026-11-26, auditoría de rendimiento): escritos en el HTML ya están al primer
     # pintado; creados por el script aparecían después y empujaban la tabla. La categoría del precio no tiene botón (issue #89).
     a = s.index('const DATA = ['); data = json.loads(s[a + 13:s.find('];', a) + 1])
-    cat_precio = next(i for i, c in enumerate(data) if any(r[0] == 'Precio de lista (versión tope de gama de la tabla)' for r in c[1]))
+    cat_precio = next(i for i, c in enumerate(data) if any(r[0] == 'Precio de lista (versión más completa de la tabla)' for r in c[1]))
     cats = ('<button type="button" class="cat-btn active" data-cat="all">Todas</button>' +
             ''.join(f'<button type="button" class="cat-btn" data-cat="{i}">{H.escape(c[0])}</button>' for i, c in enumerate(data) if i != cat_precio))
     s = re.sub(r'(<!-- cats:inicio[^>]*-->).*?(<!-- cats:fin -->)', lambda m: m.group(1) + cats + m.group(2), s, flags=re.S)

@@ -280,8 +280,8 @@
   <url><loc>https://autograma.vercel.app/comparar/arcfox-t5-vs-gwm-haval-h6-4wd</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/audi-s3-sportback-vs-bmw-m135-xdrive</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/baic-bj30-4x2-vs-dongfeng-huge</loc></url>
+  <url><loc>https://autograma.vercel.app/comparar/baic-bj30-4x2-vs-gac-emkoo-hev</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/baic-bj30-4x2-vs-gwm-haval-h6-hev</loc></url>
-  <url><loc>https://autograma.vercel.app/comparar/baic-bj30-4x2-vs-gwm-haval-h6-pro-hev</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/baic-bj30-4x2-vs-gwm-haval-h7-hev</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/baic-bj30-4x4-vs-baic-x55-plus</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/baic-bj30-4x4-vs-chery-tiggo-8-pro</loc></url>
@@ -300,8 +300,8 @@
   <url><loc>https://autograma.vercel.app/comparar/baic-x35-vs-kia-k3-cross-gt-line</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/baic-x55-ii-vs-forthing-t5-evo</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/baic-x55-ii-vs-jetour-dashing</loc></url>
+  <url><loc>https://autograma.vercel.app/comparar/baic-x55-ii-hybrid-vs-gac-emkoo-hev</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/baic-x55-ii-hybrid-vs-gwm-haval-h6-hev</loc></url>
-  <url><loc>https://autograma.vercel.app/comparar/baic-x55-ii-hybrid-vs-gwm-haval-h6-pro-hev</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/baic-x55-plus-vs-chery-tiggo-8-pro</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/baic-x55-plus-vs-gwm-haval-h6-4wd</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/bmw-118-sportline-vs-bmw-m135-xdrive</loc></url>
@@ -362,8 +362,8 @@
   <url><loc>https://autograma.vercel.app/comparar/dongfeng-box-vs-gac-aion-ut</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/dongfeng-box-vs-jac-ev-30x</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/dongfeng-box-vs-mg-3-hev</loc></url>
-  <url><loc>https://autograma.vercel.app/comparar/dongfeng-huge-vs-gac-emkoo-hev</loc></url>
-  <url><loc>https://autograma.vercel.app/comparar/dongfeng-mage-vs-gac-emkoo-hev</loc></url>
+  <url><loc>https://autograma.vercel.app/comparar/dongfeng-huge-vs-gwm-haval-h6-hev</loc></url>
+  <url><loc>https://autograma.vercel.app/comparar/dongfeng-mage-vs-gwm-ora-5-hev</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/ds-7-plug-in-hybrid-awd-vs-jetour-t2-i-dm</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/ds-7-plug-in-hybrid-awd-vs-lynk-co-08</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/ds-7-plug-in-hybrid-awd-vs-mini-countryman-s-all4-favoured</loc></url>
@@ -371,13 +371,14 @@
   <url><loc>https://autograma.vercel.app/comparar/forthing-friday-reev-vs-geely-ex5</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/forthing-friday-reev-vs-soueast-s06</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/forthing-t5-evo-vs-gac-gs3-emzoom</loc></url>
-  <url><loc>https://autograma.vercel.app/comparar/forthing-t5-hev-vs-gac-emkoo-hev</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/forthing-t5-hev-vs-gwm-haval-h6-hev</loc></url>
+  <url><loc>https://autograma.vercel.app/comparar/forthing-t5-hev-vs-gwm-haval-h6-pro-hev</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/forthing-u-tour-vs-gwm-haval-h7-hev</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/foton-tunland-v9-vs-mitsubishi-l200</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/gac-aion-ut-vs-gwm-ora-03</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/gac-aion-v-vs-geely-ex5</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/gac-emkoo-hev-vs-gwm-haval-h6-hev</loc></url>
+  <url><loc>https://autograma.vercel.app/comparar/gac-emkoo-hev-vs-gwm-haval-h6-pro-hev</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/gac-empow-vs-kia-k4-sedan-gt-line</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/gac-gs3-emzoom-vs-kia-seltos-lx</loc></url>
   <url><loc>https://autograma.vercel.app/comparar/gac-gs8-vs-jetour-t2</loc></url>

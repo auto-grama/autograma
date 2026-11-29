@@ -9,7 +9,7 @@ const { leerIndex } = require('./helpers');
 const RAIZ = path.join(__dirname, '..', '..');
 const { html, SLUGS, filas } = leerIndex();
 const FILAS = new Map(filas.map(r => [r[0], r.slice(1)]));
-const PRECIO_DATA = FILAS.get('Precio de lista (versión tope de gama de la tabla)');
+const PRECIO_DATA = FILAS.get('Precio de lista (versión más completa de la tabla)');
 const m = /\/\*versiones:inicio\*\/const VERSIONES_PRECIO = (.*?);\/\*versiones:fin\*\//s.exec(html);
 const PRECIOS = m ? JSON.parse(m[1]) : {};
 const rutaJson = path.join(RAIZ, 'versiones.json');

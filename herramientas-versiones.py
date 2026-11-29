@@ -35,7 +35,7 @@ INDEX = RAIZ / 'index.html'
 JSON_V = RAIZ / 'versiones.json'
 FUENTES = RAIZ / 'versiones-fuentes.tsv'
 FILA_PRECIO = 'Precio de lista'
-FILA_PRECIO_DATA = 'Precio de lista (versión tope de gama de la tabla)'
+FILA_PRECIO_DATA = 'Precio de lista (versión más completa de la tabla)'
 
 # Las filas que pueden cambiar entre versiones de un mismo modelo (decisión de la etapa 0). Las demás son del modelo y
 # se heredan; una versión las puede pisar recién cuando se sume esa opción, con su fuente.

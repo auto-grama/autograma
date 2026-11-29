@@ -327,10 +327,10 @@ test.describe('tooltips y fotos', () => {
 
 test.describe('nombres de características', () => {
   test('se ven cortos, con el nombre completo y la explicación en el tooltip', async ({ page }) => {
-    const completo = 'Precio de lista (versión tope de gama de la tabla)';
+    const completo = 'Precio de lista (versión más completa de la tabla)';
     const label = page.locator(`#mainTable tr[data-nombre="${completo}"] .feat-label`);
     await expect(label).toHaveText('Precio de lista');
-    expect(await label.getAttribute('data-tip')).toMatch(/^Precio de lista \(versión tope de gama de la tabla\)\. \S/);
+    expect(await label.getAttribute('data-tip')).toMatch(/^Precio de lista \(versión más completa de la tabla\)\. \S/);
     // Toda clave de ETIQUETA_CORTA es una fila de DATA (si se renombra una fila, el corto no se pierde en silencio).
     const huerfanas = await page.evaluate(() => { const n = new Set(DATA.flatMap(([, f]) => f.map(r => r[0]))); return Object.keys(ETIQUETA_CORTA).filter(k => !n.has(k)); });
     expect(huerfanas).toEqual([]);
