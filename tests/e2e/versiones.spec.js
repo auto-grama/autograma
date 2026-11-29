@@ -204,3 +204,23 @@ test('el Presupuesto del panel entra por versión y la comparación muestra la v
   await expect(page.locator('th[data-idx="' + caso.i + '"] .version-sel')).toHaveValue(caso.slug);
   await expect(page).toHaveURL(/~/);
 });
+
+// Etapa 4: una promo se compara con la lista de la versión que nombra, si es una sola versión del modelo y su lista está en dólares.
+test('una promo se compara con la lista de la versión que nombra, y si nombra varias no se compara', async ({ page }) => {
+  await page.goto('/index.html?tabla');
+  const r = await page.evaluate(() => {
+    for (let i = 0; i < CARS.length; i++){
+      const l = (VERSIONES_PRECIO[SLUG_AUTO[i]] || []).filter(x => !x.ref && /^USD [\d.]+$/.test(visiblePrecio(x.p)));
+      const unica = l.find(x => l.filter(y => y.n.toLowerCase().includes(x.n.toLowerCase())).length === 1);
+      if (!unica) continue;
+      const v = promoVersion({ version: unica.n, precio: { moneda: 'USD', monto: 1 } }, i);
+      const marca = CARS[i].brand.toLowerCase().match(/[a-z0-9.]+/)[0];
+      const varias = promoVersion({ version: '', precio: { moneda: 'USD', monto: 1 } }, i);
+      return { n: unica.n, lp: +visiblePrecio(unica.p).replace(/\D/g, ''), v, varias };
+    }
+    return null;
+  });
+  test.skip(!r, 'no hay una versión en dólares');
+  expect(r.v).toEqual({ ref: false, n: r.n, lp: r.lp });
+  expect(r.varias).toBeNull();
+});

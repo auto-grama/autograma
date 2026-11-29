@@ -194,7 +194,12 @@ que el precio de la versión `ref: true` sea el de la fila de precio de `DATA`.
 - **Etapa 4, cuarta parte (2026-11-29): el Presupuesto del panel por versión.** `precioOk` deja entrar un modelo si la versión de la
   tabla o una con su equipamiento cae en el rango (`versiones.json` se baja al angostar el rango: `precioConVersiones`). Al comparar,
   cada columna que entró solo por otra versión la muestra elegida en su selector (`versionesDelPresupuesto`); una versión elegida a mano
-  dentro del rango se respeta. Falta: las promos y el historial por versión, y las páginas estáticas por versión.
+  dentro del rango se respeta; al comparar, todas las columnas cambian primero y la tabla se marca una sola vez.
+- **Etapa 4, quinta parte (2026-11-29): promos por versión.** `promoVersion` da la versión que nombra una promo y su lista en dólares:
+  con versiones cargadas, la única cuyo nombre tiene todas las palabras de la promo (palabra por palabra: la regla vieja buscaba en el
+  texto de la celda y tomaba las promos del Song Pro GL como de la GS); sin versiones, `promoComparable`. Varias o ninguna, o una lista
+  en pesos: no se compara. «Rebajas publicadas» y «Dónde comprarlo» comparan cada precio con la lista de su versión y la nombran.
+  Falta: el historial por versión y las páginas estáticas por versión.
 
 ## Decisiones (respuestas de Sebastián del 2026-11-27)
 
