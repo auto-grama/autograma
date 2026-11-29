@@ -3736,6 +3736,19 @@ function aplicarSeleccion(){
   actualizarResumen();
   renderDiferencias();
   urlGuardar();
+  versionesDelPresupuesto();
+}
+// Con un rango de precio, cada columna que entró solo por otra versión muestra esa versión (etapa 4 del issue #224): si no, la
+// comparación mostraría un auto fuera del presupuesto. Una versión elegida a mano dentro del rango se respeta.
+function versionesDelPresupuesto(){
+  if (precioLibre() || !VERS_DATOS) return;
+  CARS.forEach((_, i) => {
+    if (!colVisible[i]) return;
+    const actual = preciosConDatos(i).find(x => VERSION_COL[i] ? x.v === VERSION_COL[i] : x.ref);
+    if (actual && actual.u >= precioMin && actual.u <= precioMax) return;
+    const v = versionEnRango(i, precioMin, precioMax);
+    if (v) elegirVersion(i, v.ref ? null : v.v);
+  });
 }
 function actualizarResumen(){
   const n = colVisible.filter(Boolean).length;
@@ -3940,8 +3953,14 @@ const PRECIO_PISO = Math.floor(Math.min(...PRECIOS_OK) / 1000) * 1000;
 const PRECIO_TECHO = Math.ceil(Math.max(...PRECIOS_OK) / 1000) * 1000;
 let precioMin = PRECIO_PISO, precioMax = PRECIO_TECHO, precioSinDato = true;
 function precioOk(i){
-  const p = PRECIO_CMP[i];
-  return p == null ? precioSinDato : (p >= precioMin && p <= precioMax);
+  // Entra si la versión de la tabla o una versión con su equipamiento cargado cae en el rango (etapa 4 del issue #224). Las versiones
+  // se bajan recién cuando se angosta el rango (precioConVersiones); hasta que llegan, cuenta solo la de la tabla.
+  const l = preciosConDatos(i);
+  return !l.length ? precioSinDato : l.some(x => x.u >= precioMin && x.u <= precioMax);
+}
+const precioLibre = () => precioMin === PRECIO_PISO && precioMax === PRECIO_TECHO;
+function precioConVersiones(){
+  if (!precioLibre() && !VERS_DATOS) cargarVersiones().then(() => { if (!precioLibre()) renderModelList(); }).catch(() => {});
 }
 
 function matchesFacets(i){
@@ -4222,7 +4241,7 @@ function precioCambio(e){
   // Los dos controles no se cruzan: el que se mueve empuja al otro.
   if (lo > hi){ if (e && e.target === precioMinIn) hi = lo; else lo = hi; }
   precioMin = lo; precioMax = hi; precioSinDato = precioSdIn.checked;
-  precioSync(); renderModelList();
+  precioSync(); renderModelList(); precioConVersiones();
 }
 precioMinIn.addEventListener('input', precioCambio);
 precioMaxIn.addEventListener('input', precioCambio);
@@ -4233,7 +4252,7 @@ precioMaxIn.addEventListener('input', precioCambio);
   if (lo > hi){ if (id === 'precioMinNum') hi = lo; else lo = hi; }
   precioMin = lo; precioMax = hi; precioSinDato = precioSdIn.checked;
   e.target.value = id === 'precioMinNum' ? lo : hi;
-  precioSync(); renderModelList();
+  precioSync(); renderModelList(); precioConVersiones();
 }));
 precioSdIn.addEventListener('change', precioCambio);
 document.getElementById('precioResetBtn').addEventListener('click', () => {

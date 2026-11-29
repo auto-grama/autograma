@@ -181,3 +181,26 @@ test('Ayudame a elegir deja entrar un modelo por otra versión solo si tiene su 
   expect(r.pendEntra).toBe(false);
   expect(r.intacta && r.intacta2, 'la columna vuelve a sus datos').toBe(true);
 });
+
+// Etapa 4: el Presupuesto del panel deja entrar un modelo por una versión con equipamiento, y al comparar la columna muestra esa versión.
+test('el Presupuesto del panel entra por versión y la comparación muestra la versión que entra', async ({ page }) => {
+  await page.goto('/index.html?tabla');
+  const caso = await page.evaluate(async () => {
+    await cargarVersiones();
+    for (let i = 0; i < CARS.length; i++){
+      const l = preciosConDatos(i), ref = l.find(x => x.ref), otra = l.find(x => !x.ref && ref && ref.u - x.u > 3000);
+      if (otra) return { i, slug: otra.v, lo: Math.floor(otra.u / 1000) * 1000, hi: Math.floor(otra.u / 1000) * 1000 + 999, ref: ref.u };
+    }
+    return null;
+  });
+  test.skip(!caso, 'no hay una versión con datos más barata que la de la tabla');
+  await page.evaluate(c => {
+    openModal();
+    const mn = document.getElementById('precioMinNum'), mx = document.getElementById('precioMaxNum');
+    mn.value = c.lo; mn.dispatchEvent(new Event('change')); mx.value = c.hi; mx.dispatchEvent(new Event('change'));
+  }, caso);
+  expect(await page.evaluate(i => precioOk(i), caso.i)).toBe(true);
+  await page.click('#compareBtn');
+  await expect(page.locator('th[data-idx="' + caso.i + '"] .version-sel')).toHaveValue(caso.slug);
+  await expect(page).toHaveURL(/~/);
+});

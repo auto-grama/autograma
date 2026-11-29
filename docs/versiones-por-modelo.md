@@ -190,9 +190,11 @@ que el precio de la versión `ref: true` sea el de la fila de precio de `DATA`.
   de las que entran). El «casi» por precio se mide con la versión más cercana. Si entra por otra versión, su puntaje y sus motivos
   salen de esa versión: `elegirConVersion` pone en memoria sus filas, su precio, su tracción y su CV en la columna solo mientras se
   calcula ese auto, recalcula los percentiles y el equipamiento por dólar, y deja todo como estaba. La tarjeta dice «Versión: precio».
-  `versiones.json` se baja recién cuando hay un presupuesto. **El Presupuesto del panel «Elegir autos» sigue con el precio de la versión
-  de la tabla**: pasarlo a versiones pide elegir esa versión en la columna al comparar. Falta eso, las promos y el historial por versión,
-  y las páginas estáticas por versión. `precioDesde(i)` ya da el precio más bajo del modelo.
+  `versiones.json` se baja recién cuando hay un presupuesto. `precioDesde(i)` da el precio más bajo del modelo.
+- **Etapa 4, cuarta parte (2026-11-29): el Presupuesto del panel por versión.** `precioOk` deja entrar un modelo si la versión de la
+  tabla o una con su equipamiento cae en el rango (`versiones.json` se baja al angostar el rango: `precioConVersiones`). Al comparar,
+  cada columna que entró solo por otra versión la muestra elegida en su selector (`versionesDelPresupuesto`); una versión elegida a mano
+  dentro del rango se respeta. Falta: las promos y el historial por versión, y las páginas estáticas por versión.
 
 ## Decisiones (respuestas de Sebastián del 2026-11-27)
 

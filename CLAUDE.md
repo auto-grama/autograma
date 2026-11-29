@@ -596,7 +596,8 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   (`cvDesdeKw`) y vuelve a marcar con las funciones de siempre. La URL: `?autos=modelo~sufijo` (o `?v=` con todos los autos). La ficha suma
   «En qué se diferencian» (`pintarVersionesDif`). **Ayudame a elegir** deja entrar un modelo por otra versión solo si esa versión tiene
   su equipamiento cargado (decisión de Sebastián del 2026-11-29), y entonces el puntaje y los motivos salen de esa versión
-  (`elegirConVersion`). Lo que falta de la etapa 4 está en `docs/versiones-por-modelo.md`.
+  (`elegirConVersion`). El **Presupuesto del panel** también entra por versión, y al comparar la columna muestra la versión que entra
+  (`versionesDelPresupuesto`). Lo que falta de la etapa 4 está en `docs/versiones-por-modelo.md`.
 
 ## Ciclos, potencia total y garantía (2026-10-04)
 
