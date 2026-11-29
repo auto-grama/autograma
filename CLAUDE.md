@@ -135,7 +135,7 @@ sitio, **Urbano (A), Chico (B), Mediano (C), Grande (D), Muy grande y Deportivo*
 `PICKUP_CLASE`, `segLabel`). **Minivans, por largo**: B < 4515 ≤ C < 4714 ≤ D, muy grande con 4825 y 6+ asientos.
 **Coupés y descapotables** van sin tamaño: `size: "dep"`, «Deportivo»; sus barras «contra los de su tamaño» los comparan
 entre ellos. «Muy grande»: SUV y minivans de 4825 mm o más y 6+ asientos, y las pickups full-size (16 autos). En Ayudame
-a elegir el tamaño va **después** del tipo de auto, con la palabra y debajo la letra y autos conocidos («B · 208, Cronos,
+a elegir el tamaño va **después** del tipo de auto, con la palabra y debajo la letra y autos conocidos («B», y abajo «208, Cronos,
 Yaris Cross»: los más patentados de 2026 de cada segmento en la tabla; en el celular la letra queda en el botón y los
 ejemplos van en una nota debajo, `seg-ej-nota`); si se eligen solo deportivos, el tamaño queda
 grisado y sin efecto, y con deportivos y otros tipos, el tamaño filtra a los otros. La regla está en
@@ -416,6 +416,24 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   **Propuestas aprobadas por Mati (mismo día):** el botón de ayuda dice «Cómo leer los datos» (sirve a la Tabla y al Ranking), el título
   es «Elegí tu 0 km» y la barra de las páginas que arma `herramientas-paginas.py` en el celular es como `#barra`: logo y «Más» (un `<details>`,
   Esc lo cierra) en una fila y las pestañas debajo; Novedades y Quién hace esto se marcan con `aria-current`. `barra.spec.js`.
+  **Quinta pasada (mismo día; revisiones de accesibilidad, crítica de diseño, ui-ux-pro-max y ux-copy):** la tabla de versiones de la ficha va en
+  una caja que se desliza (`.ficha-vers-caja`, `role="region"`, `aria-label="Versiones"`, `tabindex="0"`: a 320 px desbordaba la ficha); Ayudame a
+  elegir no desborda a 320 px (`fieldset{min-width:0}`, columnas `minmax(0,1fr)`; por debajo de 360 px los tamaños van de a dos); los links de
+  Concesionarios, Dónde comprarlo y la ficha reciben el toque en 24 px; los mangos del presupuesto, en 44 × 44 (la zona crece hacia afuera, sin
+  tapar la barra del medio) y las flechitas en 44 × 44; las casillas miden 1,1 rem con `accent-color`; la letra chica (créditos y vista de la
+  foto, servicios y marcas de cada local, estimado del Ranking, mini-botones, relación de cada marca, `small` de la comparación, rótulos de la
+  ficha) va en .75 rem como mínimo (en el celular, .9 rem; el estimado del Ranking sigue en .768 para no apretar los nombres). En el celular apaisado el buscador, el orden y plegar van detrás de «Herramientas», como
+  en el vertical (la foto del primer auto bajó de 330 a 290 px). **Ficha:** el precio y «Desde …, N versiones» van debajo del nombre
+  (`#fichaPrecio`, `desdeInfo`) y no se repiten en los datos; «Dónde comprarlo» es el botón lleno y «Ver todos sus datos en la tabla», «Seguir»
+  y «Sumar a mi comparación» van como secundarios de borde fino. **Ayudame a elegir:** el cartel de cada opción se abre solo con un puntero que
+  pasa por encima (`hover:hover`) o con el foco del teclado, nunca al tocar, y elegir una opción lo cierra; en el celular la ayuda del
+  deslizador va detrás de un «?» (`.presu-ayuda-btn`); «Empezar de nuevo» se muestra solo si hay alguna respuesta. **Concesionarios:** filtros
+  en grilla y el segundo desplegable se llama «Tu provincia» («Tu partido o departamento»). En la Tabla, un auto sin video reserva el lugar del
+  botón (`.th-video-vacio`, invisible). Las páginas que arma `herramientas-paginas.py` usan Barlow Condensed en `h1` y `h2` (solo esa
+  `@font-face`, ~20 KB por página; las cinco de `index.html` triplicaban cada una de las ~700 páginas). Textos: «Dónde flojea», «Similares para
+  comparar», «Buscar una característica…», «Todavía no hay una foto de esta versión…», estados largos «Todavía no se lanzó en Argentina» y
+  «Ya no se vende» (cortos «No lanzado» y «Discontinuado»; las páginas generadas usan los largos), el error de la red de concesionarios
+  pide recargar y su estado vacío dice qué probar. `revisiones-29-11.spec.js` y `pulido.spec.js`.
 - **Arreglos medidos** (2026-10-10, auditoría con Playwright): la portada decide la vista antes de
   pintar (`arranca-elegir` en el `<head>`: el salto medía 0,56 de CLS); las miniaturas llevan
   `loading="lazy"` (el panel cerrado bajaba 124 fotos, 1,15 MB); en el celular la tabla usa

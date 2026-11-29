@@ -44,7 +44,7 @@ def fv(slug):
     if slug not in _HUELLAS: _HUELLAS[slug] = huella_fotos(slug)
     return '?v=' + _HUELLAS[slug]
 img_auto = lambda slug: f'/fotos/{slug}-1.jpg{fv(slug)}' if tiene_foto(slug) else f'/fotos/mini/{slug}.jpg{fv(slug)}'
-SIN_FOTO = 'Todavía no tenemos una foto de esta versión: es la silueta de su carrocería.'
+SIN_FOTO = 'Todavía no hay una foto de esta versión: es la silueta de su carrocería.'
 # El formulario de sugerencias (el mismo que FORM_SUGERENCIAS del script; entry.1360569446 = Auto).
 # Microsoft Clarity (2026-11-04, pedido de Mati): única excepción a "sin JS externo"; mide visitas, clics y scroll.
 CLARITY_ID = 'z8m6ec1hi3'
@@ -75,6 +75,14 @@ BARRA_CSS = ('.barra{border-bottom:1px solid var(--line)}'
              '.barra-mas[open] summary::after{transform:translateY(-2px) rotate(180deg)}'
              '.barra-mas nav{position:absolute;right:16px;top:100%;z-index:10;flex-direction:column;gap:0;min-width:12rem;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 0}'
              '.barra-mas nav a{display:block;padding:12px 16px;font-size:1rem}.barra-mas nav a[aria-current]{box-shadow:inset 3px 0 0 var(--accent)}}')
+# Títulos en Barlow Condensed, como el sitio (quinta pasada, 2026-11-29). Solo esa letra: la @font-face pesa unos 20 KB y
+# cada página pesa unos 30; las cinco de index.html (105 KB) triplicaban cada una de las ~700 páginas. El texto sigue
+# con la letra del sistema.
+def _fuente_titulos():
+    s = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
+    m = re.search(r"@font-face\{font-family:'Barlow Condensed';[^}]*\}", s)
+    return m.group(0) + "h1,h2{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:700}" if m else ''
+BARRA_CSS = _fuente_titulos() + BARRA_CSS
 # Esc cierra «Más» y devuelve el foco a su botón.
 BARRA_JS = ('<script>document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;'
             'document.querySelectorAll("details.barra-mas[open]").forEach(function(d){d.open=false;d.querySelector("summary").focus()})})</script>')
@@ -96,8 +104,8 @@ DIR_VS = os.path.join(RAIZ, 'comparar')
 
 TIPO = {'ev': '100% eléctrico', 'phev': 'híbrido enchufable', 'hev': 'híbrido', 'mhev': 'mild-hybrid',
         'ice': 'naftero o diésel', 'tbd': 'propulsión a confirmar'}
-ESTADO = {'venta': 'A la venta', 'preventa': 'En preventa', 'nolanzado': 'No lanzado todavía',
-          'discontinuado': 'Discontinuado'}
+ESTADO = {'venta': 'A la venta', 'preventa': 'En preventa', 'nolanzado': 'Todavía no se lanzó en Argentina',
+          'discontinuado': 'Ya no se vende'}
 SENTINELA = {'YES': 'Sí', 'NO': 'No', 'OPT': 'Opcional', 'ND': 'Sin dato'}
 
 
