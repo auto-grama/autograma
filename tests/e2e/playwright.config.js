@@ -16,6 +16,11 @@ module.exports = defineConfig({
   timeout: 20_000,
   expect: { timeout: 5_000 },
   fullyParallel: true,
+  // En la computadora, como mucho 3 a la vez: cada uno abre un Chrome con la página entera (4,3 MB, más de
+  // 80.000 elementos). Con los 8 que Playwright elige en una máquina de 16 núcleos y poca memoria libre, las
+  // páginas no cargaban en 15 s y fallaban más de 350 tests sin que el sitio tuviera nada roto. GitHub Actions
+  // sigue con su número de siempre.
+  workers: process.env.CI ? undefined : 3,
   reporter: [['list']],
   use: {
     baseURL: `http://127.0.0.1:${PUERTO}`,

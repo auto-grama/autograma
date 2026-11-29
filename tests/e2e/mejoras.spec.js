@@ -377,6 +377,7 @@ test('accesibilidad y carga: el panel "Elegir autos" se maneja con teclado y sus
 
 test('botón Atrás: deshace el último paso (ficha, Grupos, vista, comparar) sin salir del sitio', async ({ page }) => {
   // Pedido del 2026-10-10 (Baymard: el 59% de los sitios lo rompe).
+  test.setTimeout(60_000);   // seis pasos que vuelven a dibujar la tabla entera: con la máquina cargada no entraba en 20 s
   await page.goto('/index.html?tabla');
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
   const inicio = page.url();
