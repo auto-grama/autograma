@@ -18,7 +18,8 @@ async function abrir(page, query = ''){
 }
 
 // El presupuesto es un deslizador (2026-11-01): para fijar un rango sin arrastrar se escribe la respuesta y se repinta.
-const fijarPresu = (page, v) => page.evaluate(x => { elegirResp.presu = x; pintarElegir(true); }, v);
+// Con un presupuesto, Ayudame a elegir baja versiones.json y vuelve a calcular (etapa 4 del issue #224): se espera esa segunda pasada.
+const fijarPresu = (page, v) => page.evaluate(async x => { if (x) await cargarVersiones(); elegirResp.presu = x; pintarElegir(true); }, v);
 
 test('ayudame a elegir: la franja de precio es piso y techo, y con enchufe en casa van los que se enchufan', async ({ page }) => {
   // Pedido del 2026-10-09: "35.001 a 45.000" no trae autos de 30.000, y con enchufe en casa

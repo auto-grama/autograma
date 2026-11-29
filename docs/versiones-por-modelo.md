@@ -183,8 +183,16 @@ que el precio de la versión `ref: true` sea el de la fila de precio de `DATA`.
   equipamiento lado a lado (de la más barata a la más cara), solo las filas de versión que cambian entre ellas (con `cleanVal`, como
   «Solo diferencias»), y por cada versión lo que suma contra la anterior más barata: lo que tiene ✓ y la otra marca «No» (nunca contra
   un s/d), con «Por $ X más» si las dos publican en la misma moneda (`pintarVersionesDif`). Los datos de la versión de la tabla son
-  los cargados (`DATA_REF`), aunque en la tabla se haya elegido otra. Falta: `PRECIO_DESDE` en el Presupuesto y en Ayudame a elegir,
-  las promos y el historial por versión, y las páginas estáticas por versión.
+  los cargados (`DATA_REF`), aunque en la tabla se haya elegido otra.
+- **Etapa 4, tercera parte (2026-11-29): Ayudame a elegir por versión** (decisión de Sebastián: «solo con equipamiento»). Con un
+  presupuesto marcado, un modelo entra si la versión de la tabla o **una versión con sus 52 filas cargadas** cae en la franja; una
+  versión con solo el precio (`pend`) no lo hace entrar (`preciosConDatos`, `versionEnRango`: la de la tabla si entra, si no la más cara
+  de las que entran). El «casi» por precio se mide con la versión más cercana. Si entra por otra versión, su puntaje y sus motivos
+  salen de esa versión: `elegirConVersion` pone en memoria sus filas, su precio, su tracción y su CV en la columna solo mientras se
+  calcula ese auto, recalcula los percentiles y el equipamiento por dólar, y deja todo como estaba. La tarjeta dice «Versión: precio».
+  `versiones.json` se baja recién cuando hay un presupuesto. **El Presupuesto del panel «Elegir autos» sigue con el precio de la versión
+  de la tabla**: pasarlo a versiones pide elegir esa versión en la columna al comparar. Falta eso, las promos y el historial por versión,
+  y las páginas estáticas por versión. `precioDesde(i)` ya da el precio más bajo del modelo.
 
 ## Decisiones (respuestas de Sebastián del 2026-11-27)
 

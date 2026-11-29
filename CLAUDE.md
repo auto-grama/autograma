@@ -593,8 +593,10 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   el historial de precio arranca de nuevo (un cambio de versión no es una suba ni una baja).
 - **Selector de versión** (etapa 4, 2026-11-29): debajo del precio de cada columna, `.version-sel` con las versiones que tienen equipamiento
   (nunca las `pend`). Cambia en memoria las filas de versión y el precio de esa columna (`ponerCelda`, `DATA_REF`), rehace la de CV
-  (`cvDesdeKw`) y vuelve a marcar con las funciones de siempre. La URL: `?autos=modelo~sufijo` (o `?v=` con todos los autos). Lo que falta de la
-  etapa 4 está en `docs/versiones-por-modelo.md`.
+  (`cvDesdeKw`) y vuelve a marcar con las funciones de siempre. La URL: `?autos=modelo~sufijo` (o `?v=` con todos los autos). La ficha suma
+  «En qué se diferencian» (`pintarVersionesDif`). **Ayudame a elegir** deja entrar un modelo por otra versión solo si esa versión tiene
+  su equipamiento cargado (decisión de Sebastián del 2026-11-29), y entonces el puntaje y los motivos salen de esa versión
+  (`elegirConVersion`). Lo que falta de la etapa 4 está en `docs/versiones-por-modelo.md`.
 
 ## Ciclos, potencia total y garantía (2026-10-04)
 

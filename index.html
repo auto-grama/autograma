@@ -3545,6 +3545,34 @@ const SIM_PRECIO = simColumna(FILA_PRECIO).map((p, i) => precioPesosPub(FILA_PRE
 const SIM_PESOS = (() => { const f = DATA.flatMap(cat => cat[1]).find(r => r[0] === FILA_PRECIO); return CARS.map((_, i) => f ? precioPesosPub(f[i + 1]) : null); })();
 const PRECIO_CMP = CARS.map((_, i) => SIM_PRECIO[i] != null ? SIM_PRECIO[i] : SIM_PESOS[i] != null ? Math.round(SIM_PESOS[i] / DOLAR_BNA.venta) : null);
 // El precio como lo publica la marca y, si es en dólares, también en pesos: "USD 30.000 ($ 46,8 M)".
+// El precio de cada versión para comparar (etapa 4 del issue #224): el de la tabla es PRECIO_CMP (así el ranking por precio y las barras
+// no cambian) y el de las demás, su precio de VERSIONES_PRECIO en dólares (la lista en pesos, al BNA, como pctlValor). El Presupuesto
+// del panel y Ayudame a elegir dejan entrar un modelo si alguna versión cae en el rango. Se calcula la primera vez que hace falta:
+// VERSIONES_PRECIO se define más abajo en el script.
+let PRECIOS_VERS = null;
+function preciosVersiones(i){
+  if (!PRECIOS_VERS){
+    let vp;
+    try { vp = VERSIONES_PRECIO; } catch (e){ return PRECIO_CMP[i] == null ? [] : [{ v: SLUG_AUTO[i], ref: true, u: PRECIO_CMP[i] }]; }
+    PRECIOS_VERS = CARS.map((_, k) => {
+      const l = (vp[SLUG_AUTO[k]] || []).map(x => ({ v: x.v, n: x.n, p: x.p, ref: !!x.ref, pend: !!x.pend, u: x.ref ? PRECIO_CMP[k] : pctlValor(x.p, FILA_PRECIO) }))
+        .filter(x => x.u != null);
+      return l.length ? l : PRECIO_CMP[k] == null ? [] : [{ v: SLUG_AUTO[k], ref: true, u: PRECIO_CMP[k] }];
+    });
+  }
+  return PRECIOS_VERS[i];
+}
+// Las que pueden hacer entrar al modelo en Ayudame a elegir (decisión de Sebastián del 2026-11-29): la de la tabla y las que tienen sus
+// 52 filas cargadas y ya bajadas (VERS_DATOS). Una versión con solo el precio no hace entrar al modelo.
+let VERS_DATOS = null;
+const preciosConDatos = i => preciosVersiones(i).filter(x => x.ref || (!x.pend && VERS_DATOS && VERS_DATOS.versiones[x.v]));
+// El precio más bajo del modelo, contando todas sus versiones (PRECIO_DESDE del diseño).
+const precioDesde = i => { const l = preciosVersiones(i); return l.length ? Math.min(...l.map(x => x.u)) : null; };
+// La versión que entra en un rango: la de la tabla si entra; si no, la más cara de las que entran (la más parecida a la columna).
+function versionEnRango(i, min, max){
+  const l = preciosConDatos(i).filter(x => (min == null || x.u >= min) && (max == null || x.u <= max));
+  return l.find(x => x.ref) || l.sort((a, b) => b.u - a.u)[0] || null;
+}
 const precioDosMonedas = i => SIM_PRECIO[i] != null ? 'USD ' + FMT_ENTERO.format(SIM_PRECIO[i]) + ' (' + pesosCorto(aPesos(SIM_PRECIO[i])) + ')'
   : SIM_PESOS[i] != null ? pesosCorto(SIM_PESOS[i]) : null;
 // Un monto en dólares de un filtro, con su equivalente en pesos: "USD 30.000 ($ 46,8 M)".
@@ -6398,6 +6426,7 @@ async function pintarVersionesDif(i){
 let VERS_JSON = null;
 const cargarVersiones = () => VERS_JSON || (VERS_JSON = fetch('versiones.json')
   .then(r => { if (!r.ok) throw new Error('versiones.json ' + r.status); return r.json(); })
+  .then(j => (VERS_DATOS = j))
   .catch(e => { VERS_JSON = null; throw e; }));
 var VERSION_COL = {};            // índice del auto -> slug de la versión elegida (la de la tabla no se anota)
 const DATA_REF = new Map();      // 'fila\u0000índice' -> la celda original de DATA, para volver a la versión de la tabla
@@ -7477,7 +7506,8 @@ const presuArriba = v => Math.ceil(v / presuPaso(v)) * presuPaso(v);
 const PRESU_INICIAL_AUTOS = 30;   // cuántos autos entran en el rango de arranque (como las franjas de antes: 30 a 33)
 const presuLeer = s => { const [a, b] = s.split('-'); return { min: +a, max: b === '' || b == null ? null : +b }; };
 const presuTexto = (min, max) => min + '-' + (max == null || max >= PRESU_TOPE ? '' : max);
-const presuCuenta = (min, max) => PRESU_PRECIOS.filter(p => p >= min && (max == null || p <= max)).length;
+// Cuántos autos a la venta entran en el rango: por la versión de la tabla o por una versión con su equipamiento cargado (etapa 4, #224).
+const presuCuenta = (min, max) => CARS.filter((c, i) => c.status === 'venta' && preciosConDatos(i).some(x => x.u >= min && (max == null || x.u <= max))).length;
 // Rango de arranque (2026-11-07, pedido de Mati): desde el piso hasta el precio del 12.º auto más barato que cumple todo lo demás que dejan armado las
 // respuestas (propulsión, tamaño, plazas…), para que la primera pantalla ya muestre autos que cumplen. Si cumplen menos que las sugerencias, el rango de
 // siempre (los 30 más baratos). Se calcula con las respuestas del momento, así que se usa recién al dibujar (no al cargar el script).
@@ -7760,8 +7790,11 @@ function elegirDesvio(i, r){
   }
   if (r.presu){
     const [pMin, pMax] = r.presu.split('-').map(x => x === '' ? null : +x);
-    const p = PRECIO_CMP[i];
-    if (p == null) return fallas.length ? null : 'sinprecio';
+    // Entra si alguna versión cae en la franja; si ninguna, el «casi» se mide con la más cercana (etapa 4 del issue #224).
+    const l = preciosConDatos(i);
+    if (!l.length) return fallas.length ? null : 'sinprecio';
+    const lejos = x => x.u > (pMax == null ? Infinity : pMax) ? (x.u - pMax) / pMax : x.u < (pMin == null ? -Infinity : pMin) ? (pMin - x.u) / pMin : 0;
+    const p = l.slice().sort((a, b) => lejos(a) - lejos(b))[0].u;
     const arriba = pMax != null && p > pMax, abajo = pMin != null && p < pMin;
     if (arriba || abajo){
       const dif = arriba ? p - pMax : pMin - p, d = dif / (arriba ? pMax : pMin);
@@ -7776,16 +7809,47 @@ function elegirDesvio(i, r){
 // dentro de una franja, donde el precio ya no suma.
 const ELEGIR_EQUIPO_CATS = ['Seguridad pasiva', 'Asistencias a la conducción (ADAS)', 'Interior', 'Asientos', 'Multimedia', 'Luces', 'Vidrios y espejos', 'Aire acondicionado'];
 let ELEGIR_EQUIPO = null;
+// El de un solo auto: lo usa también elegirConVersion, que lo recalcula solo para el auto que entra por otra versión.
+const ELEGIR_EQUIPO_FILAS = () => DATA.filter(cat => ELEGIR_EQUIPO_CATS.includes(cat[0])).flatMap(cat => cat[1]);
+function elegirEquipoDe(j, filas){
+  let si = 0, no = 0;
+  (filas || ELEGIR_EQUIPO_FILAS()).forEach(f => { const v = cleanVal(f[j + 1] || ''); if (v === 'YES' || /^Sí\b/.test(v)) si++; else if (v === 'NO' || /^No\b/.test(v)) no++; });
+  return si + no >= 20 ? si / (si + no) : null;
+}
 function elegirEquipo(i){
-  if (!ELEGIR_EQUIPO){
-    const filas = DATA.filter(cat => ELEGIR_EQUIPO_CATS.includes(cat[0])).flatMap(cat => cat[1]);
-    ELEGIR_EQUIPO = CARS.map((c, j) => {
-      let si = 0, no = 0;
-      filas.forEach(f => { const v = cleanVal(f[j + 1] || ''); if (v === 'YES' || /^Sí\b/.test(v)) si++; else if (v === 'NO' || /^No\b/.test(v)) no++; });
-      return si + no >= 20 ? si / (si + no) : null;
-    });
-  }
+  if (!ELEGIR_EQUIPO){ const filas = ELEGIR_EQUIPO_FILAS(); ELEGIR_EQUIPO = CARS.map((c, j) => elegirEquipoDe(j, filas)); }
   return ELEGIR_EQUIPO[i];
+}
+// Ayudame a elegir por versión (decisión de Sebastián del 2026-11-29): si un modelo entra en la franja por una versión que no es la
+// de la tabla, su puntaje y sus motivos salen de esa versión. Mientras se calcula ese auto, su columna toma en memoria las filas de la
+// versión (como el selector de la tabla, sin tocar la tabla), su precio, su tracción y su CV, y los percentiles se recalculan; después
+// todo vuelve a como estaba.
+function elegirVersionDe(i, r){
+  if (!r.presu || !VERS_DATOS) return null;
+  const [a, b] = r.presu.split('-').map(x => x === '' ? null : +x);
+  const v = versionEnRango(i, a, b);
+  return v && !v.ref && VERS_DATOS.versiones[v.v] ? v : null;
+}
+function elegirConVersion(i, r, fn){
+  const v = elegirVersionDe(i, r);
+  if (!v) return fn(null);
+  const celdas = VERS_DATOS.versiones[v.v].celdas, antes = [];
+  const poner = (f, c) => { const row = FILA_POR_NOMBRE[f]; if (row){ antes.push([row, row[i + 1]]); row[i + 1] = c; } };
+  VERS_DATOS.filas.forEach(f => { const c = celdas[f]; if (c != null && c !== '=ref') poner(f, c); });
+  poner(FILA_CV, cvDesdeKw(FILA_POR_NOMBRE[FILA_KW][i + 1]));
+  poner(FILA_PRECIO, v.p);
+  const guard = { pctl: ELEGIR_PCTL, equipo: ELEGIR_EQUIPO, trac: TRACCION[i], cmp: PRECIO_CMP[i] };
+  const t = cleanVal(String(FILA_POR_NOMBRE['Tracción'][i + 1]));
+  TRACCION[i] = /^s\/d/.test(t) ? 'Sin dato' : t;
+  // Solo cambia este auto: su equipamiento se recalcula a él solo, y los percentiles de las filas que se usen, al pedirlas.
+  elegirEquipo(i);
+  const eq = ELEGIR_EQUIPO.slice(); eq[i] = elegirEquipoDe(i);
+  PRECIO_CMP[i] = v.u; ELEGIR_PCTL = null; ELEGIR_EQUIPO = eq;
+  try { return fn(v); }
+  finally {
+    for (let k = antes.length - 1; k >= 0; k--) antes[k][0][i + 1] = antes[k][1];
+    ELEGIR_PCTL = guard.pctl; ELEGIR_EQUIPO = guard.equipo; TRACCION[i] = guard.trac; PRECIO_CMP[i] = guard.cmp;
+  }
 }
 function elegirCalcular(r){
   const plazas = +r.plazas, neutral = elegirRespondidas(r) < ELEGIR_MIN_RESP;
@@ -7798,11 +7862,11 @@ function elegirCalcular(r){
     desvio[i] = d; return true;
   });
   // El equipamiento por dólar se compara entre los que cumplen.
-  const porDolar = cands.filter(i => desvio[i] === 0 && elegirEquipo(i) != null && PRECIO_CMP[i]).map(i => [i, elegirEquipo(i) / PRECIO_CMP[i]]);
+  const porDolar = cands.filter(i => desvio[i] === 0).map(i => elegirConVersion(i, r, () => elegirEquipo(i) != null && PRECIO_CMP[i] ? [i, elegirEquipo(i) / PRECIO_CMP[i]] : null)).filter(Boolean);
   const pctDolar = {};
   porDolar.forEach(([i, v]) => { pctDolar[i] = porDolar.filter(x => x[1] < v).length / Math.max(1, porDolar.length - 1); });
   const filas = ELEGIR_FILAS[r.uso].concat(plazas >= 6 ? ['Volumen de baúl/carga (L)'] : []);
-  const res = cands.map(i => {
+  const res = cands.map(i => elegirConVersion(i, r, () => {
     const c = CARS[i], fit = elegirFit(c.type, r);
     // Consumo de un enchufable: no se compara (cada ficha lo mide distinto; ver RK_APARTE).
     const ps = filas.filter(n => !(c.type === 'phev' && n === 'Consumo de combustible (L/100km)')).map(n => [n, elegirPctl(n)[i]]).filter(x => x[1]);
@@ -7838,7 +7902,10 @@ function elegirCalcular(r){
     const prop = { ev: 'eléctrico', phev: 'enchufable', hev: 'híbrido', mhev: 'mild-hybrid', ice: 'nafta o diésel' }[c.type] || '';
     // El precio en las dos monedas (2026-10-29, issue #60): "USD 30.000 ($ 46,8 M)". Si con la
     // propulsión no entra en el renglón, la propulsión abre el renglón de abajo.
-    const precioTxt = precioDosMonedas(i), Prop = prop.charAt(0).toUpperCase() + prop.slice(1);
+    // Si la que entra en la franja es otra versión (etapa 4 del issue #224), la tarjeta dice cuál y su precio como lo publica la marca.
+    const franja = r.presu ? r.presu.split('-').map(x => x === '' ? null : +x) : null;
+    const vr = franja ? versionEnRango(i, franja[0], franja[1]) : null;
+    const precioTxt = vr && !vr.ref ? vr.n + ': ' + visiblePrecio(vr.p) : precioDosMonedas(i), Prop = prop.charAt(0).toUpperCase() + prop.slice(1);
     const propArriba = !precioTxt || !prop || (precioTxt + ', ' + prop).length <= 26;
     motivos.push(!precioTxt ? Prop : propArriba && prop ? precioTxt + ', ' + prop : precioTxt);
     // Cuatro renglones (2026-10-10): precio y propulsión, cómo es el auto (tipo, tamaño, largo y
@@ -7872,7 +7939,7 @@ function elegirCalcular(r){
     const casi = desvio[i] ? desvio[i].txt : '';
     // Con el "casi" arriba quedan 3 renglones para lo demás: siempre 4 en total.
     return { i, puntos, parte, casi, neutral, d: desvio[i] ? desvio[i].d : 0, motivos: motivos.concat(resto).filter(Boolean).slice(0, casi ? 3 : 4), flojo };
-  });
+  }));
   // Con menos de ELEGIR_MIN_RESP respuestas no hay con qué puntuar: van primero los más patentados en 2026.
   const orden = (a, b) => neutral ? ventas(b.i) - ventas(a.i) || b.puntos - a.puntos : b.puntos - a.puntos;
   const cumplen = res.filter(x => !x.casi).sort(orden);
@@ -7897,6 +7964,8 @@ function elegirCalcular(r){
 function pintarElegir(cambio){
   Object.assign(elegirResp, elegirNorm(elegirResp));
   if (elegirResp.presu === null) elegirResp.presu = '';
+  // Con un presupuesto, las versiones con equipamiento pueden hacer entrar a su modelo: se bajan una vez y se vuelve a calcular.
+  if (elegirResp.presu && !VERS_DATOS) cargarVersiones().then(() => { if (vistaActual === 'elegir') pintarElegir(false); }).catch(() => {});
   const r = elegirResp, out = elegirCalcular(r);
   const hoja = document.getElementById('elegirHoja');
   // Si una respuesta no mueve las sugerencias, se dice: si no, parece que no recalculó.
