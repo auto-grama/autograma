@@ -92,7 +92,7 @@ test('el encabezado dice desde cuánto y cuántas versiones, y la ficha las list
   const desde = page.locator('th[data-idx="' + SLUGS.indexOf(modelo) + '"] .precio-desde');
   await expect(desde).toContainText(lista.length + ' versiones');
   await page.goto('/index.html?auto=' + modelo);
-  const filasFicha = page.locator('.ficha-versiones tbody tr');
+  const filasFicha = page.locator('.ficha-versiones > .ficha-vers-caja tbody tr');
   await expect(filasFicha).toHaveCount(lista.length);
   await expect(page.locator('.ficha-versiones tr.ref')).toHaveCount(1);
   const precios = await page.evaluate(m => versionesDe(SLUG_AUTO.indexOf(m)).map(x => x.u), modelo);
@@ -134,4 +134,19 @@ test('el selector de versión cambia la columna, queda en la URL y vuelve a la v
   await expect(celda).toContainText(visible(original).slice(0, 20));
   await expect(page).not.toHaveURL(/~/);
   expect(await page.evaluate(j => FILA_POR_NOMBRE['Precio de lista (versión más completa de la tabla)'][j + 1], i)).toBe(PRECIO_DATA[i]);
+});
+
+// Etapa 4: la ficha muestra las versiones con equipamiento lado a lado, solo con las filas que difieren entre ellas.
+test('la ficha compara las versiones con equipamiento, solo en las filas que cambian', async ({ page }) => {
+  const modelo = Object.keys(PRECIOS).find(m => PRECIOS[m].filter(x => x.ref || !x.pend).length > 2);
+  test.skip(!modelo, 'no hay un modelo con tres versiones con equipamiento');
+  const n = PRECIOS[modelo].filter(x => x.ref || !x.pend).length;
+  await page.goto('/index.html?auto=' + modelo);
+  const dif = page.locator('#fichaVersDif');
+  await expect(dif.locator('thead th')).toHaveCount(n + 1);
+  await expect(dif.locator('thead th.ref')).toHaveCount(1);
+  // Cada fila mostrada tiene al menos dos valores distintos (como «Solo diferencias»).
+  const filas = await dif.locator('tbody tr').evaluateAll(trs => trs.map(tr => [...tr.querySelectorAll('td')].map(td => td.textContent.trim())));
+  expect(filas.length).toBeGreaterThan(0);
+  for (const f of filas) expect(new Set(f).size, f.join(' | ')).toBeGreaterThan(1);
 });
