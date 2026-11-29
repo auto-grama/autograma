@@ -65,18 +65,31 @@ BARRA_CSS = ('.barra{border-bottom:1px solid var(--line)}'
              '.barra-marca{display:flex;flex-shrink:0}.barra-marca svg{display:block;height:36px;width:auto}'
              '.lg-t{fill:var(--ink)}.lg-v{fill:var(--accent)}'
              '.barra nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}'
-             '.barra a{text-decoration:none}.barra nav a{color:var(--ink2)}.barra nav a[aria-current]{color:var(--ink);font-weight:700}'
-             '.barra-vistas a{padding:4px 0}.barra-gral{margin-left:auto}'
-             '@media (max-width:640px){.barra-in{gap:6px 16px}.barra-vistas{flex-basis:100%;font-size:1rem}.barra-gral{margin-left:0}}')
+             '.barra a{text-decoration:none}.barra nav a{color:var(--ink2)}.barra nav a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}'
+             '.barra-vistas a{padding:4px 0}.barra-gral{margin-left:auto}.barra-mas{display:none}'
+             # En el celular (2026-11-29, como #barra de index.html): logo y «Más» en una fila, las pestañas debajo; «Más» abre lo general.
+             '@media (max-width:640px){.barra-in{gap:6px 16px;position:relative}.barra-vistas{order:3;flex-basis:100%;font-size:1rem}'
+             '.barra .barra-gral{display:none}.barra-mas{display:block;margin-left:auto}'
+             '.barra-mas summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:4px;font-size:1rem}'
+             '.barra-mas summary::-webkit-details-marker{display:none}.barra-mas summary::after{content:"";margin-left:8px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}'
+             '.barra-mas[open] summary::after{transform:translateY(-2px) rotate(180deg)}'
+             '.barra-mas nav{position:absolute;right:16px;top:100%;z-index:10;flex-direction:column;gap:0;min-width:12rem;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 0}'
+             '.barra-mas nav a{display:block;padding:12px 16px;font-size:1rem}.barra-mas nav a[aria-current]{box-shadow:inset 3px 0 0 var(--accent)}}')
+# Esc cierra «Más» y devuelve el foco a su botón.
+BARRA_JS = ('<script>document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;'
+            'document.querySelectorAll("details.barra-mas[open]").forEach(function(d){d.open=false;d.querySelector("summary").focus()})})</script>')
 
 def barra(actual=''):
     """La barra de arriba de cada página generada. `actual` es el link de la página en la que se está."""
     l = lambda href, txt: f'<a href="{href}"' + (' aria-current="page"' if txt == actual else '') + f'>{txt}</a>'
+    gral = (l('/?vista=concesionarios', 'Concesionarios') + l('/?vista=grupos', 'Grupos')
+            + l('/novedades', 'Novedades') + l('/quien-hace-esto', 'Quién hace esto'))
     return ('<header class="barra"><div class="barra-in">'
             f'<a class="barra-marca" href="/" aria-label="Autograma, ir al inicio">{LOGO_BARRA}</a>'
             '<nav class="barra-vistas" aria-label="Vistas">' + l('/', 'Ayudame a elegir') + l('/?tabla', 'Tabla') + l('/?vista=ranking', 'Ranking') + '</nav>'
-            '<nav class="barra-gral" aria-label="Más del sitio">' + l('/?vista=concesionarios', 'Concesionarios') + l('/?vista=grupos', 'Grupos')
-            + l('/novedades', 'Novedades') + l('/quien-hace-esto', 'Quién hace esto') + '</nav></div></header>')
+            '<nav class="barra-gral" aria-label="Más del sitio">' + gral + '</nav>'
+            '<details class="barra-mas"><summary>Más</summary><nav aria-label="Más del sitio (menú)">' + gral + '</nav></details>'
+            '</div></header>' + BARRA_JS)
 FORM_SUGERENCIAS = 'https://docs.google.com/forms/d/e/1FAIpQLSdytJoPO5w4I-AjJiVyj_wwnPmWQFWs9k3sfjOMgyMXEkgKyQ/viewform'
 DIR = os.path.join(RAIZ, 'autos')
 DIR_VS = os.path.join(RAIZ, 'comparar')

@@ -1879,8 +1879,8 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
   }
   /* Herramientas de la Tabla en el celular (2026-11-26, auditoría con Impeccable): la primera pantalla de la Tabla mostraba
      solo controles y ningún dato. Arriba quedan el buscador, las categorías y «Solo diferencias»; el orden, las barras, plegar
-     y «Cómo leer la tabla» van detrás de «Herramientas», e «Imprimir» pasa al menú «Más». En la computadora todo sigue a la
-     vista. En el Ranking no hay herramientas de la tabla: «Cómo leer la tabla» va a la vista. */
+     y «Cómo leer los datos» van detrás de «Herramientas», e «Imprimir» pasa al menú «Más». En la computadora todo sigue a la
+     vista. En el Ranking no hay herramientas de la tabla: «Cómo leer los datos» va a la vista. */
   .herr-btn{display:none}
   .herr-btn svg{transition:transform .15s ease-out}
   .herr-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -1977,7 +1977,7 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
   </div>
 
   <!-- Título grande: solo en Ayudame a elegir. En las otras vistas queda para los lectores de pantalla. -->
-  <h1 id="mainTitle"><span>Elegí tu 0km</span></h1>
+  <h1 id="mainTitle"><span>Elegí tu 0 km</span></h1>
   <p id="headerSubtitle">268 autos y sus fichas oficiales.</p>
   <div class="cota" aria-hidden="true"><span>268 autos</span></div>
 
@@ -2013,7 +2013,7 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
         <input type="checkbox" id="diffOnly">
         Solo diferencias
       </label>
-      <button class="legend-toggle" id="legendToggleBtn" type="button">Cómo leer la tabla</button>
+      <button class="legend-toggle" id="legendToggleBtn" type="button">Cómo leer los datos</button>
     </span>
   </div>
 </header>
@@ -5243,7 +5243,7 @@ function mostrarVista(v){
                     document.getElementById('catScroll'), document.querySelector('.diff-toggle'),
                     document.getElementById('herrTabla'), document.getElementById('difBox')])
     x.style.display = tabla ? '' : 'none';
-  // "Elegir autos" y "Cómo leer la tabla" son de la tabla y el ranking, no de las preguntas.
+  // "Elegir autos" y "Cómo leer los datos" son de la tabla y el ranking, no de las preguntas.
   document.getElementById('summaryBar').style.display = otra ? 'none' : '';
   document.getElementById('legendToggleBtn').style.display = otra ? 'none' : '';
   document.getElementById('toolbarTabla').style.display = otra ? 'none' : '';
@@ -5297,7 +5297,7 @@ const legendBox = document.getElementById('legendBox');
 document.getElementById('legendToggleBtn').addEventListener('click', ()=>{
   const isOpen = legendBox.style.display !== 'none';
   legendBox.style.display = isOpen ? 'none' : 'flex';
-  document.getElementById('legendToggleBtn').textContent = isOpen ? 'Cómo leer la tabla' : 'Ocultar la ayuda';
+  document.getElementById('legendToggleBtn').textContent = isOpen ? 'Cómo leer los datos' : 'Ocultar la ayuda';
 });
 
 function applyFilters(){
