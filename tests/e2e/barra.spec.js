@@ -79,3 +79,36 @@ test('las páginas generadas llevan la misma barra', async () => {
       expect(html, `${f}: ${href}`).toContain(href);
   }
 });
+
+// Propuestas aprobadas por Mati (2026-11-29): «Cómo leer los datos» sirve para la Tabla y el Ranking; «0 km» con espacio.
+test('el título dice «Elegí tu 0 km» y la ayuda «Cómo leer los datos» en la Tabla y el Ranking', async ({ page }) => {
+  await page.goto('/index.html');
+  await expect(page.locator('#mainTitle')).toHaveText('Elegí tu 0 km');
+  await page.goto('/index.html?vista=ranking');
+  await expect(page.locator('#legendToggleBtn')).toHaveText('Cómo leer los datos');
+});
+
+// Las páginas generadas en el celular: logo y «Más» en una fila, las pestañas debajo (antes, tres renglones y sin «Más»).
+test('en el celular, las páginas generadas llevan «Más» y marcan dónde se está', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/novedades.html');
+  const [logo, mas, vistas] = await Promise.all(['.barra-marca', '.barra-mas summary', '.barra-vistas'].map(s => page.locator(s).boundingBox()));
+  expect(Math.abs((logo.y + logo.height / 2) - (mas.y + mas.height / 2))).toBeLessThan(6);
+  expect(vistas.y).toBeGreaterThan(logo.y + logo.height - 1);
+  expect(mas.height).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('.barra-gral')).toBeHidden();
+  const menu = page.locator('.barra-mas nav');
+  await expect(menu).toBeHidden();
+  await page.locator('.barra-mas summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(menu).toBeVisible();
+  for (const t of ['Concesionarios', 'Grupos', 'Novedades', 'Quién hace esto']) await expect(menu.getByRole('link', { name: t })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Novedades' })).toHaveAttribute('aria-current', 'page');
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(page.locator('.barra-mas summary')).toBeFocused();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/quien-hace-esto.html');
+  await expect(page.locator('.barra-mas')).toBeHidden();
+  await expect(page.locator('.barra-gral a[aria-current="page"]')).toHaveText('Quién hace esto');
+});

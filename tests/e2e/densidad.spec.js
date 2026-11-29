@@ -1,5 +1,5 @@
 // Menos controles antes del dato (2026-11-26, auditoría con Impeccable). En el celular la primera pantalla de la Tabla mostraba
-// solo controles: el orden, las barras, plegar y «Cómo leer la tabla» pasaron detrás de «Herramientas», e «Imprimir» al menú «Más».
+// solo controles: el orden, las barras, plegar y «Cómo leer los datos» pasaron detrás de «Herramientas», e «Imprimir» al menú «Más».
 // El Ranking tenía 29 criterios del mismo peso: ahora van en 6 grupos con nombre y los cuatro años de patentamientos son un solo
 // criterio. «Mayores diferencias» ya no lista las ventas ni lo que cambia por la propulsión.
 const { test, expect } = require('@playwright/test');

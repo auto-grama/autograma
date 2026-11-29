@@ -413,6 +413,9 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   ni el `top` de `compactarThead`; «Desde … N versiones» va en `<small>` como los pesos y la fecha (en `<span>` salía más grande que ellos) y
   sin «·»; «Tamaño a escala» y «Fotos lado a lado» tienen un triángulo que gira al abrir (el `display:flex` del `<summary>` lo había sacado);
   la bajada de Ayudame a elegir dice «Respondé 5 preguntas y te sugerimos N autos…». `zonas-tactiles.spec.js` y `cuarta-pasada.spec.js`.
+  **Propuestas aprobadas por Mati (mismo día):** el botón de ayuda dice «Cómo leer los datos» (sirve a la Tabla y al Ranking), el título
+  es «Elegí tu 0 km» y la barra de las páginas que arma `herramientas-paginas.py` en el celular es como `#barra`: logo y «Más» (un `<details>`,
+  Esc lo cierra) en una fila y las pestañas debajo; Novedades y Quién hace esto se marcan con `aria-current`. `barra.spec.js`.
 - **Arreglos medidos** (2026-10-10, auditoría con Playwright): la portada decide la vista antes de
   pintar (`arranca-elegir` en el `<head>`: el salto medía 0,56 de CLS); las miniaturas llevan
   `loading="lazy"` (el panel cerrado bajaba 124 fotos, 1,15 MB); en el celular la tabla usa
@@ -439,9 +442,9 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
 - **Menos controles antes del dato** (2026-11-26, auditoría con Impeccable, `densidad.spec.js`):
   - **«Herramientas» en el celular** (`#herrBtn`): la primera pantalla de la Tabla mostraba solo controles (la primera fila de datos
     quedaba en 871 px de 844). Arriba quedan el buscador, las categorías y «Solo diferencias»; el orden, las barras, «Plegar todo» y
-    «Cómo leer la tabla» se abren con «Herramientas» (`.herr-abiertas`, no se cierra solo), e **«Imprimir» pasa al menú «Más»**
+    «Cómo leer los datos» se abren con «Herramientas» (`.herr-abiertas`, no se cierra solo), e **«Imprimir» pasa al menú «Más»**
     (`#imprimirMasBtn`, `.solo-mas`). Ahora la primera fila queda en 702 px. En la computadora todo sigue a la vista. En el Ranking
-    no hay herramientas de la tabla: `body.vista-ranking` deja «Cómo leer la tabla» a la vista. En los tests, `abrirHerramientas()`.
+    no hay herramientas de la tabla: `body.vista-ranking` deja «Cómo leer los datos» a la vista. En los tests, `abrirHerramientas()`.
   - **El Ranking en 6 grupos** (`rkChips`, `rkGrupoDe`): Según lo que buscás, Precio y garantía, Potencia, Consumo y autonomía, Espacio y
     equipo, y Ventas; en la computadora un renglón por grupo con su nombre (subgrid), en el celular los mismos grupos en el desplegable.
     Cada fila va al grupo de su categoría de `DATA` (`RK_GRUPO_CAT`); una categoría que no esté ahí forma un grupo con su nombre, así una
@@ -757,7 +760,7 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   tema (`.herr-gral`). En el celular, el logo y «Más» (`#masBtn`) en una fila y las pestañas debajo; «Más» abre lo general y suma «Quién hace
   esto» (se cierra al elegir, con Esc o tocando afuera; en los tests, `abrirGeneral()`). Debajo, solo en Ayudame a elegir, el título grande. Después,
   **antes** del buscador y las categorías, la fila de contexto (`#summaryBar`: «Elegir autos», qué se compara, «Los que sigo», Compartir e
-  **Imprimir**, que bajó de la barra; en el celular va en «Más»); al final, `#toolbarTabla` (orden, barras y plegar a la izquierda; «Solo diferencias» y «Cómo leer la tabla»
+  **Imprimir**, que bajó de la barra; en el celular va en «Más»); al final, `#toolbarTabla` (orden, barras y plegar a la izquierda; «Solo diferencias» y «Cómo leer los datos»
   a la derecha; en el celular, todo menos «Solo diferencias» detrás de «Herramientas»), que se esconde fuera de la Tabla y el Ranking. Las páginas que arma `herramientas-paginas.py` llevan la misma barra sin JS
   (`barra()`, `BARRA_CSS`; el Ranking se abre con `?vista=ranking`). **El logo** sale de `marca/` (`autograma-oscuro.svg`, `-claro.svg` e
   `icono-*.svg`, con los colores del sitio): en la página va en línea con `.lg-t` (`--h-ink`) y `.lg-v` (`--byd-blue`), así cambia con el tema;
