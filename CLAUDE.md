@@ -403,6 +403,11 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   daban 4,22:1), «Subió» y «Bajó» del historial del precio van en tinta (la palabra ya lo dice; en verde y rojo daban 4,1:1 y 3,9:1),
   y el buscador de la Tabla tiene fondo, tinta y borde del tema, con `::placeholder` en `--ink-3` (el gris del navegador daba 2,43:1 en
   el oscuro). `contraste.spec.js` mide todo el texto de `main` en las páginas estáticas, el historial y los textos de ayuda.
+  **Tercera pasada (2026-11-29):** sonda con Playwright de todas las vistas y las páginas estáticas a 390, 768 y 1280 px en los dos temas
+  (desborde horizontal, imágenes sin `alt`, controles sin nombre, ids repetidos, `h1`, `lang` y tamaño de los controles). Lo único que
+  quedaba eran zonas táctiles de menos de 24 px (WCAG 2.5.8): los `.mini-btn` de Ayudame a elegir (18 px), «Similares» de la Tabla (18),
+  los autos de Grupos (22) y la vista de «Fotos lado a lado» (19) ahora miden 24 de alto como mínimo. Las flechitas y los mangos del
+  presupuesto ya tenían zona ampliada con `::before`/`::after`. `zonas-tactiles.spec.js`.
 - **Arreglos medidos** (2026-10-10, auditoría con Playwright): la portada decide la vista antes de
   pintar (`arranca-elegir` en el `<head>`: el salto medía 0,56 de CLS); las miniaturas llevan
   `loading="lazy"` (el panel cerrado bajaba 124 fotos, 1,15 MB); en el celular la tabla usa
