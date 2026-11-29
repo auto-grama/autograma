@@ -166,7 +166,7 @@ test.describe('vista ranking', () => {
   test('en el celular no desborda a lo ancho', async ({ page }, info) => {
     test.skip(info.project.name !== 'celular', 'solo aplica al ancho de celular');
     await abrirRanking(page);
-    for (const nombre of ['Precio de lista (versión tope de gama de la tabla)', 'Autonomía eléctrica (km)', 'Volumen de baúl/carga (L)']) {
+    for (const nombre of ['Precio de lista (versión más completa de la tabla)', 'Autonomía eléctrica (km)', 'Volumen de baúl/carga (L)']) {
       await elegirFila(page, nombre);
       const desborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(desborde, nombre).toBeLessThanOrEqual(0);
@@ -308,7 +308,7 @@ test('el precio va chico debajo del nombre solo si se rankea por otra cosa', asy
   // Pedido del 2026-10-10: rankeando por precio repetía la cifra grande.
   await page.goto('/index.html?tabla');
   await abrirRanking(page);
-  await elegirFila(page, 'Precio de lista (versión tope de gama de la tabla)');
+  await elegirFila(page, 'Precio de lista (versión más completa de la tabla)');
   await expect(page.locator('#rkLista .rk-precio')).toHaveCount(0);
   await elegirFila(page, 'Potencia total del sistema (CV)');
   // En las dos monedas desde el 2026-10-29 (issue #60): el de dólares, con su equivalente en pesos.
@@ -319,7 +319,7 @@ test('las cifras del ranking quedan alineadas en columna, con la misma cantidad 
   // Pedido del 2026-10-10 (y canon de kamiPay): la franja de aclaración corría algunas cifras.
   await page.goto('/index.html?tabla');
   await abrirRanking(page);
-  for (const fila of ['Precio de lista (versión tope de gama de la tabla)', 'Consumo de combustible (L/100km)', 'Aceleración 0-100 km/h (s)']){
+  for (const fila of ['Precio de lista (versión más completa de la tabla)', 'Consumo de combustible (L/100km)', 'Aceleración 0-100 km/h (s)']){
     await elegirFila(page, fila);
     const r = await page.locator('#rkLista .rk-valor').evaluateAll(vs => vs.map(v => {
       const t = v.firstChild, rg = document.createRange(); rg.selectNodeContents(t);

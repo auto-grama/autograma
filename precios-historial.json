@@ -815,8 +815,8 @@
    {
     "desde": null,
     "moneda": "USD",
-    "monto": 33800,
-    "version": "Emkoo GE HEV. GAC Motor Argentina no publica precios en su sitio. USD 33.800 según La Nación (15/09/2026) y Autocosmos. Autoweb (17/06/2026) informó una versión"
+    "monto": 36000,
+    "version": "GL. Precio de lista con IVA de gacmotorargentina.com, consultado el 28/11/2026"
    }
   ],
   "gac-empow": [
@@ -1669,8 +1669,8 @@
    {
     "desde": null,
     "moneda": "ARS",
-    "monto": 49990000,
-    "version": "Sentra SR CVT (2.0), precio sugerido al público vigente del 1/10 al 31/10 de 2026, IVA incluido (nissan.com.ar). Con la bonificación especial de $8.000.000 qued"
+    "monto": 48990000,
+    "version": "Sentra Exclusive CVT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/20"
    }
   ],
   "volkswagen-tiguan-r-line": [
