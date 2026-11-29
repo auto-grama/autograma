@@ -23,8 +23,10 @@ test('arranca en «Me da igual el precio», con el rango más bajo a la vista, d
   const r = await page.evaluate(() => { const o = elegirCalcular(elegirResp); return { cumplen: o.total, n: o.top.length, casi: o.casi, N: elegirN() }; });
   expect(r.cumplen).toBeGreaterThanOrEqual(r.N);
   expect(r.casi).toBe(0);
-  // Sin otras respuestas cumplen todos los que tienen precio en ese rango (antes el filtro de enchufables dejaba menos).
-  expect(e.n).toBeGreaterThanOrEqual(r.cumplen);
+  // Sin otras respuestas cumplen todos los que tienen precio en ese rango (antes el filtro de enchufables dejaba menos). Desde la etapa 4
+  // (#224) también entran por una versión con equipamiento: el contador se lee cuando llegó versiones.json y se volvió a dibujar.
+  await page.waitForFunction(() => VERS_DATOS);
+  await expect.poll(async () => (await estado(page)).n).toBeGreaterThanOrEqual(r.cumplen);
   expect(e.usd).toMatch(/^USD [\d.]+ a [\d.]+$/);
   expect(e.pesos).toMatch(/^\$ [\d,]+ M a \$ [\d,]+ M$/);
 });

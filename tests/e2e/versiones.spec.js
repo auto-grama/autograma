@@ -150,3 +150,34 @@ test('la ficha compara las versiones con equipamiento, solo en las filas que cam
   expect(filas.length).toBeGreaterThan(0);
   for (const f of filas) expect(new Set(f).size, f.join(' | ')).toBeGreaterThan(1);
 });
+
+// Etapa 4 (decisión de Sebastián del 2026-11-29): en Ayudame a elegir un modelo entra por una versión que no es la de la tabla solo si
+// esa versión tiene su equipamiento cargado; la tarjeta dice cuál, y la columna de la tabla queda como estaba.
+test('Ayudame a elegir deja entrar un modelo por otra versión solo si tiene su equipamiento, y lo dice', async ({ page }) => {
+  await page.goto('/index.html');
+  const r = await page.evaluate(async () => {
+    await cargarVersiones();
+    // Un modelo y una franja donde entra solo una versión con datos que no es la de la tabla.
+    for (let i = 0; i < CARS.length; i++){
+      const l = preciosConDatos(i), ref = l.find(x => x.ref), otra = l.find(x => !x.ref);
+      if (!ref || !otra || Math.abs(otra.u - ref.u) < 3000) continue;
+      const presu = Math.floor(otra.u / 1000) * 1000 + '-' + (Math.floor(otra.u / 1000) * 1000 + 999);
+      if (ref.u >= +presu.split('-')[0] && ref.u <= +presu.split('-')[1]) continue;
+      const antes = JSON.stringify(Object.values(FILA_POR_NOMBRE).map(f => f[i + 1]));
+      const resp = { ...elegirResp, presu, plazas: '', quien: '', uso: '', enchufe: '' };
+      const d = elegirDesvio(i, resp), v = versionEnRango(i, ...presu.split('-').map(Number));
+      const intacta = JSON.stringify(Object.values(FILA_POR_NOMBRE).map(f => f[i + 1])) === antes;
+      // Una versión sin equipamiento (pend) nunca hace entrar al modelo.
+      const pendEntra = preciosVersiones(i).filter(x => x.pend).some(x => preciosConDatos(i).includes(x));
+      elegirCalcular(resp);
+      const intacta2 = JSON.stringify(Object.values(FILA_POR_NOMBRE).map(f => f[i + 1])) === antes;
+      return { i, d, v: v && v.v, otra: otra.v, intacta, intacta2, pendEntra };
+    }
+    return null;
+  });
+  test.skip(!r, 'no hay un modelo con una versión con datos lejos de la de la tabla');
+  expect(r.d).toBe(0);
+  expect(r.v).toBe(r.otra);
+  expect(r.pendEntra).toBe(false);
+  expect(r.intacta && r.intacta2, 'la columna vuelve a sus datos').toBe(true);
+});
