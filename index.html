@@ -5057,21 +5057,23 @@ async function rkRenderRebajas(cand){
   if (d.error){ lista.innerHTML = '<li class="rk-vacio">No se pudieron cargar las promociones.</li>'; return; }
   const ok = [];
   cand.lista.forEach(i => {
-    const slug = SLUG_AUTO[i], lp = SIM_PRECIO[i];
-    if (lp == null) return;
+    const slug = SLUG_AUTO[i];
     const fil = promoDelAuto(slug), marca = CARS[i].brand;
     const promos = ((d.marcas[marca] || {}).promos || []).filter(fil).map(p => ({ p, de: 'la marca' }))
       .concat(...(d.concesionarios || []).filter(c => c.marcas.includes(marca)).map(c => (c.promos || []).filter(fil).map(p => ({ p, de: c.nombre }))));
-    const usd = promos.filter(x => x.p.precio && x.p.precio.moneda === 'USD' && x.p.precio.monto < lp && !cambioChico(lp, x.p.precio.monto) && promoComparable(x.p, i));
+    // Cada precio contra la lista de su versión (etapa 4 del issue #224): la rebaja es la mayor en porcentaje, de la versión que sea.
+    const usd = promos.filter(x => x.p.precio && x.p.precio.moneda === 'USD').map(x => ({ ...x, ver: promoVersion(x.p, i) }))
+      .filter(x => x.ver && x.p.precio.monto < x.ver.lp && !cambioChico(x.ver.lp, x.p.precio.monto));
     if (!usd.length) return;
-    const mejor = usd.reduce((m, x) => x.p.precio.monto < m.p.precio.monto ? x : m);
-    const pct = Math.round(1000 * (lp - mejor.p.precio.monto) / lp) / 10;
-    ok.push({ i, n: pct, v: '', precio: mejor.p.precio.monto, de: mejor.de, lp, texto: mejor.p.texto || '' });
+    const rebaja = x => (x.ver.lp - x.p.precio.monto) / x.ver.lp;
+    const mejor = usd.reduce((m, x) => rebaja(x) > rebaja(m) ? x : m), lp = mejor.ver.lp;
+    const pct = Math.round(1000 * rebaja(mejor)) / 10;
+    ok.push({ i, n: pct, v: '', precio: mejor.p.precio.monto, de: mejor.de, lp, ver: mejor.ver.ref ? '' : mejor.ver.n, texto: mejor.p.texto || '' });
   });
   rkOrdenar(ok, 1);
   const max = ok.length ? ok[0].n : 0;
   lista.innerHTML = ok.map(r => rkItemHTML(r, max, '−' + r.n.toLocaleString('es-AR') + '<small>%</small>',
-    '<div class="rk-orig" data-tip="' + rkEsc(r.texto) + '">USD ' + r.precio.toLocaleString('es-AR') + ' (lista USD ' + r.lp.toLocaleString('es-AR') + '), lo publica ' + rkEsc(r.de) + '</div>', cand.mios)).join('') ||
+    '<div class="rk-orig" data-tip="' + rkEsc(r.texto) + '">' + (r.ver ? rkEsc(r.ver) + ': ' : '') + 'USD ' + r.precio.toLocaleString('es-AR') + ' (lista USD ' + r.lp.toLocaleString('es-AR') + '), lo publica ' + rkEsc(r.de) + '</div>', cand.mios)).join('') ||
     '<li class="rk-vacio">Ninguno de estos autos tiene un precio publicado al menos 1% por debajo de su lista.</li>';
   document.getElementById('rkResto').innerHTML = '';
 }
@@ -7329,19 +7331,47 @@ function promoComparable(p, i){
   const palabras = p.version.toLowerCase().match(/[a-z0-9.]+/g) || [];
   return palabras.length > 0 && palabras.every(w => vt.includes(w));
 }
+// La versión que nombra una promo y su precio de lista en dólares (etapa 4 del issue #224): la de la tabla con la regla de
+// promoComparable o, si no, la ÚNICA versión del modelo cuyo nombre tiene todas las palabras de la promo. Si nombra varias o ninguna,
+// o la lista de esa versión no está en dólares, no se compara (null): nunca se convierte una moneda ni se adivina la versión.
+function promoVersion(p, i){
+  const refTabla = () => SIM_PRECIO[i] == null ? null : { ref: true, n: 'la versión de la tabla', lp: SIM_PRECIO[i] };
+  const vs = VERSIONES_PRECIO[SLUG_AUTO[i]] || [];
+  // Sin versiones cargadas, la regla de siempre (promoComparable, contra el texto de la celda de precio).
+  if (vs.length < 2) return promoComparable(p, i) ? refTabla() : null;
+  if (!p.version) return /única versión/.test(versionTabla(i).toLowerCase()) ? refTabla() : null;
+  // Con versiones, se busca por su nombre, palabra por palabra (el texto de la celda puede tener «gl» dentro de otra palabra).
+  const palabras = p.version.toLowerCase().match(/[a-z0-9.]+/g) || [];
+  if (!palabras.length) return null;
+  const tiene = x => { const ws = x.n.toLowerCase().match(/[a-z0-9.]+/g) || []; return palabras.every(w => ws.includes(w)); };
+  const cands = vs.filter(tiene);
+  if (cands.length !== 1) return null;
+  if (cands[0].ref) return refTabla();
+  const m = visiblePrecio(cands[0].p).match(/^USD ([\d.]+)$/);
+  return m ? { ref: false, n: cands[0].n, lp: parseInt(m[1].replace(/\./g, ''), 10) } : null;
+}
 function evaluarOferta(i, mejor, marcaPromos, conKm){
-  const lista = SIM_PRECIO[i];
-  const precios = marcaPromos.concat(...conKm.map(x => x.promos)).filter(q => q.precio && q.precio.moneda === 'USD' && promoComparable(q, i));
-  if (!precios.length || lista == null) return '';
-  const p = precios.reduce((m, q) => q.precio.monto < m.precio.monto ? q : m).precio;
-  const dif = lista - p.monto, pct = Math.round(1000 * dif / lista) / 10;
-  const partes = ['Para la versión de la tabla, el precio más bajo publicado es ' + fmtMonto(p) + ': ' +
-    (dif !== 0 && cambioChico(lista, p.monto) ? 'prácticamente igual a la lista (menos de 1% de diferencia)'
-      : dif > 0 ? fmtMonto({ moneda: 'USD', monto: dif }) + ' menos que la lista (−' + pct.toLocaleString('es-AR') + '%)'
-      : dif < 0 ? fmtMonto({ moneda: 'USD', monto: -dif }) + ' más que la lista' : 'igual a la lista')];
-  if (precios.length > 1) partes.push('hay ' + precios.length + ' precios publicados para esta versión');
-  const txt = partes.join('; ');
-  return txt ? '<p class="donde-oferta-eval">' + concesEsc(txt.charAt(0).toUpperCase() + txt.slice(1)) + '.</p>' : '';
+  // Una línea por versión con precio publicado: la de la tabla primero y después las otras, cada una contra su propia lista.
+  const porVersion = new Map();
+  marcaPromos.concat(...conKm.map(x => x.promos)).forEach(q => {
+    if (!q.precio || q.precio.moneda !== 'USD') return;
+    const v = promoVersion(q, i);
+    if (!v) return;
+    if (!porVersion.has(v.n)) porVersion.set(v.n, { v, precios: [] });
+    porVersion.get(v.n).precios.push(q);
+  });
+  const lineas = [...porVersion.values()].sort((a, b) => b.v.ref - a.v.ref).map(({ v, precios }) => {
+    const p = precios.reduce((m, q) => q.precio.monto < m.precio.monto ? q : m).precio, lista = v.lp;
+    const dif = lista - p.monto, pct = Math.round(1000 * dif / lista) / 10;
+    const partes = ['Para ' + (v.ref ? v.n : 'la ' + v.n) + ', el precio más bajo publicado es ' + fmtMonto(p) + ': ' +
+      (dif !== 0 && cambioChico(lista, p.monto) ? 'prácticamente igual a la lista (menos de 1% de diferencia)'
+        : dif > 0 ? fmtMonto({ moneda: 'USD', monto: dif }) + ' menos que su lista (−' + pct.toLocaleString('es-AR') + '%)'
+        : dif < 0 ? fmtMonto({ moneda: 'USD', monto: -dif }) + ' más que su lista' : 'igual a su lista')];
+    if (precios.length > 1) partes.push('hay ' + precios.length + ' precios publicados para esta versión');
+    const txt = partes.join('; ');
+    return '<p class="donde-oferta-eval">' + concesEsc(txt.charAt(0).toUpperCase() + txt.slice(1)) + '.</p>';
+  });
+  return lineas.join('');
 }
 function mejorOferta(marcaPromos, locales){
   const cands = [];
