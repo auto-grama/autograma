@@ -742,6 +742,8 @@ test('ayudame a elegir: las opciones de uso, enchufe, asientos y presupuesto exp
   for (const k of ['uso', 'enchufe', 'plazas'])
     for (const s of await page.locator(`input[name="el-${k}"] + span`).all()) await expect(s).toHaveAttribute('data-tip', /\S/);
   await expect(page.locator('#presuPesos')).toContainText('$');   // el deslizador dice los pesos al lado de los dólares
+  // En pantallas táctiles el cartel de las opciones no se abre (quinta pasada, 2026-11-29: tapaba las opciones vecinas).
+  if (!(await page.evaluate(() => matchMedia('(hover:hover)').matches))) return;
   await page.locator('input[name="el-uso"][value="tierra"] + span').hover();
   await expect(page.locator('#tooltipBox')).toContainText('reductora');
 });

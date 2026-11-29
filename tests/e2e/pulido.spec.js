@@ -6,6 +6,22 @@ let errores;
 test.beforeEach(({ page }) => { errores = vigilarErrores(page); });
 test.afterEach(() => expect(errores).toEqual([]));
 
+// Quinta pasada (2026-11-29): la letra chica de la ficha, Concesionarios, Grupos, el Ranking y la comparación no baja de 12 px
+// desde 768 px (créditos y vista de la foto, servicios y marcas de cada local, estimado del ranking, mini-botones,
+// relación de cada marca, créditos de «Fotos lado a lado», el small de la comparación y los rótulos de la ficha).
+test('desde 768 px la letra chica no baja de 12 px', async ({ page }, info) => {
+  test.skip(info.project.name !== 'escritorio', 'en el celular la letra chica ya sube un 20%');
+  await page.setViewportSize({ width: 768, height: 900 });
+  const chicos = () => page.evaluate(() => [...document.querySelectorAll('.ficha-cred, .foto-vista, .cc-serv, .cc-marcas span, .rk-est, .mini-btn, .grupo-rel, .lado-cred, .dif small, .dif-gana small, .ficha-datos dt')]
+    .filter(e => e.offsetParent && parseFloat(getComputedStyle(e).fontSize) < 12).map(e => e.className + ': ' + getComputedStyle(e).fontSize));
+  for (const url of ['/index.html?auto=byd-song-pro', '/index.html?vista=concesionarios', '/index.html?vista=grupos', '/index.html?vista=ranking',
+    '/index.html?autos=byd-song-pro,toyota-corolla-cross-seg-hev']) {
+    await page.goto(url);
+    await page.waitForTimeout(800);
+    expect(await chicos(), url).toEqual([]);
+  }
+});
+
 const contraste = (a, b) => {
   const lum = c => { const [r, g, bl] = c.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * bl; };
   const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05);

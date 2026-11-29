@@ -44,7 +44,7 @@ def fv(slug):
     if slug not in _HUELLAS: _HUELLAS[slug] = huella_fotos(slug)
     return '?v=' + _HUELLAS[slug]
 img_auto = lambda slug: f'/fotos/{slug}-1.jpg{fv(slug)}' if tiene_foto(slug) else f'/fotos/mini/{slug}.jpg{fv(slug)}'
-SIN_FOTO = 'Todavía no tenemos una foto de esta versión: es la silueta de su carrocería.'
+SIN_FOTO = 'Todavía no hay una foto de esta versión: es la silueta de su carrocería.'
 # El formulario de sugerencias (el mismo que FORM_SUGERENCIAS del script; entry.1360569446 = Auto).
 # Microsoft Clarity (2026-11-04, pedido de Mati): única excepción a "sin JS externo"; mide visitas, clics y scroll.
 CLARITY_ID = 'z8m6ec1hi3'
@@ -65,26 +65,47 @@ BARRA_CSS = ('.barra{border-bottom:1px solid var(--line)}'
              '.barra-marca{display:flex;flex-shrink:0}.barra-marca svg{display:block;height:36px;width:auto}'
              '.lg-t{fill:var(--ink)}.lg-v{fill:var(--accent)}'
              '.barra nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}'
-             '.barra a{text-decoration:none}.barra nav a{color:var(--ink2)}.barra nav a[aria-current]{color:var(--ink);font-weight:700}'
-             '.barra-vistas a{padding:4px 0}.barra-gral{margin-left:auto}'
-             '@media (max-width:640px){.barra-in{gap:6px 16px}.barra-vistas{flex-basis:100%;font-size:1rem}.barra-gral{margin-left:0}}')
+             '.barra a{text-decoration:none}.barra nav a{color:var(--ink2)}.barra nav a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}'
+             '.barra-vistas a{padding:4px 0}.barra-gral{margin-left:auto}.barra-mas{display:none}'
+             # En el celular (2026-11-29, como #barra de index.html): logo y «Más» en una fila, las pestañas debajo; «Más» abre lo general.
+             '@media (max-width:640px){.barra-in{gap:6px 16px;position:relative}.barra-vistas{order:3;flex-basis:100%;font-size:1rem}'
+             '.barra .barra-gral{display:none}.barra-mas{display:block;margin-left:auto}'
+             '.barra-mas summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:4px;font-size:1rem}'
+             '.barra-mas summary::-webkit-details-marker{display:none}.barra-mas summary::after{content:"";margin-left:8px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}'
+             '.barra-mas[open] summary::after{transform:translateY(-2px) rotate(180deg)}'
+             '.barra-mas nav{position:absolute;right:16px;top:100%;z-index:10;flex-direction:column;gap:0;min-width:12rem;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 0}'
+             '.barra-mas nav a{display:block;padding:12px 16px;font-size:1rem}.barra-mas nav a[aria-current]{box-shadow:inset 3px 0 0 var(--accent)}}')
+# Títulos en Barlow Condensed, como el sitio (quinta pasada, 2026-11-29). Solo esa letra: la @font-face pesa unos 20 KB y
+# cada página pesa unos 30; las cinco de index.html (105 KB) triplicaban cada una de las ~700 páginas. El texto sigue
+# con la letra del sistema.
+def _fuente_titulos():
+    s = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
+    m = re.search(r"@font-face\{font-family:'Barlow Condensed';[^}]*\}", s)
+    return m.group(0) + "h1,h2{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:700}" if m else ''
+BARRA_CSS = _fuente_titulos() + BARRA_CSS
+# Esc cierra «Más» y devuelve el foco a su botón.
+BARRA_JS = ('<script>document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;'
+            'document.querySelectorAll("details.barra-mas[open]").forEach(function(d){d.open=false;d.querySelector("summary").focus()})})</script>')
 
 def barra(actual=''):
     """La barra de arriba de cada página generada. `actual` es el link de la página en la que se está."""
     l = lambda href, txt: f'<a href="{href}"' + (' aria-current="page"' if txt == actual else '') + f'>{txt}</a>'
+    gral = (l('/?vista=concesionarios', 'Concesionarios') + l('/?vista=grupos', 'Grupos')
+            + l('/novedades', 'Novedades') + l('/quien-hace-esto', 'Quién hace esto'))
     return ('<header class="barra"><div class="barra-in">'
             f'<a class="barra-marca" href="/" aria-label="Autograma, ir al inicio">{LOGO_BARRA}</a>'
             '<nav class="barra-vistas" aria-label="Vistas">' + l('/', 'Ayudame a elegir') + l('/?tabla', 'Tabla') + l('/?vista=ranking', 'Ranking') + '</nav>'
-            '<nav class="barra-gral" aria-label="Más del sitio">' + l('/?vista=concesionarios', 'Concesionarios') + l('/?vista=grupos', 'Grupos')
-            + l('/novedades', 'Novedades') + l('/quien-hace-esto', 'Quién hace esto') + '</nav></div></header>')
+            '<nav class="barra-gral" aria-label="Más del sitio">' + gral + '</nav>'
+            '<details class="barra-mas"><summary>Más</summary><nav aria-label="Más del sitio (menú)">' + gral + '</nav></details>'
+            '</div></header>' + BARRA_JS)
 FORM_SUGERENCIAS = 'https://docs.google.com/forms/d/e/1FAIpQLSdytJoPO5w4I-AjJiVyj_wwnPmWQFWs9k3sfjOMgyMXEkgKyQ/viewform'
 DIR = os.path.join(RAIZ, 'autos')
 DIR_VS = os.path.join(RAIZ, 'comparar')
 
 TIPO = {'ev': '100% eléctrico', 'phev': 'híbrido enchufable', 'hev': 'híbrido', 'mhev': 'mild-hybrid',
         'ice': 'naftero o diésel', 'tbd': 'propulsión a confirmar'}
-ESTADO = {'venta': 'A la venta', 'preventa': 'En preventa', 'nolanzado': 'No lanzado todavía',
-          'discontinuado': 'Discontinuado'}
+ESTADO = {'venta': 'A la venta', 'preventa': 'En preventa', 'nolanzado': 'Todavía no se lanzó en Argentina',
+          'discontinuado': 'Ya no se vende'}
 SENTINELA = {'YES': 'Sí', 'NO': 'No', 'OPT': 'Opcional', 'ND': 'Sin dato'}
 
 

@@ -6,7 +6,7 @@ async function altos(page, sel) {
 }
 
 for (const [nombre, url, sel] of [
-  ['Ayudame a elegir: mini-botones', '/index.html', '#elegirReiniciar'],
+  ['Ayudame a elegir: mini-botones', '/index.html', '#elegirTabla'],
   ['Tabla: «Similares»', '/index.html?tabla', '.sim-btn'],
   ['Grupos: botones de cada auto', '/index.html?vista=grupos', '.grupo-auto'],
 ]) {
