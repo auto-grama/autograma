@@ -810,3 +810,16 @@ test('ayudame a elegir: siempre N sugeridos, con los «casi» marcados, 2 por ma
   const anchos = await page.locator('fieldset:has(input[name="el-uso"]) .elegir-ops span').evaluateAll(s => s.map(e => Math.round(e.getBoundingClientRect().width)));
   expect(new Set(anchos).size).toBe(1);
 });
+
+// El equipamiento por dólar de Ayudame a elegir cuenta los ✓ (YES y «Sí (…)») y los «No» de las filas de equipamiento. Hasta el
+// 2026-11-29 buscaba /^Sí\b/, que en JS nunca coincide (la «í» no es letra para \b): ningún auto sumaba un ✓ y daba 0 para todos.
+test('ayudame a elegir: el equipamiento por dólar cuenta los ✓', async ({ page }) => {
+  await page.goto('/index.html');
+  const r = await page.evaluate(() => {
+    const vals = CARS.map((_, i) => elegirEquipo(i)).filter(x => x != null);
+    return { n: vals.length, conAlgo: vals.filter(x => x > 0).length, max: Math.max(...vals) };
+  });
+  expect(r.n).toBeGreaterThan(100);
+  expect(r.conAlgo).toBeGreaterThan(r.n * .9);
+  expect(r.max).toBeGreaterThan(.5);
+});

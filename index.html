@@ -7813,7 +7813,9 @@ let ELEGIR_EQUIPO = null;
 const ELEGIR_EQUIPO_FILAS = () => DATA.filter(cat => ELEGIR_EQUIPO_CATS.includes(cat[0])).flatMap(cat => cat[1]);
 function elegirEquipoDe(j, filas){
   let si = 0, no = 0;
-  (filas || ELEGIR_EQUIPO_FILAS()).forEach(f => { const v = cleanVal(f[j + 1] || ''); if (v === 'YES' || /^Sí\b/.test(v)) si++; else if (v === 'NO' || /^No\b/.test(v)) no++; });
+  (filas || ELEGIR_EQUIPO_FILAS()).forEach(f => { const v = cleanVal(f[j + 1] || ''); if (/^Sí(?!\p{L})/u.test(v)) si++; else if (/^No(?!\p{L})/u.test(v)) no++; });
+  // cleanVal ya convierte YES y NO en «Sí» y «No». Hasta el 2026-11-29 se buscaba /^Sí\b/, que en JS nunca da: la «í» no es letra para \b.
+  // Así ningún auto sumaba un ✓ y el equipamiento por dólar no pesaba nada en Ayudame a elegir.
   return si + no >= 20 ? si / (si + no) : null;
 }
 function elegirEquipo(i){
