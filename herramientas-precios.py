@@ -22,14 +22,18 @@ def leer_index():
     data = json.loads(s[i + 13:j + 1])
     fila = data[0][1][0]
     slugs = re.findall(r'<img class="car-photo"[^>]*data-slug="([^"]+)"', s)
-    return slugs, fila[1:]
+    k = s.index('const VERSIONES_PRECIO = '); f = s.index('/*versiones:fin*/', k)
+    vp = json.loads(s[k + 25:f].strip().rstrip(';'))
+    # Las versiones que no son la de la tabla (esa ya está en «autos»), con su precio cargado (las «pend» también lo traen).
+    vers = [(x['v'], x['p']) for L in vp.values() for x in L if not x.get('ref')]
+    return slugs, fila[1:], vers
 
 
 def parsear(celda):
     """(moneda, monto, version) o None si la celda no trae un precio."""
     v = re.sub(r'^(DET|NOTE|EXT|NR):', '', celda)
     vis, _, det = v.partition('|')
-    m = re.search(r'USD\s*([\d.]+)', vis)
+    m = re.search(r'(?:USD|U\$S)\s*([\d.]+)', vis)
     mon = 'USD'
     if not m:
         m = re.search(r'(?:ARS\s*|\$\s*)([\d.]+)', vis); mon = 'ARS'
@@ -45,14 +49,15 @@ def parsear(celda):
 def main():
     a = sys.argv[1:]
     desde = a[a.index('--desde') + 1] if '--desde' in a else datetime.date.today().isoformat()
-    slugs, celdas = leer_index()
+    slugs, celdas, vers = leer_index()
     hist = json.load(open(HIST, encoding='utf-8')) if os.path.exists(HIST) else {'nota': 'Lo escribe herramientas-precios.py; no se edita a mano.', 'autos': {}}
     cambios = []
-    for slug, c in zip(slugs, celdas):
+    # Por versión (etapa 4 del issue #224): «versiones» va por el slug de la versión, con las mismas entradas que «autos».
+    for clave, slug, c in [('autos', a, b) for a, b in zip(slugs, celdas)] + [('versiones', a, b) for a, b in vers]:
         p = parsear(c)
         if not p:
             continue
-        L = hist['autos'].setdefault(slug, [])
+        L = hist.setdefault(clave, {}).setdefault(slug, [])
         if L and (L[-1]['moneda'], L[-1]['monto']) == (p[0], p[1]):
             continue
         L.append({'desde': None if not L else desde, 'moneda': p[0], 'monto': p[1], 'version': p[2]})
@@ -63,7 +68,7 @@ def main():
     json.dump(hist, open(HIST, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
     for x in cambios:
         if x[1] is not None: print(f'cambió {x[0]}: {x[1]:,} -> {x[2]:,} {x[3]}'.replace(',', '.'))
-    print(f'{len(hist["autos"])} autos con precio, {sum(len(v) for v in hist["autos"].values())} entradas, {len(cambios)} nuevas')
+    print(f'{len(hist.get("versiones", {}))} versiones con precio, {len(hist["autos"])} autos con precio, {sum(len(v) for v in hist["autos"].values())} entradas, {len(cambios)} nuevas')
 
 
 if __name__ == '__main__':

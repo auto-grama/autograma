@@ -1058,6 +1058,7 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
   .ficha-vers th,.ficha-vers td{text-align:left;padding:4px 8px 4px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
   .ficha-vers td{text-align:right;white-space:nowrap}
   .ficha-vers tr.ref th{font-weight:600}
+  .ficha-vers small.vers-antes{display:block;color:var(--ink-3);font-size:.75rem}
   .ficha-vers small{color:var(--ink-3);font-size:.8rem}
   /* En qué se diferencian las versiones (etapa 4 del issue #224): una columna por versión, el texto puede bajar de renglón. */
   #fichaVersDif h4{margin:14px 0 6px;font-size:1rem}
@@ -6395,7 +6396,7 @@ function versionesFichaHTML(i){
   const vs = versionesDe(i);
   if (!vs) return '';
   return '<section class="ficha-versiones"><h3>Versiones a la venta (' + vs.length + ')</h3><div class="ficha-vers-caja" role="region" aria-label="Versiones" tabindex="0"><table class="ficha-vers"><tbody>' +
-    vs.map(x => '<tr' + (x.ref ? ' class="ref"' : '') + '><th scope="row">' + rkEsc(x.n) + (x.ref ? ' <small>la de la tabla</small>' : '') + '</th><td>' + renderVal(x.p) + '</td></tr>').join('') +
+    vs.map(x => '<tr data-v="' + rkEsc(x.v) + '"' + (x.ref ? ' class="ref"' : '') + '><th scope="row">' + rkEsc(x.n) + (x.ref ? ' <small>la de la tabla</small>' : '') + '</th><td>' + renderVal(x.p) + '</td></tr>').join('') +
     '</tbody></table></div><p class="ficha-nota">Las versiones de su misma propulsión, con el precio de lista que publica la marca. La tabla muestra la más completa. ' +
     'Cada precio dice de qué lista sale al pasar el mouse, y puede ser de otro mes que el de la tabla.</p>' +
     (versionesElegibles(i).length > 1 ? '<div id="fichaVersDif" data-idx="' + i + '"><p class="ficha-vacio">Cargando el equipamiento de cada versión…</p></div>' : '') +
@@ -6700,9 +6701,26 @@ function historialContraInflacion(serie){
 // Historial de las listas en pesos (2026-11-05, pedido de Mati): HISTORIAL_PRECIOS solo guarda dólares, así que los autos
 // con lista en pesos lo toman de precios-historial.json (lo escribe herramientas-precios.py y el sitio lo sirve). Se baja
 // una sola vez, al abrir la primera ficha que lo necesita. Con una sola lista registrada no hay nada que comparar.
-let historialPesosP = null;
-const cargarHistorialPesos = () => historialPesosP || (historialPesosP = fetch('precios-historial.json', { cache: 'no-cache' })
-  .then(r => r.ok ? r.json() : {}).then(j => (j && j.autos) || {}).catch(() => ({})));
+let historialJsonP = null;
+const cargarHistorialJson = () => historialJsonP || (historialJsonP = fetch('precios-historial.json', { cache: 'no-cache' })
+  .then(r => r.ok ? r.json() : {}).then(j => j || {}).catch(() => ({})));
+const cargarHistorialPesos = () => cargarHistorialJson().then(j => j.autos || {});
+// Precio anterior de cada versión (etapa 4 del issue #224): «versiones» del mismo archivo va por el slug de la versión; la de la
+// tabla está en «autos». Solo si la lista cambió en la misma moneda y al menos un 1% (cambioChico), como en el resto del sitio.
+async function pintarHistorialVersiones(i){
+  const j = await cargarHistorialJson();
+  if (fichaActual !== i) return;
+  document.querySelectorAll('.ficha-vers tr[data-v]').forEach(tr => {
+    const L = (tr.classList.contains('ref') ? (j.autos || {})[SLUG_AUTO[i]] : (j.versiones || {})[tr.dataset.v]) || [];
+    if (L.length < 2 || tr.querySelector('.vers-antes')) return;
+    const u = L[L.length - 1], a = L[L.length - 2];
+    if (u.moneda !== a.moneda || cambioChico(a.monto, u.monto)) return;
+    const fmt = x => (x.moneda === 'USD' ? 'USD ' : '$ ') + x.monto.toLocaleString('es-AR');
+    const fecha = u.desde ? ' desde el ' + u.desde.split('-').reverse().map(Number).join('/') : '';
+    tr.querySelector('td').insertAdjacentHTML('beforeend', '<small class="vers-antes">' + (u.monto > a.monto ? 'Subió' : 'Bajó') +
+      fecha + '; antes, ' + fmt(a) + '</small>');
+  });
+}
 async function pintarHistorialPesos(i){
   const h = (await cargarHistorialPesos())[SLUG_AUTO[i]], el = document.getElementById('fichaHistPesos');
   if (fichaActual !== i || !el) return;
@@ -7006,6 +7024,7 @@ async function abrirFicha(i){
   pintarDondeVerlo(i);
   pintarHistorialPesos(i);
   pintarVersionesDif(i);
+  pintarHistorialVersiones(i);
   const fuentes = (await cargarManifiesto()).get(c.name) || [];
   if (fichaActual !== i) return;
   document.getElementById('fichaFuentes').outerHTML = fuentes.length

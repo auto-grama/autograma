@@ -224,3 +224,23 @@ test('una promo se compara con la lista de la versión que nombra, y si nombra v
   expect(r.v).toEqual({ ref: false, n: r.n, lp: r.lp });
   expect(r.varias).toBeNull();
 });
+
+// Historial por versión (etapa 4): herramientas-precios.py registra cada versión en «versiones» de precios-historial.json, y la
+// ficha dice el precio anterior solo si la lista cambió al menos un 1% en la misma moneda.
+test('cada versión con precio está en el historial, y la ficha dice el precio anterior', async ({ page }) => {
+  const PH = JSON.parse(fs.readFileSync(path.join(RAIZ, 'precios-historial.json'), 'utf8'));
+  for (const L of Object.values(PRECIOS)) for (const x of L) {
+    if (x.ref || !/\d/.test(visible(x.p))) continue;
+    expect(PH.versiones && PH.versiones[x.v], x.v).toBeTruthy();
+  }
+  const modelo = Object.keys(PRECIOS).find(m => PRECIOS[m].some(x => !x.ref && /^USD [\d.]+$/.test(visible(x.p))));
+  const v = PRECIOS[modelo].find(x => !x.ref && /^USD [\d.]+$/.test(visible(x.p)));
+  const n = parseInt(visible(v.p).slice(4).replace(/\./g, ''), 10);
+  const chico = PRECIOS[modelo].find(x => !x.ref && x !== v && /^USD [\d.]+$/.test(visible(x.p)));
+  const falso = { ...PH, versiones: { ...PH.versiones, [v.v]: [{ desde: null, moneda: 'USD', monto: n - 2000 }, { desde: '2026-11-01', moneda: 'USD', monto: n }] } };
+  if (chico) { const c = parseInt(visible(chico.p).slice(4).replace(/\./g, ''), 10); falso.versiones[chico.v] = [{ desde: null, moneda: 'USD', monto: c - 10 }, { desde: '2026-11-01', moneda: 'USD', monto: c }]; }
+  await page.route('**/precios-historial.json', r => r.fulfill({ json: falso }));
+  await page.goto('/index.html?auto=' + modelo);
+  await expect(page.locator(`.ficha-vers tr[data-v="${v.v}"] .vers-antes`)).toHaveText(`Subió desde el 1/11/2026; antes, USD ${(n - 2000).toLocaleString('es-AR')}`);
+  if (chico) await expect(page.locator(`.ficha-vers tr[data-v="${chico.v}"] .vers-antes`)).toHaveCount(0);
+});

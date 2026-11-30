@@ -2204,6 +2204,1960 @@
     "monto": 46490,
     "version": "Model 3 Premium Long Range RWD, en el configurador de tesla.com/es_ar (20/11/2026). El total que muestra el configurador suma la tarifa de reserva de la orden y"
    }
+  ],
+  "mercedes-benz-amg-glc-43-4matic": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 134900,
+    "version": "Mercedes-AMG GLC 43 4MATIC (421 CV); en esa lista la GLC 63 S E Performance SUV cuesta U$S 261.000: precio público sugerido en dólares con IVA de la lista N° 04"
+   }
+  ],
+  "mercedes-benz-amg-a-45-s": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 129600,
+    "version": "Mercedes-AMG A 45 S 4MATIC FL (421 CV), la versión más cara de la Clase A Hatchback en esa lista: precio público sugerido en dólares con IVA de la lista N° 04/2"
+   }
+  ],
+  "mercedes-benz-gla-250-4matic-amg-line": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 76700,
+    "version": "GLA 250 4MATIC FL (224 CV) AMG-Line, la versión más cara de la GLA en esa lista y en el formulario de mercedes-benz.com.ar: precio público sugerido en dólares c"
+   }
+  ],
+  "mercedes-benz-c-300-amg-line": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 85800,
+    "version": "C 300 (258 CV) AMG-Line, la versión más cara del Clase C Sedán en esa lista y en el formulario de mercedes-benz.com.ar (sin contar la Mercedes-AMG C 43 4MATIC, "
+   }
+  ],
+  "mercedes-benz-cla-200-progressive": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 63500,
+    "version": "CLA 200 (163 CV) Progressive, la única versión del CLA en esa lista: precio público sugerido en dólares con IVA de la lista N° 04/26 de Prestige Auto S.A.U., vá"
+   }
+  ],
+  "mercedes-benz-glb-250-4matic-progressive": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 76900,
+    "version": "GLB 250 4MATIC FL (224 CV) Progressive, la versión más cara de la GLB en esa lista: precio público sugerido en dólares con IVA de la lista N° 04/26 de Prestige "
+   }
+  ],
+  "mercedes-benz-glc-300-4matic-coupe": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 114900,
+    "version": "GLC 300 4MATIC Coupé (258 CV) AMG-Line, la versión más cara de la GLC sin contar las Mercedes-AMG (en esa lista la AMG GLC 43 4MATIC Coupé cuesta U$S 144.000 y "
+   }
+  ],
+  "mercedes-benz-gle-450-4matic": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 164900,
+    "version": "GLE 450 4MATIC FL (381 CV) AMG-Line, la única GLE de esa lista que no es Mercedes-AMG (las Mercedes-AMG se venden como gama aparte: GLE 53 4MATIC+ Coupé U$S 179"
+   }
+  ]
+ },
+ "versiones": {
+  "baic-bj40-3-puertas": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 61300,
+    "version": "BJ40 3 Puertas, lista de precios de autos chinos de La Nación de octubre de 2026 (17/10/2026); BAIC no publica precios en su sitio. La lista oficial de BAIC/Arc"
+   }
+  ],
+  "bmw-118-blackedition": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 45900,
+    "version": "BMW 118 BlackEdition, precio sugerido en dólares del comunicado de BMW Group Argentina del 03/08/2026 (press.bmwgroup.com/argentina); bmw.com.ar y mini.com.ar n"
+   }
+  ],
+  "bmw-m2-cs": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 189900,
+    "version": "BMW M2 CS, precio sugerido en dólares del comunicado de BMW Group Argentina del 19/08/2026 (newsroom.bmwgroup.com); bmw.com.ar y mini.com.ar no publican precios"
+   }
+  ],
+  "bmw-320i-50-jahre-edition": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 64400,
+    "version": "BMW 320i 50 Jahre Edition, precio sugerido en dólares del comunicado de BMW Group Argentina del 06/05/2026 (press.bmwgroup.com/argentina); bmw.com.ar y mini.com"
+   }
+  ],
+  "bmw-320i-sportline": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 61400,
+    "version": "BMW 320i SportLine, precio sugerido en dólares del comunicado de BMW Group Argentina del 06/05/2026 (press.bmwgroup.com/argentina); bmw.com.ar y mini.com.ar no "
+   }
+  ],
+  "bmw-330i-50-jahre-edition": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 76900,
+    "version": "BMW 330i 50 Jahre Edition, precio sugerido en dólares del comunicado de BMW Group Argentina del 06/05/2026 (press.bmwgroup.com/argentina); bmw.com.ar y mini.com"
+   }
+  ],
+  "bmw-330i-m-sport": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 73900,
+    "version": "BMW 330i M Sport, precio sugerido en dólares del comunicado de BMW Group Argentina del 06/05/2026 (press.bmwgroup.com/argentina); bmw.com.ar y mini.com.ar no pu"
+   }
+  ],
+  "bmw-m340i-xdrive-50-jahre-edition": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 94900,
+    "version": "BMW M340i xDrive 50 Jahre Edition, precio sugerido en dólares del comunicado de BMW Group Argentina del 06/05/2026 (press.bmwgroup.com/argentina); bmw.com.ar y "
+   }
+  ],
+  "bmw-x1-sdrive18i-comfort": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 54900,
+    "version": "BMW X1 sDrive18i Comfort, precio sugerido en dólares del comunicado de BMW Group Argentina del 05/08/2026 (press.bmwgroup.com/argentina); bmw.com.ar y mini.com."
+   }
+  ],
+  "bmw-x3-20-xdrive-xline": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 82900,
+    "version": "BMW X3 20 xDrive xLine, precio sugerido en dólares del comunicado de BMW Group Argentina del 04/05/2026 (press.bmwgroup.com/argentina); bmw.com.ar y mini.com.ar"
+   }
+  ],
+  "bmw-x3-30-xdrive-m-sport": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 97900,
+    "version": "BMW X3 30 xDrive M Sport, precio sugerido en dólares del comunicado de BMW Group Argentina del 04/05/2026 (press.bmwgroup.com/argentina); bmw.com.ar y mini.com."
+   }
+  ],
+  "byd-dolphin-mini-gl": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 22990,
+    "version": "Dolphin Mini GL. Configurador oficial de byd.com/ar, consultado el 27/11/2026 (la GS figura a USD 23.990)"
+   }
+  ],
+  "byd-song-pro-gl": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 34990,
+    "version": "Song Pro GL. Configurador oficial de byd.com/ar, consultado el 27/11/2026 (la GS figura a USD 36.990)"
+   }
+  ],
+  "byd-yuan-pro-gl": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 30990,
+    "version": "Yuan Pro GL. Configurador oficial de byd.com/ar (datos del configurador), consultado el 28/11/2026"
+   }
+  ],
+  "chery-arrizo-8-hybrid-15t-phev-comfort": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 34600,
+    "version": "Arrizo 8 Hybrid 1.5T PHEV Comfort. Lista oficial Chery N°15 del 04/11/2026 (chery.com.ar)"
+   }
+  ],
+  "chery-himla-23tdi-mt6-comfort-4x2": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 32500,
+    "version": "Himla 2.3TDI MT6 Comfort 4x2. Lista oficial Chery N°15 del 04/11/2026 (chery.com.ar)"
+   }
+  ],
+  "chery-tiggo-2-pro-max-15l-mt-comfort": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 23000,
+    "version": "Tiggo 2 Pro-Max 1.5L MT Comfort. Lista oficial Chery N°15 del 04/11/2026 (chery.com.ar)"
+   }
+  ],
+  "chevrolet-montana-lt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 42292900,
+    "version": "Montana LT (automática de 6 velocidades), precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patenta"
+   }
+  ],
+  "chevrolet-montana-ltz": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 44919900,
+    "version": "Montana LTZ, precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamiento aparte); consultado el"
+   }
+  ],
+  "chevrolet-montana-premier": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 48985900,
+    "version": "Montana Premier, precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamiento aparte); la página"
+   }
+  ],
+  "chevrolet-onix-plus-lt-mt-turbo": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 33607900,
+    "version": "Onix Plus LT MT Turbo (Onix Plus 2027), precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentami"
+   }
+  ],
+  "chevrolet-onix-plus-ltz-at-turbo": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 37193900,
+    "version": "Onix Plus LTZ AT Turbo (Onix Plus 2027), precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentam"
+   }
+  ],
+  "chevrolet-onix-activ-turbo-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 37193900,
+    "version": "Onix Activ Turbo AT (Onix 2027; precio de la tarjeta de versiones: el legal de la página nombra una «Onix LTZ Turbo» y no la Activ), precio sugerido al público "
+   }
+  ],
+  "chevrolet-onix-lt-turbo-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 33607900,
+    "version": "Onix LT Turbo MT (Onix 2027), precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamiento apart"
+   }
+  ],
+  "chevrolet-onix-premier-turbo-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 40274900,
+    "version": "Onix Premier Turbo AT (Onix 2027), precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamiento "
+   }
+  ],
+  "chevrolet-s10-cabina-simple-wt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 45032900,
+    "version": "S10 Cabina Simple (S10 CS WT, manual de 6 velocidades), precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, f"
+   }
+  ],
+  "chevrolet-s10-ltz": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 71678900,
+    "version": "S10 LTZ, precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamiento aparte); consultado el 28/"
+   }
+  ],
+  "chevrolet-s10-trail-boss": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 67766900,
+    "version": "S10 Trail Boss, precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamiento aparte); consultado"
+   }
+  ],
+  "chevrolet-s10-wt-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 58539900,
+    "version": "S10 WT AT (automática de 8 velocidades), precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentam"
+   }
+  ],
+  "chevrolet-s10-wt-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 51992900,
+    "version": "S10 WT MT, precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamiento aparte); consultado el 2"
+   }
+  ],
+  "chevrolet-s10-z71": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 66259900,
+    "version": "S10 Z71, precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamiento aparte); consultado el 28/"
+   }
+  ],
+  "chevrolet-silverado-z71-trail-boss": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 110951900,
+    "version": "Silverado Z71 Trail Boss, precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamiento aparte); "
+   }
+  ],
+  "chevrolet-sonic-premier": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 40624900,
+    "version": "Sonic Premier (Sonic 2027), precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamiento aparte)"
+   }
+  ],
+  "chevrolet-spin-lt-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 37459900,
+    "version": "Spin LT MT (Spin 5A LT, Spin 2027), precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamiento"
+   }
+  ],
+  "chevrolet-tracker-lt-at-turbo": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 41436900,
+    "version": "Tracker LT AT Turbo (Tracker 2027), precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamiento"
+   }
+  ],
+  "chevrolet-tracker-ltz-at-turbo": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 47309900,
+    "version": "Tracker LTZ AT Turbo (Tracker 2027), precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentamient"
+   }
+  ],
+  "chevrolet-tracker-premier-at-turbo": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 51477900,
+    "version": "Tracker Premier AT Turbo (Tracker 2027), precio sugerido al público publicado en chevrolet.com.ar, válido del 01/11/2026 al 30/11/2026 (gastos, flete y patentam"
+   }
+  ],
+  "citroen-aircross-13-feel-plus": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 45300000,
+    "version": "AIRCROSS 1.3 FEEL PLUS MY27, «Lista de precios sugerida al público» Citroën de noviembre de 2026 (vigencia a partir del 01/11/2026), media.stellantis.com"
+   }
+  ],
+  "citroen-aircross-t200-shine": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 49630000,
+    "version": "AIRCROSS T200 SHINE MY27, «Lista de precios sugerida al público» Citroën de noviembre de 2026 (vigencia a partir del 01/11/2026), media.stellantis.com"
+   }
+  ],
+  "citroen-aircross-t200-xtr": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 50160000,
+    "version": "AIRCROSS T200 XTR MY27, «Lista de precios sugerida al público» Citroën de noviembre de 2026 (vigencia a partir del 01/11/2026), media.stellantis.com; el bitono "
+   }
+  ],
+  "citroen-basalt-13-feel": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 41700000,
+    "version": "BASALT 1.3 FEEL MY27, «Lista de precios sugerida al público» Citroën de noviembre de 2026 (vigencia a partir del 01/11/2026), media.stellantis.com"
+   }
+  ],
+  "citroen-basalt-13-live-plus": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 39410000,
+    "version": "BASALT 1.3 LIVE PLUS MY27, «Lista de precios sugerida al público» Citroën de noviembre de 2026 (vigencia a partir del 01/11/2026), media.stellantis.com"
+   }
+  ],
+  "citroen-basalt-t200-shine": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 46480000,
+    "version": "BASALT T200 SHINE MY27, «Lista de precios sugerida al público» Citroën de noviembre de 2026 (vigencia a partir del 01/11/2026), media.stellantis.com; el bitono "
+   }
+  ],
+  "citroen-c3-13-feel": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 34180000,
+    "version": "C3 1.3 FEEL MY27, «Lista de precios sugerida al público» Citroën de noviembre de 2026 (vigencia a partir del 01/11/2026), media.stellantis.com"
+   }
+  ],
+  "citroen-c3-vti-at-xtr": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 36860000,
+    "version": "C3 VTi AT XTR MY27, «Lista de precios sugerida al público» Citroën de noviembre de 2026 (vigencia a partir del 01/11/2026), media.stellantis.com; el bitono es o"
+   }
+  ],
+  "citroen-c4-hybrid-plus": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 45560000,
+    "version": "C4 HYBRID PLUS, «Lista de precios sugerida al público» Citroën de noviembre de 2026 (vigencia a partir del 01/11/2026), media.stellantis.com"
+   }
+  ],
+  "fiat-argo-drive-13l-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 36010000,
+    "version": "Argo Drive 1.3L MT, «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; sin gastos admini"
+   }
+  ],
+  "fiat-cronos-drive-13-cvt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 46150000,
+    "version": "Cronos Drive 1.3 CVT, «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; sin gastos admi"
+   }
+  ],
+  "fiat-cronos-drive-plus-13-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 40430000,
+    "version": "Cronos Drive Plus 1.3 MT, «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; sin gastos "
+   }
+  ],
+  "fiat-cronos-like-13-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 37790000,
+    "version": "Cronos Like 1.3 MT, «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; sin gastos admini"
+   }
+  ],
+  "fiat-pulse-audace-10t-cvt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 49090000,
+    "version": "Pulse Audace 1.0T CVT, «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; sin gastos adm"
+   }
+  ],
+  "fiat-pulse-drive-13-cvt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 45890000,
+    "version": "Pulse Drive 1.3 CVT, «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; sin gastos admin"
+   }
+  ],
+  "fiat-pulse-drive-13-mt5": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 45240000,
+    "version": "Pulse Drive 1.3 MT5, «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; sin gastos admin"
+   }
+  ],
+  "fiat-strada-freedom-13-8v-cd": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 45580000,
+    "version": "Strada Freedom 1.3 8V CD (cabina doble), «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fue"
+   }
+  ],
+  "fiat-strada-freedom-13-8v-cs": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 39330000,
+    "version": "Strada Freedom 1.3 8V CS (cabina simple), «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fu"
+   }
+  ],
+  "fiat-strada-volcano-13-8v-cd-cvt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 48660000,
+    "version": "Strada Volcano 1.3 8V CD CVT (cabina doble), «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del"
+   }
+  ],
+  "fiat-titano-endurance-mt-4x2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 52380000,
+    "version": "Titano Endurance MT 4X2, «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; sin gastos a"
+   }
+  ],
+  "fiat-titano-endurance-mt-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 61180000,
+    "version": "Titano Endurance MT 4X4, «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; sin gastos a"
+   }
+  ],
+  "fiat-titano-freedom-mt-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 67360000,
+    "version": "Titano Freedom MT 4X4, «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; sin gastos adm"
+   }
+  ],
+  "fiat-titano-freedom-plus-at-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 69050000,
+    "version": "Titano Freedom Plus AT 4X4, «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; sin gasto"
+   }
+  ],
+  "fiat-toro-freedom-13t-at6-4x2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 57410000,
+    "version": "Toro Freedom 1.3T AT6 4X2 (nafta), «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; si"
+   }
+  ],
+  "fiat-toro-volcano-13t-at6-4x2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 63140000,
+    "version": "Toro Volcano 1.3T AT6 4X2 (nafta), «Lista de precios sugerida al público» de Fiat de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierra del Fuego; si"
+   }
+  ],
+  "ford-bronco-sport-big-bend-15-4wd": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 61406660,
+    "version": "Big Bend 1.5L EcoBoost 4WD AT; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $50.749.305,79), ford.c"
+   }
+  ],
+  "ford-maverick-xlt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 63613100,
+    "version": "Maverick XLT 2.0L EcoBoost AWD AT8; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $57.568.416,29), f"
+   }
+  ],
+  "ford-mustang-gt-performance": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 115875000,
+    "version": "Mustang GT Performance 5.0L V8; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA e impuestos internos incluidos (sin IVA e"
+   }
+  ],
+  "ford-ranger-black-20-4x2-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 61024700,
+    "version": "Black 2.0L Diesel Cabina Doble 4x2; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $55.225.972,85), f"
+   }
+  ],
+  "ford-ranger-black-20-4x4-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 60969660,
+    "version": "Black 2.0L Diesel Cabina Doble 4x4; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $55.176.162,90), f"
+   }
+  ],
+  "ford-ranger-ltd-20-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 80003340,
+    "version": "LTD 2.0L Diesel Cabina Doble 4x4; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $72.401.212,67), for"
+   }
+  ],
+  "ford-ranger-xl-cd-4x2-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 47376890,
+    "version": "XL 2.0L Diesel Cabina Doble 4x2 AT; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $42.402.316,44), f"
+   }
+  ],
+  "ford-ranger-xl-cd-4x2-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 45484213,
+    "version": "XL 2.0L Diesel Cabina Doble 4x2 MT; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $40.708.370,92), f"
+   }
+  ],
+  "ford-ranger-xl-cd-4x4-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 51161670,
+    "version": "XL 2.0L Diesel Cabina Doble 4x4 AT; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $45.789.694,65), f"
+   }
+  ],
+  "ford-ranger-xl-cd-4x4-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 49319097,
+    "version": "XL 2.0L Diesel Cabina Doble 4x4 MT; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $44.140.591,47), f"
+   }
+  ],
+  "ford-ranger-xl-cs-4x2-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 43379520,
+    "version": "XL 2.0L Diesel Cabina Simple 4x2 MT; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $38.824.670,24), "
+   }
+  ],
+  "ford-ranger-xl-cs-4x4-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 47929928,
+    "version": "XL 2.0L Diesel Cabina Simple 4x4 MT; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $42.897.285,11), "
+   }
+  ],
+  "ford-ranger-xl-chasis-4x4-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 45175026,
+    "version": "XL 2.0L Diesel Chasis 4x4 MT; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $40.431.648,57), ford.co"
+   }
+  ],
+  "ford-ranger-xls-20-4x2-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 55411760,
+    "version": "XLS 2.0L Diesel Cabina Doble 4x2; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $50.146.389,14), for"
+   }
+  ],
+  "ford-ranger-xls-v6-4wd": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 66032740,
+    "version": "XLS 3.0L V6 Diesel Cabina Doble 4WD; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $59.758.135,75), "
+   }
+  ],
+  "ford-ranger-xlt-20-4x2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 68211550,
+    "version": "XLT 2.0L Diesel Cabina Doble 4x2; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $61.729.909,50), for"
+   }
+  ],
+  "ford-ranger-xlt-20-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 73143980,
+    "version": "XLT 2.0L Diesel Cabina Doble 4x4; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $66.193.647,06), for"
+   }
+  ],
+  "ford-ranger-xlt-v6-4wd": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 74813290,
+    "version": "XLT V6 Diesel Cabina Doble 4WD; precio sugerido al público de Ford Argentina vigente del 01/11/2026 al 30/11/2026, IVA incluido (sin IVA: $67.704.334,84), ford."
+   }
+  ],
+  "foton-tunland-g7-lite-4x2-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 43137500,
+    "version": "Tunland G7 Lite 4x2 MT, lista de precios de autos chinos de La Nación de octubre de 2026 (17/10/2026); Foton no publica precios en su sitio. La lista oficial de"
+   }
+  ],
+  "foton-tunland-g7-lite-4x4-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 46182500,
+    "version": "Tunland G7 Lite 4x4 MT, lista de precios de autos chinos de La Nación de octubre de 2026 (17/10/2026); Foton no publica precios en su sitio. La lista oficial de"
+   }
+  ],
+  "foton-tunland-g7-ultimate-4x2-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 48212500,
+    "version": "Tunland G7 Ultimate 4x2 AT, lista de precios de autos chinos de La Nación de octubre de 2026 (17/10/2026); Foton no publica precios en su sitio. La lista oficia"
+   }
+  ],
+  "gac-aion-ut-elite": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 26490,
+    "version": "Elite. Precio de lista con IVA de gacmotorargentina.com, consultado el 28/11/2026"
+   }
+  ],
+  "gac-emkoo-hev-ge": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 33800,
+    "version": "Emkoo GE HEV (la GL cuesta USD 36.000). Precio de lista que publica GAC Motor Argentina en la página del modelo (gacmotorargentina.com), consultada el 28/11/202"
+   }
+  ],
+  "gac-gs3-emzoom-gb": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 31900,
+    "version": "GB. Precio de lista con IVA de gacmotorargentina.com, consultado el 28/11/2026"
+   }
+  ],
+  "gac-gs3-emzoom-gl-plus": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 34000,
+    "version": "GL+. Precio de lista con IVA de gacmotorargentina.com, consultado el 28/11/2026"
+   }
+  ],
+  "gwm-poer-elite-2wd": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 28730,
+    "version": "Poer Elite 2WD. Precio de lista de la web oficial de GWM Argentina (gwm.com.ar/modelos/poer-elite), consultada el 28/11/2026; muestra además un precio final con"
+   }
+  ],
+  "gwm-poer-elite-4wd": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 32697,
+    "version": "Poer Elite 4WD. Precio de lista de la web oficial de GWM Argentina (gwm.com.ar/modelos/poer-elite), consultada el 28/11/2026; muestra además un precio final con"
+   }
+  ],
+  "honda-hr-v-lx": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 45890000,
+    "version": "New HR-V LX (la EXL: $51.240.000); valor sugerido al público de Honda Motor de Argentina vigente del 01/11/2026 al 30/11/2026, sin flete ni patentamiento (autos"
+   }
+  ],
+  "hyundai-hb20-comfort-plus-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 32500000,
+    "version": "HB20 Comfort Plus AT, publicada en hyundai.com.ar/modelo/hb20/precio («desde AR$ 32.500.000», IVA incluido, sin flete ni patentamiento; sin impuestos nacionales"
+   }
+  ],
+  "hyundai-hb20-comfort-plus-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 28500000,
+    "version": "HB20 Comfort Plus MT, publicada en hyundai.com.ar/modelo/hb20/precio («desde AR$ 28.500.000», IVA incluido, sin flete ni patentamiento; sin impuestos nacionales"
+   }
+  ],
+  "hyundai-hb20s-comfort-plus-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 28700000,
+    "version": "HB20S Comfort Plus MT; hyundai.com.ar/modelo/hb20sedan/precio («desde AR$ 28.700.000», IVA incluido, sin flete ni patentamiento; sin impuestos nacionales: AR$ 2"
+   }
+  ],
+  "jeep-commander-limited-13l-at6-4x2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 76850000,
+    "version": "Commander Limited 1.3L AT6 4X2 (código 671.4B2), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excepto "
+   }
+  ],
+  "jeep-commander-overland-20l-at9-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 93370000,
+    "version": "Commander Overland 2.0L AT9 4X4 (código 671.4CP), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excepto"
+   }
+  ],
+  "jeep-compass-limited-plus-t270-at6-4x2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 70970000,
+    "version": "Compass Limited Plus T270 AT6 4X2 (código 675.43S), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excep"
+   }
+  ],
+  "jeep-compass-serie-s-t270-at6-4x2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 71660000,
+    "version": "Compass Serie-S T270 AT6 4X2 (código 675.4CS), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excepto Ti"
+   }
+  ],
+  "jeep-compass-sport-t270-at6-4x2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 67750000,
+    "version": "Compass Sport T270 AT6 4X2 (código 675.45S), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excepto Tier"
+   }
+  ],
+  "jeep-renegade-altitude-13t-at6-4x2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 55140000,
+    "version": "Renegade Altitude 1.3T AT6 4X2 (código 611.4CS), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excepto "
+   }
+  ],
+  "jeep-renegade-longitude-night-eagle-13t-at6-4x2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 57010000,
+    "version": "Renegade Longitude Night Eagle 1.3T AT6 4X2 (código 611.4DS), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2"
+   }
+  ],
+  "jeep-renegade-sahara-13t-at6-4x2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 58200000,
+    "version": "Renegade Sahara 1.3T AT6 4X2 (código 611.4FS), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excepto Ti"
+   }
+  ],
+  "jetour-dashing-15t": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 29900,
+    "version": "Jetour Dashing 1.5T. Precio sugerido del sitio oficial jetour.com.ar, consultado el 28/11/2026"
+   }
+  ],
+  "jetour-dashing-15t-plus": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 33900,
+    "version": "Jetour Dashing 1.5T +. Precio sugerido del sitio oficial jetour.com.ar, consultado el 28/11/2026"
+   }
+  ],
+  "kia-k3-cross-ex-16-at": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 25000,
+    "version": "K3 Cross EX 1.6 A/T, la más barata de las dos versiones; precio sugerido al público de kia.com.ar/precios, publicado en dólares («Lista en: U$D») con «Vigencia "
+   }
+  ],
+  "kia-k3-sedan-ex-1-6-at": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 25000,
+    "version": "K3 Sedán EX 1.6 A/T; precio sugerido al público de kia.com.ar/precios, publicado en dólares («Lista en: U$D») con «Vigencia desde: Abril 2025» (consultado el 28"
+   }
+  ],
+  "kia-k4-sedan-ex-2-0-at": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 33000,
+    "version": "K4 Sedán EX 2.0 A/T; precio sugerido al público de kia.com.ar/precios, publicado en dólares («Lista en: U$D») con «Vigencia desde: Abril 2025» (consultado el 28"
+   }
+  ],
+  "kia-sportage-ex-2-0-4x2-at": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 48000,
+    "version": "Sportage EX 2.0 4x2 AT; precio sugerido al público de kia.com.ar/precios, publicado en dólares («Lista en: U$D») con «Vigencia desde: Abril 2025» (consultado el"
+   }
+  ],
+  "kia-tasman-ex-2-2-crdi": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 58500,
+    "version": "Tasman EX 2.2 CRDI Diesel; precio sugerido al público de kia.com.ar/precios, publicado en dólares («Lista en: U$D») con «Vigencia desde: Abril 2025» (consultado"
+   }
+  ],
+  "kia-tasman-ex-2-5-tgdi": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 57500,
+    "version": "Tasman EX 2.5 TGDI Nafta; precio sugerido al público de kia.com.ar/precios, publicado en dólares («Lista en: U$D») con «Vigencia desde: Abril 2025» (consultado "
+   }
+  ],
+  "maxus-t60-cs-4x4": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 31500,
+    "version": "T60 Cabina Simple 4x4. Maxus Argentina no publica lista de precios. Lista de noviembre de 2026 publicada por TN (9/11/2026, reproducida por Examedia), con IVA i"
+   }
+  ],
+  "maxus-t60-cd-4x2-6mt": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 28900,
+    "version": "T60 Doble Cabina 4x2 6MT. Maxus Argentina no publica lista de precios. Lista de noviembre de 2026 publicada por TN (9/11/2026, reproducida por Examedia), con IV"
+   }
+  ],
+  "maxus-t60-cd-4x4-6mt": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 31500,
+    "version": "T60 Doble Cabina 4x4 6MT. Maxus Argentina no publica lista de precios. Lista de noviembre de 2026 publicada por TN (9/11/2026, reproducida por Examedia), con IV"
+   }
+  ],
+  "maxus-t60-max-elite-4x4-at8": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 38000,
+    "version": "T60 MAX 4x4 8AT Elite. Maxus Argentina no publica lista de precios. «Lista oficial de valores sugeridos de noviembre de 2026» según Autotest (5/11/2026); TN (9/"
+   }
+  ],
+  "mg-3-hev-comfort": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 23500,
+    "version": "MG 3 1.5L HEV COMFORT. Precio que publica mgargentina.ar en la página del modelo («Desde: USD 23.500»), leída con el navegador el 28/11/2026"
+   }
+  ],
+  "mg-zs-hev-comfort": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 27500,
+    "version": "MG ZS HEV 1.5L AT COMFORT. «Precio lista: USD 27.500» en la página del modelo de mgargentina.ar, leída con el navegador el 28/11/2026 (la Luxury, USD 29.900)"
+   }
+  ],
+  "mini-countryman-s-all4-classic-confort": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 59900,
+    "version": "MINI Countryman S All4 Classic Confort, precio sugerido en dólares del comunicado de BMW Group Argentina del 10/03/2026 (newsroom.bmwgroup.com); bmw.com.ar y mi"
+   }
+  ],
+  "nissan-frontier-platinum-4x2-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 66863800,
+    "version": "Frontier Platinum 4x2 AT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/1"
+   }
+  ],
+  "nissan-frontier-platinum-4x4-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 72463800,
+    "version": "Frontier Platinum 4x4 AT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/1"
+   }
+  ],
+  "nissan-frontier-s-4x2-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 51264200,
+    "version": "Frontier S 4x2 AT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026"
+   }
+  ],
+  "nissan-frontier-s-4x2-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 48279600,
+    "version": "Frontier S 4x2 MT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026;"
+   }
+  ],
+  "nissan-frontier-s-4x4-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 53902000,
+    "version": "Frontier S 4x4 MT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026;"
+   }
+  ],
+  "nissan-frontier-xe-4x2-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 66012200,
+    "version": "Frontier XE 4x2 AT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026"
+   }
+  ],
+  "nissan-frontier-xe-4x2-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 62200700,
+    "version": "Frontier XE 4x2 MT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026"
+   }
+  ],
+  "nissan-frontier-xe-4x4-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 61875000,
+    "version": "Frontier XE 4x4 MT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026"
+   }
+  ],
+  "nissan-frontier-xgear-4x4-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 61937100,
+    "version": "Frontier XGEAR 4x4 AT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2"
+   }
+  ],
+  "nissan-kait-advance": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 42166500,
+    "version": "Kait Advance, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026"
+   }
+  ],
+  "nissan-kait-sense": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 37289400,
+    "version": "Kait Sense, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026"
+   }
+  ],
+  "nissan-kicks-advance": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 57990000,
+    "version": "Kicks Advance, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026; con"
+   }
+  ],
+  "nissan-kicks-sense": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 52990000,
+    "version": "Kicks Sense, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026; con l"
+   }
+  ],
+  "nissan-sentra-advance-cvt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 43990000,
+    "version": "Sentra Advance CVT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026"
+   }
+  ],
+  "nissan-sentra-sr-cvt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 49990000,
+    "version": "Sentra SR CVT (2.0), precio sugerido al público vigente del 1/10 al 31/10 de 2026, IVA incluido (nissan.com.ar). Con la bonificación especial de $8.000.000 qued"
+   }
+  ],
+  "nissan-versa-advance-cvt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 40947600,
+    "version": "Versa Advance CVT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026"
+   }
+  ],
+  "nissan-versa-sr-cvt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 41743000,
+    "version": "Versa SR CVT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026"
+   }
+  ],
+  "nissan-versa-sense-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 34989500,
+    "version": "Versa Sense MT, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026"
+   }
+  ],
+  "peugeot-2008-allure-t200": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 56230000,
+    "version": "2008 Allure T200 AM27, lista de precios sugeridos al público de Stellantis para Peugeot de noviembre de 2026 (vigente desde el 01/11/2026), publicada en media.s"
+   }
+  ],
+  "peugeot-2008-like-t200": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 51610000,
+    "version": "2008 Like T200 AM27, lista de precios sugeridos al público de Stellantis para Peugeot de noviembre de 2026 (vigente desde el 01/11/2026), publicada en media.ste"
+   }
+  ],
+  "peugeot-208-active-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 37490000,
+    "version": "208 Active MT AM26.5, «Lista de precios sugerida al público» de Stellantis Argentina para Peugeot de noviembre de 2026 (vigencia a partir del 01/11/2026), publi"
+   }
+  ],
+  "peugeot-208-allure-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 46990000,
+    "version": "208 Allure AT AM26.5, «Lista de precios sugerida al público» de Stellantis Argentina para Peugeot de noviembre de 2026 (vigencia a partir del 01/11/2026), publi"
+   }
+  ],
+  "peugeot-208-allure-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 44690000,
+    "version": "208 Allure MT AM26.5, «Lista de precios sugerida al público» de Stellantis Argentina para Peugeot de noviembre de 2026 (vigencia a partir del 01/11/2026), publi"
+   }
+  ],
+  "peugeot-208-allure-pk-t200": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 46290000,
+    "version": "208 Allure PK T200 AM27, «Lista de precios sugerida al público» de Stellantis Argentina para Peugeot de noviembre de 2026 (vigencia a partir del 01/11/2026), pu"
+   }
+  ],
+  "porsche-911-carrera-4-gts": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 397100,
+    "version": "911 Carrera 4 GTS. Página de la gama 911 de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "porsche-911-carrera-4-gts-cabriolet": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 423900,
+    "version": "911 Carrera 4 GTS Cabriolet. Página de la gama 911 de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "porsche-911-carrera-gts": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 379400,
+    "version": "911 Carrera GTS. Página de la gama 911 de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "porsche-911-targa-4-gts": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 423900,
+    "version": "911 Targa 4 GTS. Página de la gama 911 de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "porsche-911-turbo-s": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 556900,
+    "version": "911 Turbo S (coupé). Página de la gama 911 de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "porsche-cayenne": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 159500,
+    "version": "Cayenne. Página de la gama Cayenne de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "porsche-cayenne-black-edition": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 178400,
+    "version": "Cayenne Black Edition. Página de la gama Cayenne de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "porsche-cayenne-coupe": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 162100,
+    "version": "Cayenne Coupé. Página de la gama Cayenne de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "porsche-cayenne-coupe-black-edition": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 181200,
+    "version": "Cayenne Coupé Black Edition. Página de la gama Cayenne de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "porsche-cayenne-gts": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 244700,
+    "version": "Cayenne GTS. Página de la gama Cayenne de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "porsche-cayenne-gts-coupe": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 242800,
+    "version": "Cayenne GTS Coupé. Página de la gama Cayenne de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "porsche-cayenne-s": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 208000,
+    "version": "Cayenne S. Página de la gama Cayenne de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "porsche-cayenne-s-coupe": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 213000,
+    "version": "Cayenne S Coupé. Página de la gama Cayenne de Porsche Argentina, consultada el 28/11/2026"
+   }
+  ],
+  "ram-1500-laramie-30-at8-4x4": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 89900,
+    "version": "1500 Laramie 3.0 AT8 4X4 (código DT.6P98.21H), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excepto Ti"
+   }
+  ],
+  "ram-dakota-laramie-at-22-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 84940000,
+    "version": "Dakota Laramie AT 2.2 4X4 (código 539.2N0), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierr"
+   }
+  ],
+  "ram-dakota-warlock-at-22-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 83350000,
+    "version": "Dakota Warlock AT 2.2 4X4 (código 539.2L0), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excepto Tierr"
+   }
+  ],
+  "ram-rampage-bighorn-22l-at9-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 74370000,
+    "version": "Rampage Bighorn 2.2L AT9 4X4 (código 59121J), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excepto Tie"
+   }
+  ],
+  "ram-rampage-laramie-20l-at9-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 83020000,
+    "version": "Rampage Laramie 2.0L AT9 4X4 (código 591.259), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excepto Ti"
+   }
+  ],
+  "ram-rampage-laramie-night-edition-20l-at9-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 83020000,
+    "version": "Rampage Laramie Night Edition 2.0L AT9 4X4 (código 591.259, mismo precio que la Laramie), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2"
+   }
+  ],
+  "ram-rampage-rebel-20l-at9-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 82780000,
+    "version": "Rampage Rebel 2.0L AT9 4X4 (código 591.239), «Lista de precios sugerida al público» de Jeep y RAM de noviembre de 2026 (válida desde el 01/11/2026, excepto Tier"
+   }
+  ],
+  "rely-r8-comfort-4x4-at": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 34000,
+    "version": "R8 Comfort AT (4x4, 2.3 turbodiésel). Rely Argentina (Grupo La Emilia) no publica precios en su sitio. Precio del lanzamiento (Autocosmos, 13/5/2026; iProfesion"
+   }
+  ],
+  "rely-r8-comfort-4x4-mt": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 32000,
+    "version": "R8 Comfort MT (4x4, 2.3 turbodiésel). Rely Argentina (Grupo La Emilia) no publica precios en su sitio. Precio del lanzamiento (Autocosmos, 13/5/2026; iProfesion"
+   }
+  ],
+  "rely-r8-luxury-4x4-mt": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 36500,
+    "version": "R8 Luxury MT (4x4, 2.3 turbodiésel). Rely Argentina (Grupo La Emilia) no publica precios en su sitio. Precio del lanzamiento (Autocosmos, 13/5/2026; iProfesiona"
+   }
+  ],
+  "renault-boreal-evolution": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 53090000,
+    "version": "evolution (motor 1.3TCe). Precio sugerido al público con IVA de renault.com.ar (tarifa 9729, aplicada desde el 03/11/2026), consultado el 28/11/2026"
+   }
+  ],
+  "renault-boreal-techno": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 58720000,
+    "version": "techno (motor 1.3TCe). Precio sugerido al público con IVA de renault.com.ar (tarifa 9729, aplicada desde el 03/11/2026), consultado el 28/11/2026"
+   }
+  ],
+  "renault-duster-13l-tce-turbo-155cv-cvt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 51310000,
+    "version": "1.3L TCe Turbo 155CV CVT X-Tronic 8 (en el sitio, versión «128»). Precio sugerido al público con IVA de renault.com.ar (tarifa 9729, aplicada desde el 03/11/202"
+   }
+  ],
+  "renault-duster-hr16-115-cv": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 46730000,
+    "version": "HR16 115 CV (en el sitio, versión «127»). Precio sugerido al público con IVA de renault.com.ar (tarifa 9729, aplicada desde el 03/11/2026), consultado el 28/11/"
+   }
+  ],
+  "renault-kardian-evolution-156-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 41040000,
+    "version": "Evolution 156 MT (1.6 SCe). Precio sugerido al público con IVA de renault.com.ar (tarifa 9729, aplicada desde el 03/11/2026), consultado el 28/11/2026"
+   }
+  ],
+  "renault-kardian-evolution-200-edc": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 46030000,
+    "version": "Evolution 200 EDC (1.0 turbo TCe). Precio sugerido al público con IVA de renault.com.ar (tarifa 9729, aplicada desde el 03/11/2026), consultado el 28/11/2026"
+   }
+  ],
+  "renault-kwid-iconic-bitono": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 28580000,
+    "version": "Iconic Bitono, mismo precio que la Iconic Outsider. Precio sugerido al público con IVA que publica renault.com.ar (tarifa 9714, aplicada desde el 02/10/2026; co"
+   }
+  ],
+  "renault-oroch-emotion-16-sce-114-2wd": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 49040000,
+    "version": "Emotion 1.6 SCe 114 2WD (manual de 6 marchas). Precio sugerido al público con IVA de renault.com.ar (tarifa 9714, aplicada desde el 02/10/2026), consultado el 2"
+   }
+  ],
+  "renault-oroch-iconic-13-tce-2wd-cvt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 55550000,
+    "version": "Iconic 1.3 TCe 2WD CVT (CVT X-Tronic de 8 marchas). Precio sugerido al público con IVA de renault.com.ar (tarifa 9714, aplicada desde el 02/10/2026), consultado"
+   }
+  ],
+  "smart-1-pro": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 54500,
+    "version": "smart #1 Pro. smart Argentina no publica precios en su sitio. Precio de lanzamiento (1/9/2026) informado por 16 Válvulas e iProfesional; Autocosmos y Autotest d"
+   }
+  ],
+  "smart-1-pure": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 49900,
+    "version": "smart #1 Pure. smart Argentina no publica precios en su sitio. Precio de lanzamiento (1/9/2026) informado por 16 Válvulas e iProfesional; Autocosmos y Autotest "
+   }
+  ],
+  "smart-3-pro": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 56500,
+    "version": "smart #3 Pro. smart Argentina no publica precios en su sitio. Precio de lanzamiento (1/9/2026) informado por 16 Válvulas e iProfesional; Autocosmos y Autotest d"
+   }
+  ],
+  "smart-3-pro-plus": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 64500,
+    "version": "smart #3 Pro+. smart Argentina no publica precios en su sitio. Precio de lanzamiento (1/9/2026) informado por 16 Válvulas e iProfesional; Autocosmos y Autotest "
+   }
+  ],
+  "soueast-s06-comfort": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 30900,
+    "version": "Comfort. Sección «Versiones y Precios» del sitio oficial de Soueast Argentina (soueast.com.ar/modelos/s06), consultado el 28/11/2026"
+   }
+  ],
+  "subaru-impreza-dynamic-es": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 34900,
+    "version": "2.0 CVT Dynamic ES. subaru.com.ar lo publica como precio «desde»: $ 53.536.600 / USD 34.900, oferta válida del 01/11/2026 al 30/11/2026 (pesos al tipo de cambio"
+   }
+  ],
+  "suzuki-jimny-5-puertas-mt": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 33900,
+    "version": "Jimny 5 puertas MT («Jimny 5D MT» en el sitio). suzuki.com.ar lo publica como precio «desde» en dólares, con oferta válida del 01/11/2026 al 30/11/2026 (en peso"
+   }
+  ],
+  "suzuki-swift-hybrid-glx-mt": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 22400,
+    "version": "Swift Hybrid GLX MT. suzuki.com.ar lo publica como precio «desde» en dólares, con oferta válida del 01/11/2026 al 30/11/2026 (en pesos, $ 34.361.600 al dólar ve"
+   }
+  ],
+  "tesla-model-3-performance-awd": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 53990,
+    "version": "Model 3 Performance All-Wheel Drive, en el configurador de tesla.com/es_ar, leído con el navegador el 28/11/2026. El total del configurador suma la tarifa de re"
+   }
+  ],
+  "tesla-model-3-rwd": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 40990,
+    "version": "Model 3 Rear-Wheel Drive, en el configurador de tesla.com/es_ar, leído con el navegador el 28/11/2026. El total del configurador suma la tarifa de reserva de la"
+   }
+  ],
+  "tesla-model-y-premium-rwd": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 43990,
+    "version": "Model Y Premium Rear-Wheel Drive, en el configurador de tesla.com/es_ar, leído con el navegador el 28/11/2026. El total del configurador suma la tarifa de reser"
+   }
+  ],
+  "toyota-corolla-cross-xei-hev-18-ecvt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 57355000,
+    "version": "XEI HEV 1.8 eCVT, precio de lista de octubre de 2026 según Autotest (8/10/2026), el mismo mes que la SEG HEV de la tabla; toyota.com.ar respondió 403 y no se pu"
+   }
+  ],
+  "toyota-corolla-hev-xei": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 50764000,
+    "version": "Corolla XEI HEV, precio de noviembre de 2026 según Autotest (11/11/2026); toyota.com.ar respondió 403 y no se pudo leer la lista oficial."
+   }
+  ],
+  "toyota-gr-yaris-mt": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 70000,
+    "version": "GR Yaris con caja manual, precio de lista en dólares según Autotest (13/03/2026), que da USD 71.800 para la automática (la cifra en dólares que toyota.com.ar mo"
+   }
+  ],
+  "toyota-hilux-dc-sr-4x2-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 59480000,
+    "version": "Hilux SR 4x2 automática, lista de noviembre de 2026 publicada por Autotest (02/11/2026); toyota.com.ar respondió 403 y no se pudo leer la lista oficial."
+   }
+  ],
+  "toyota-hilux-dc-sr-4x4-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 69742000,
+    "version": "Hilux SR 4x4 automática, lista de noviembre de 2026 publicada por Autotest (02/11/2026); toyota.com.ar respondió 403 y no se pudo leer la lista oficial."
+   }
+  ],
+  "toyota-hilux-dc-sr-4x4-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 66856000,
+    "version": "Hilux SR 4x4 manual, lista de noviembre de 2026 publicada por Autotest (02/11/2026); toyota.com.ar respondió 403 y no se pudo leer la lista oficial."
+   }
+  ],
+  "toyota-hilux-dc-srv-4x2-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 67911000,
+    "version": "Hilux SRV 4x2 automática, lista de noviembre de 2026 publicada por Autotest (02/11/2026); toyota.com.ar respondió 403 y no se pudo leer la lista oficial."
+   }
+  ],
+  "toyota-hilux-dc-srv-plus-4x4-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 80317000,
+    "version": "Hilux SRV+ 4x4 automática, lista de noviembre de 2026 publicada por Autotest (02/11/2026); toyota.com.ar respondió 403 y no se pudo leer la lista oficial."
+   }
+  ],
+  "toyota-hilux-dc-srx-4x4-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 84855000,
+    "version": "Hilux SRX 4x4 automática, lista de noviembre de 2026 publicada por Autotest (02/11/2026); toyota.com.ar respondió 403 y no se pudo leer la lista oficial."
+   }
+  ],
+  "toyota-hilux-dc-dx-4x2-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 51008000,
+    "version": "Hilux cabina doble DX 4x2 automática, lista de noviembre de 2026 publicada por Autotest (02/11/2026); toyota.com.ar respondió 403 y no se pudo leer la lista ofi"
+   }
+  ],
+  "toyota-hilux-dc-dx-4x2-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 49621000,
+    "version": "Hilux cabina doble DX 4x2 manual, lista de noviembre de 2026 publicada por Autotest (02/11/2026); toyota.com.ar respondió 403 y no se pudo leer la lista oficial"
+   }
+  ],
+  "toyota-hilux-dc-dx-4x4-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 59739000,
+    "version": "Hilux cabina doble DX 4x4 automática, lista de noviembre de 2026 publicada por Autotest (02/11/2026); toyota.com.ar respondió 403 y no se pudo leer la lista ofi"
+   }
+  ],
+  "toyota-hilux-dc-dx-4x4-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 58116000,
+    "version": "Hilux cabina doble DX 4x4 manual, lista de noviembre de 2026 publicada por Autotest (02/11/2026); toyota.com.ar respondió 403 y no se pudo leer la lista oficial"
+   }
+  ],
+  "toyota-hilux-cs-dx-4x2-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 44034000,
+    "version": "Hilux cabina simple DX 4x2 manual, lista de noviembre de 2026 publicada por Autotest (02/11/2026); toyota.com.ar respondió 403 y no se pudo leer la lista oficia"
+   }
+  ],
+  "toyota-hilux-cs-dx-4x4": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 52934000,
+    "version": "Hilux cabina simple DX 4x4 (la nota no dice la caja), lista de noviembre de 2026 publicada por Autotest (02/11/2026); toyota.com.ar respondió 403 y no se pudo l"
+   }
+  ],
+  "toyota-rav4-phev-gr-sport": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 77600,
+    "version": "RAV4 GR-Sport PHEV, precio de lanzamiento (junio de 2026) informado por Autocosmos (05/06/2026), que da para la XSE PHEV los mismos USD 78.100 de la tabla; toyo"
+   }
+  ],
+  "toyota-sw4-srx-4x4-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 91585000,
+    "version": "SW4 SRX 4x4 2.8 TDI 6 AT, precio sugerido al público de noviembre de 2026 según Aire de Santa Fe (21/11/2026), que cita la lista oficial de la marca; toyota.com"
+   }
+  ],
+  "toyota-yaris-cross-xei-hev-15-ecvt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 48457000,
+    "version": "XEI HEV, precio de lista de octubre de 2026 según Autotest, que da para la SEG HEV los mismos $54.020.000 de la tabla; toyota.com.ar respondió 403 y no se pudo "
+   }
+  ],
+  "volkswagen-amarok-comfortline-tdi-at-4x2-g2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 63864000,
+    "version": "Comfortline TDI AT 4x2 G2, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida "
+   }
+  ],
+  "volkswagen-amarok-comfortline-tdi-mt-4x2-g2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 59866850,
+    "version": "Comfortline TDI MT 4x2 G2, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida "
+   }
+  ],
+  "volkswagen-amarok-comfortline-v6-at-4x4-g2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 73889200,
+    "version": "Comfortline V6 AT 4x4 G2, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida ("
+   }
+  ],
+  "volkswagen-amarok-extreme-v6-at-4x4-g2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 93168750,
+    "version": "Extreme V6 AT 4x4 G2, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simu"
+   }
+  ],
+  "volkswagen-amarok-hero-v6-at-4x4-g2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 93168750,
+    "version": "Hero V6 AT 4x4 G2, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simulad"
+   }
+  ],
+  "volkswagen-amarok-highline-tdi-at-4x2-g2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 70811150,
+    "version": "Highline TDI AT 4x2 G2, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (si"
+   }
+  ],
+  "volkswagen-amarok-highline-tdi-mt-4x2-g2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 70811150,
+    "version": "Highline TDI MT 4x2 G2, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (si"
+   }
+  ],
+  "volkswagen-amarok-highline-v6-at-4x4-g2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 87090250,
+    "version": "Highline V6 AT 4x4 G2, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (sim"
+   }
+  ],
+  "volkswagen-amarok-trendline-tdi-mt-4x2-g2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 53133050,
+    "version": "Trendline TDI MT 4x2 G2, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (s"
+   }
+  ],
+  "volkswagen-amarok-trendline-tdi-mt-4x4-g2": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 62702050,
+    "version": "Trendline TDI MT 4x4 G2, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (s"
+   }
+  ],
+  "volkswagen-nivus-170tsi-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 45543000,
+    "version": "170TSI MT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simulador de pr"
+   }
+  ],
+  "volkswagen-nivus-comfortline-200tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 49934000,
+    "version": "Comfortline 200TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (sim"
+   }
+  ],
+  "volkswagen-nivus-highline-200tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 53917150,
+    "version": "Highline 200TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simula"
+   }
+  ],
+  "volkswagen-nivus-sense-170tsi-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 34974950,
+    "version": "Sense 170TSI MT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simulador"
+   }
+  ],
+  "volkswagen-nivus-trendline-200tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 48585100,
+    "version": "Trendline 200TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simul"
+   }
+  ],
+  "volkswagen-polo-comfortline-170tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 45995250,
+    "version": "Comfortline 170TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (sim"
+   }
+  ],
+  "volkswagen-polo-track-msi-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 39479000,
+    "version": "Track MSI MT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simulador de"
+   }
+  ],
+  "volkswagen-saveiro-comfortline-cd-msi-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 36509600,
+    "version": "Comfortline CD MSI MT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (sim"
+   }
+  ],
+  "volkswagen-saveiro-trendline-cs-msi-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 33130500,
+    "version": "Trendline CS MSI MT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simul"
+   }
+  ],
+  "volkswagen-t-cross-comfortline-200tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 60673550,
+    "version": "Comfortline 200TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (sim"
+   }
+  ],
+  "volkswagen-t-cross-highline-bi-tono-200tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 64805400,
+    "version": "Highline Bi Tono 200TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida"
+   }
+  ],
+  "volkswagen-t-cross-sense-170tsi-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 39844500,
+    "version": "Sense 170TSI MT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simulador"
+   }
+  ],
+  "volkswagen-t-cross-trendline-170tsi-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 53084200,
+    "version": "Trendline 170TSI MT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simul"
+   }
+  ],
+  "volkswagen-t-cross-trendline-200tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 56095900,
+    "version": "Trendline 200TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simul"
+   }
+  ],
+  "volkswagen-taos-comfortline-250tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 60438250,
+    "version": "Comfortline 250TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (sim"
+   }
+  ],
+  "volkswagen-taos-highline-250tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 68801400,
+    "version": "Highline 250TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simula"
+   }
+  ],
+  "volkswagen-tera-comfort-170tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 43676500,
+    "version": "Comfort 170TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simulad"
+   }
+  ],
+  "volkswagen-tera-high-170tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 47930050,
+    "version": "High 170TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simulador "
+   }
+  ],
+  "volkswagen-tera-trend-msi-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 38625400,
+    "version": "Trend MSI MT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simulador de"
+   }
+  ],
+  "volkswagen-tiguan-life-250tsi-dsg": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 81115600,
+    "version": "Life 250TSI DSG, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simulador"
+   }
+  ],
+  "volkswagen-virtus-highline-170tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 44524800,
+    "version": "Highline 170TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simula"
+   }
+  ],
+  "volkswagen-virtus-msi-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 36675400,
+    "version": "MSI MT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simulador de prést"
+   }
+  ],
+  "volkswagen-virtus-sense-msi-mt": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 35371750,
+    "version": "Sense MSI MT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simulador de"
+   }
+  ],
+  "volkswagen-virtus-trendline-170-tsi-at": [
+   {
+    "desde": null,
+    "moneda": "ARS",
+    "monto": 39245550,
+    "version": "Trendline 170 TSI AT, lista de precios sugeridos a público de Volkswagen Argentina S.A. vigente del 01/11/2026 al 30/11/2026, IVA incluido, pintura sólida (simu"
+   }
+  ],
+  "mercedes-benz-c-300-avantgarde": [
+   {
+    "desde": null,
+    "moneda": "USD",
+    "monto": 76900,
+    "version": "C 300 (258 CV) Avantgarde, Clase C Sedán: precio público sugerido en dólares con IVA de la lista N° 04/26 de Prestige Auto S.A.U., válida desde el 01/04/2026 (P"
+   }
   ]
  }
 }

@@ -913,7 +913,7 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
 - **Historial de precios en cualquier moneda** (2026-11-04): `HISTORIAL_PRECIOS` (en `index.html`) sigue siendo solo dólares de la misma versión y
   alimenta Novedades y los RSS. `precios-historial.json` (Vercel lo sirve y la ficha lo lee para el historial en pesos; lo escribe `herramientas-precios.py --desde AAAA-MM-DD`, que lee la fila de
   precio de `DATA`) guarda además los precios en pesos: por auto, cada precio con moneda, monto, versión y desde cuándo rige; la primera entrada
-  de cada auto es la línea base (`desde: null`). Se corre **siempre** después de tocar un precio (tarea D). `tests/e2e/precios-historial.spec.js` falla si falta registrar uno. `tests/e2e/promos-historial.spec.js` falla si el historial no está al día.
+  de cada auto es la línea base (`desde: null`). Desde el 2026-11-29 también guarda cada versión que no es la de la tabla (`versiones`, por slug de versión), y la ficha dice su precio anterior si cambió al menos un 1%. Se corre **siempre** después de tocar un precio (tarea D). `tests/e2e/precios-historial.spec.js` falla si falta registrar uno. `tests/e2e/promos-historial.spec.js` falla si el historial no está al día.
 - **Solo la red oficial** que publica cada marca o su importador en su sitio (buscador,
   API o JSON que la página carga). Nada de directorios, Maps ni listados de terceros.
   Muchas redes cargan los datos por JS: la URL de esos datos va en `fuente` junto a la
