@@ -6,7 +6,7 @@ const { test, expect } = require('@playwright/test');
 const { vigilarErrores } = require('./helpers');
 
 let errores;
-test.beforeEach(async ({ page }) => { errores = vigilarErrores(page); await page.goto('/index.html?tabla'); });
+test.beforeEach(async ({ page }) => { errores = vigilarErrores(page); await page.goto('/index.html?todos'); });
 test.afterEach(() => expect(errores).toEqual([]));
 
 test('la estimación no promete más asientos de los que el auto tiene en al menos el 95% de los autos con dato', async ({ page }) => {

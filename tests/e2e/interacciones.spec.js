@@ -10,7 +10,7 @@ const columnasVisibles = page => page.locator('#theadTable thead th:not(.feat-co
 let errores;
 test.beforeEach(async ({ page }) => {
   errores = vigilarErrores(page);
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
 });
 test.afterEach(() => expect(errores).toEqual([]));
@@ -356,7 +356,7 @@ test.describe('fotos en celular', () => {
 });
 
 test('el panel «Elegir autos» lista los modelos en orden alfabético por modelo, no por marca', async ({ page }) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await page.click('#openModalBtn');
   await page.evaluate(() => { document.getElementById('modelDropdownBtn').click(); });
   const nombres = await page.locator('#modelList label.mcard b').allTextContents();

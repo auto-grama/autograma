@@ -30,7 +30,7 @@ test('en la computadora, el encabezado sigue los bordes de la columna de Ayudame
 });
 
 test('en la Tabla, la barra del sitio sigue la misma columna y va antes de buscar y filtrar', async ({ page }, info) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   // Pestañas y botones generales antes del buscador, de las categorías y de las herramientas de la tabla (también al tabular).
   const orden = await page.evaluate(() => ['.vista-toggle', '.herr-gral', '#summaryBar', '#search', '#catScroll', '#herrTabla', '.diff-toggle']
     .map(s => document.querySelector(s)).every((e, i, a) => !i || (a[i - 1].compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)));
@@ -113,7 +113,7 @@ test('la barra del pie dice, en gris y en un renglón, cuántos cumplían antes 
 });
 
 test('las categorías de la Tabla y los criterios del Ranking se ven todos: en la computadora bajan de renglón', async ({ page }, info) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const medir = sel => page.locator(sel).evaluate(c => ({
     adentro: [...c.children].every(b => b.getBoundingClientRect().right <= innerWidth + 1),
     filas: new Set([...c.children].map(b => Math.round(b.getBoundingClientRect().top))).size,

@@ -11,7 +11,7 @@ const FILAS_RANKING = filas.map(f => f[0]).filter(n => PCTL_DIR[n]);
 let errores;
 test.beforeEach(async ({ page }) => {
   errores = vigilarErrores(page);
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
 });
 test.afterEach(() => expect(errores).toEqual([]));
@@ -279,7 +279,7 @@ test.describe('ranking para elegir', () => {
 
 test('garantía: a igual plazo gana la de más kilómetros, y los kilómetros nunca pasan un año', async ({ page }) => {
   // Pedido del 2026-10-09: "3 años o 60.000 km" empataba con "3 años o 100.000 km".
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const v = await page.evaluate(() => ['3 años o 60.000 km', '3 años o 100.000 km', '3 años sin límite de km', '4 años o 60.000 km', 'NOTE:5 años o 150.000 km|x']
     .map(t => pctlValor(t, 'Garantía general')));
   expect(v[1]).toBeGreaterThan(v[0]);
@@ -294,7 +294,7 @@ test('garantía: a igual plazo gana la de más kilómetros, y los kilómetros nu
 
 test('en el celular se elige qué rankear en un desplegable con todos los criterios', async ({ page }) => {
   // Pedido del 2026-10-10: la fila de botones se corría de costado y no se veía que había más que el precio.
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await abrirRanking(page);
   const sel = page.locator('#rkElegirSel');
   if (page.viewportSize().width > 640){ await expect(sel).toBeHidden(); return; }
@@ -306,7 +306,7 @@ test('en el celular se elige qué rankear en un desplegable con todos los criter
 
 test('el precio va chico debajo del nombre solo si se rankea por otra cosa', async ({ page }) => {
   // Pedido del 2026-10-10: rankeando por precio repetía la cifra grande.
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await abrirRanking(page);
   await elegirFila(page, 'Precio de lista (versión más completa de la tabla)');
   await expect(page.locator('#rkLista .rk-precio')).toHaveCount(0);
@@ -317,7 +317,7 @@ test('el precio va chico debajo del nombre solo si se rankea por otra cosa', asy
 
 test('las cifras del ranking quedan alineadas en columna, con la misma cantidad de decimales', async ({ page }) => {
   // Pedido del 2026-10-10 (y canon de kamiPay): la franja de aclaración corría algunas cifras.
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await abrirRanking(page);
   for (const fila of ['Precio de lista (versión más completa de la tabla)', 'Consumo de combustible (L/100km)', 'Aceleración 0-100 km/h (s)']){
     await elegirFila(page, fila);
@@ -334,7 +334,7 @@ test('las cifras del ranking quedan alineadas en columna, con la misma cantidad 
 
 test('rebajas publicadas: solo precios de la misma versión de la tabla, en dólares', async ({ page }) => {
   // 2026-10-10: el Dashing 1.5 a USD 27.500 no es una rebaja del 1.6T de la tabla (USD 38.500).
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await abrirRanking(page);
   await elegirFila(page, '__rebajas');
   await expect(page.locator('#rkLista .rk-item').first()).toBeVisible({ timeout: 15000 });

@@ -2,7 +2,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('«Desde … N versiones» no es más grande que los pesos del encabezado', async ({ page }) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await page.waitForSelector('.th-precio .precio-desde');
   const r = await page.$eval('.th-precio .precio-desde', el => {
     const pesos = el.closest('.th-precio').querySelector('.precio-pesos');

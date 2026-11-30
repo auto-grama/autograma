@@ -10,7 +10,7 @@ test.beforeEach(({ page }) => { errores = vigilarErrores(page); });
 test.afterEach(() => expect(errores).toEqual([]));
 
 test('en el celular la Tabla muestra datos en la primera pantalla y las herramientas se abren aparte', async ({ page }, info) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
   const herr = page.locator('#herrBtn');
   if (info.project.name === 'escritorio'){

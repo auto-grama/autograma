@@ -7,7 +7,7 @@ async function altos(page, sel) {
 
 for (const [nombre, url, sel] of [
   ['Ayudame a elegir: mini-botones', '/index.html', '#elegirTabla'],
-  ['Tabla: «Similares»', '/index.html?tabla', '.sim-btn'],
+  ['Tabla: «Similares»', '/index.html?todos', '.sim-btn'],
   ['Grupos: botones de cada auto', '/index.html?vista=grupos', '.grupo-auto'],
 ]) {
   test(`${nombre} miden 24 px de alto o más`, async ({ page }) => {
@@ -22,7 +22,7 @@ for (const [nombre, url, sel] of [
 // Cuarta pasada (2026-11-29): el nombre de cada auto en el encabezado de la Tabla recibe el toque en 24 px de alto
 // (con un ::before), sin cambiar el alto del encabezado ni el desplazamiento del encabezado compacto.
 test('Tabla: el nombre del auto recibe toques en 24 px sin cambiar el encabezado', async ({ page }) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await page.waitForSelector('.th-nombre');
   const medir = () => page.evaluate(() => {
     const b = document.querySelector('.th-nombre');
