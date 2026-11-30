@@ -16,7 +16,11 @@
     python3 herramientas-fotos.py portada SLUG IMAGEN VISTA CREDITO FILA [sin-recorte] [conservar VISTA_VIEJA]
                                                           # portada nueva desde una imagen; con «conservar», la vieja pasa al carrusel
     python3 herramientas-fotos.py espejar SLUG...         # da vuelta la portada para que la trompa mire a la derecha
-    python3 herramientas-fotos.py letras SLUG "x0,y0,x1,y1;…"  # en una espejada, pone al derecho esas zonas con letras
+    python3 herramientas-fotos.py letras SLUG "x0,y0,x1,y1[,p];…"  # en una espejada, pone al derecho esas zonas con letras
+                                                          # (p = pendiente de la superficie en la foto sin espejar)
+    python3 herramientas-fotos.py encuadrar IMAGEN SALIDA [espejar "x0,y0,x1,y1[,p];…"]
+                                                          # auto sobre fondo blanco: 900 × 570, centrado, 92% del ancho;
+                                                          # con «espejar», lo espeja con las letras al derecho antes de achicar
     python3 herramientas-fotos.py desespejar SLUG...      # deshace un espejado hecho por error
 
 Todas las portadas miran al mismo lado (pedido de Mati, 2026-11-10): tres cuartos delantero con la
@@ -442,7 +446,10 @@ def portada(slug, args):
     else:
         img, v, credito, fila_txt = args[0], args[1], args[2], args[3]
         origen = os.path.join(CAND, 'portada-' + slug + '.jpg'); os.makedirs(CAND, exist_ok=True)
-        if not procesar(img, origen, 'sin-recorte' in args[4:]): sys.exit('no se pudo procesar ' + img)
+        # Sin recorte, la portada se guarda en 90 y no en 62 como los interiores: espejar y letras la vuelven a
+        # guardar, y con 62 las letras chicas (la chapa de la S10) quedaban borrosas (2026-11-29).
+        ok = imagen(img, origen, 90, lado=900) if 'sin-recorte' in args[4:] else procesar(img, origen, False)
+        if not ok: sys.exit('no se pudo procesar ' + img)
         fila = fila_txt.split('\t')
         if fila[0] != nombre: sys.exit(f'la fila tiene que empezar con el nombre exacto: {nombre!r}')
         resto = est[1:]
@@ -554,6 +561,39 @@ def espejar(slugs):
 LETRAS = 'letras al derecho'
 
 
+def encuadrar(origen, salida, cajas=None, ancho=900, alto=570, ocupa=0.92, umbral=18):
+    """Para una imagen de estudio sobre fondo blanco (el render de las tarjetas de versión o del menú del
+    sitio oficial): recorta al auto y lo centra en 900 × 570 ocupando el 92% del ancho (o el 90% del alto si
+    es más alto), sin recortar nada del auto ni pasar por Vision (2026-11-29, pedido de Sebastián: que las
+    portadas se vean parejas, como en elcerokm.com). Devuelve (caja del auto en el origen, escala, desplazamiento)
+    para pasar coordenadas del origen a la portada: x' = (x − caja[0])·escala + desplazamiento[0].
+    Con CAJAS («x0,y0,x1,y1[,p];…» en píxeles del origen, como en `letras`) además la espeja y pone las letras al
+    derecho a la resolución del origen, antes de achicarla; el crédito de `portada` tiene que decir entonces
+    «imagen espejada con las letras al derecho»."""
+    from PIL import Image, ImageChops
+    im = Image.open(origen)
+    if im.mode in ('RGBA', 'LA', 'P'):
+        im = im.convert('RGBA'); fondo = Image.new('RGB', im.size, 'white'); fondo.paste(im, mask=im.split()[3]); im = fondo
+    im = im.convert('RGB')
+    if cajas:
+        from PIL import ImageOps
+        im = _letras_al_derecho(ImageOps.mirror(im), cajas, origen)
+    marca = ImageChops.difference(im, Image.new('RGB', im.size, 'white')).convert('L').point(lambda v: 255 if v > umbral else 0)
+    caja = marca.getbbox()
+    if not caja: sys.exit(f'{origen}: no encontré el auto sobre el fondo blanco')
+    esquinas = [im.getpixel(p) for p in ((0, 0), (im.width - 1, 0), (0, im.height - 1), (im.width - 1, im.height - 1))]
+    if any(min(c) < 235 for c in esquinas): sys.exit(f'{origen}: el fondo no es blanco; encuadrar es para imágenes de estudio')
+    auto = im.crop(caja)
+    esc = min(ancho * ocupa / auto.width, alto * 0.90 / auto.height)
+    auto = auto.resize((round(auto.width * esc), round(auto.height * esc)), Image.LANCZOS)
+    lienzo = Image.new('RGB', (ancho, alto), 'white')
+    dx, dy = (ancho - auto.width) // 2, (alto - auto.height) // 2
+    lienzo.paste(auto, (dx, dy))
+    lienzo.save(salida, 'JPEG', quality=90, optimize=True, progressive=True)
+    print(f'{salida}: auto {caja}, escala {esc:.4f}, desplazamiento ({dx}, {dy})')
+    return caja, esc, (dx, dy)
+
+
 def _tag_portada(html, slug):
     m = re.search(r'<img class="car-photo" data-slug="%s"[^>]*>' % re.escape(slug), html)
     if not m: sys.exit('no encontré la miniatura de ' + slug)
@@ -571,29 +611,53 @@ def _rehacer_chicas(slug):
         shutil.copyfile(dest, os.path.join(FOTOS, sub, slug + '.jpg'))
 
 
+def _letras_al_derecho(espejada, cajas, quien, borde=3):
+    """Sobre una imagen ya espejada, vuelve a dar vuelta cada zona de CAJAS («x0,y0,x1,y1[,p];…», en píxeles de la
+    imagen SIN espejar) a lo largo de su plano. Ver `letras`."""
+    from PIL import Image, ImageFilter, ImageDraw
+    W, H = espejada.size
+    actual = espejada.copy()
+    for caja in cajas.split(';'):
+        v = caja.split(',')
+        if len(v) not in (4, 5): sys.exit(f'{quien}: caja mal escrita: {caja}')
+        x0, y0, x1, y1 = (int(x) for x in v[:4])
+        p = float(v[4]) if len(v) == 5 else 0.0
+        if not (0 <= x0 < x1 <= W and 0 <= y0 < y1 <= H): sys.exit(f'{quien}: caja fuera de la foto: {caja}')
+        if abs(p) > 1: sys.exit(f'{quien}: pendiente fuera de rango: {caja}')
+        # La caja en la espejada y la pendiente del plano ahí (cambia de signo al espejar).
+        bx0, bx1, s = W - x1, W - x0, -p
+        cx = (bx0 + bx1) / 2
+        # AFFINE pide, para cada píxel de salida, de dónde leer: la misma involución (es su propia inversa).
+        vuelta = espejada.transform(espejada.size, Image.AFFINE, (-1, 0, 2 * cx, -2 * s, 1, 2 * s * cx),
+                                    resample=Image.BICUBIC)
+        mascara = Image.new('L', espejada.size, 0)
+        ImageDraw.Draw(mascara).rectangle((bx0 + borde, y0 + borde, bx1 - 1 - borde, y1 - 1 - borde), fill=255)
+        actual = Image.composite(vuelta, actual, mascara.filter(ImageFilter.GaussianBlur(borde / 1.5)))
+    return actual
+
+
 def letras(slug, cajas):
     """En una portada espejada, vuelve a poner al derecho las letras (marca, modelo, patente) y los emblemas que no
-    son simétricos, para que no se lean al revés (pedido de Mati del 2026-11-11). CAJAS: «x0,y0,x1,y1;…» en
-    píxeles de la foto ORIGINAL, sin espejar, de 900 px de ancho. Cada recorte se pega sin espejar en el lugar
-    espejado, con el borde difuminado. Rehace la miniatura y la mediana y lo dice en el crédito."""
-    from PIL import Image, ImageOps, ImageFilter, ImageDraw
+    son simétricos, para que no se lean al revés (pedido de Mati del 2026-11-11). CAJAS: «x0,y0,x1,y1[,p];…» en
+    píxeles de la foto ORIGINAL, sin espejar, de 900 px de ancho. `p` es la pendiente de las líneas horizontales
+    de la superficie donde está la zona, medida en la foto original (dy/dx; 0 si se omite): en un costado que se
+    aleja, la chapa de una trompa en tres cuartos. Cada zona se vuelve a dar vuelta a lo largo de ese plano
+    (x → −x, y → y − 2·p'·x alrededor del centro, con p' = −p, la pendiente en la espejada), así las letras quedan
+    al derecho y con la inclinación de la carrocería; pegar el recorte derecho en un rectángulo (lo que daba
+    `p = 0` en una superficie inclinada) dejaba la patente torcida respecto del paragolpes (pedido de Sebastián
+    del 2026-11-29). El borde va difuminado. Rehace la miniatura y la mediana y lo dice en el crédito.
+    A 900 px las letras chicas (una chapa de 9 letras en 45 px) se deforman al rehacerlas: si la portada sale de
+    una imagen de estudio más grande, conviene `encuadrar … espejar CAJAS`, que lo hace antes de achicar."""
+    from PIL import Image
     html = leer_index()
     m, cred = _tag_portada(html, slug)
     if not cred or ESPEJADA not in cred.group(1).lower(): sys.exit(f'{slug}: la portada no está espejada')
     if LETRAS in cred.group(1): sys.exit(f'{slug}: ya tiene las letras corregidas')
     ruta = os.path.join(FOTOS, f'{slug}-1.jpg')
     actual = Image.open(ruta).convert('RGB')
-    original = ImageOps.mirror(actual)
     W, H = actual.size
     if W != 900: sys.exit(f'{slug}: la portada mide {W} px de ancho, no 900')
-    borde = 3
-    for caja in cajas.split(';'):
-        x0, y0, x1, y1 = (int(v) for v in caja.split(','))
-        if not (0 <= x0 < x1 <= W and 0 <= y0 < y1 <= H): sys.exit(f'{slug}: caja fuera de la foto: {caja}')
-        parche = original.crop((x0, y0, x1, y1))
-        mascara = Image.new('L', parche.size, 0)
-        ImageDraw.Draw(mascara).rectangle((borde, borde, parche.width - 1 - borde, parche.height - 1 - borde), fill=255)
-        actual.paste(parche, (W - x1, y0), mascara.filter(ImageFilter.GaussianBlur(borde / 1.5)))
+    actual = _letras_al_derecho(actual, cajas, slug)
     actual.save(ruta, 'JPEG', quality=85, optimize=True, progressive=True)
     _rehacer_chicas(slug)
     viejo = cred.group(1)
@@ -742,6 +806,8 @@ if __name__ == '__main__':
     elif a[:1] == ['espejar'] and len(a) > 1: espejar(a[1:])
     elif a[:1] == ['letras'] and len(a) == 3: letras(a[1], a[2])
     elif a[:1] == ['desespejar'] and len(a) > 1: desespejar(a[1:])
+    elif a[:1] == ['encuadrar'] and len(a) == 3: encuadrar(a[1], a[2])
+    elif a[:1] == ['encuadrar'] and len(a) == 5 and a[3] == 'espejar': encuadrar(a[1], a[2], a[4])
     elif a[:1] == ['instalar-oficial'] and len(a) == 2: instalar_oficial(a[1])
     elif a[:1] == ['descartar'] and len(a) == 3: descartar(a[1], a[2])
     elif a[:1] == ['galeria-hoja'] and len(a) == 2: galeria_hoja(a[1])
