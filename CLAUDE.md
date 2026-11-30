@@ -1193,6 +1193,12 @@ portada primero y el resto en el orden de las vistas.
   letras mide 45 px y se deforma). Cada caja de `letras` lleva la pendiente de su superficie (`x0,y0,x1,y1,p`): la zona se
   da vuelta a lo largo de ese plano, no se pega derecha en un rectángulo. Las cajas necesitan unos píxeles de margen: el
   borde difuminado se come 3 px.
+  **Recorte con BiRefNet** (2026-11-30, pedido de Sebastián): una foto de ambiente se recorta con
+  `herramientas-fotos.py recortar IMAGEN SALIDA.png` (rembg con el modelo BiRefNet; hay que instalar `rembg[cpu]`, mejor en un
+  entorno aparte, y la primera vez baja ~1 GB) y no con Vision, que dejaba ruedas deformes, aureolas y sombras negras. Se
+  rehicieron así el Tera, la Tracker, el Onix Plus, la Amarok, el Tiggo 4 Pro (desde la tapa de su ficha) y el RAV4 (Toyota
+  bloquea `curl`: se bajó con el navegador integrado y un receptor local). `reponer SLUG IMAGEN` cambia solo la imagen de la
+  portada, sin tocar crédito ni fuente.
 - **La portada tiene que ser la versión que vende el importador argentino** (frente,
   rótulos, generación): se compara con la tapa de la ficha AR o el sitio oficial AR. Se
   cambia con `herramientas-fotos.py portada SLUG …`, que reescribe juntos la foto 1, la

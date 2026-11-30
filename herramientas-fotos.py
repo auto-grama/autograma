@@ -21,6 +21,7 @@
     python3 herramientas-fotos.py encuadrar IMAGEN SALIDA [espejar "x0,y0,x1,y1[,p];…"]
                                                           # auto sobre fondo blanco: 900 × 570, centrado, 88% del ancho;
                                                           # con «espejar», lo espeja con las letras al derecho antes de achicar
+    python3 herramientas-fotos.py recortar IMAGEN SALIDA.png  # saca el fondo con rembg (BiRefNet) y deja el auto sobre blanco
     python3 herramientas-fotos.py reponer SLUG IMAGEN     # cambia solo la imagen de la portada (900 × 570), sin tocar crédito ni fuente
     python3 herramientas-fotos.py desespejar SLUG...      # deshace un espejado hecho por error
 
@@ -562,6 +563,24 @@ def espejar(slugs):
 LETRAS = 'letras al derecho'
 
 
+def recortar(origen, salida, modelo='birefnet-general'):
+    """Saca el fondo de una foto de ambiente con rembg y BiRefNet y deja el auto sobre blanco, sin sombra
+    (2026-11-30, pedido de Sebastián: el recorte de Vision dejaba ruedas deformes, aureolas y sombras negras en
+    la S10, el Onix Plus, el Tiggo 4 Pro, el RAV4 y el Tera). Después va `encuadrar`. Necesita
+    `pip install "rembg[cpu]"` (la primera vez baja el modelo, ~1 GB, a ~/.u2net); conviene un entorno aparte."""
+    try:
+        from rembg import new_session, remove
+    except ImportError:
+        sys.exit('falta rembg: pip install "rembg[cpu]" (mejor en un entorno aparte) y correr con ese python')
+    from PIL import Image
+    im = Image.open(origen).convert('RGB')
+    cut = remove(im, session=new_session(modelo), post_process_mask=True)
+    fondo = Image.new('RGB', cut.size, 'white')
+    fondo.paste(cut, mask=cut.split()[3])
+    fondo.save(salida)
+    print(f'{salida}: recortada con {modelo}')
+
+
 def encuadrar(origen, salida, cajas=None, ancho=900, alto=570, ocupa=0.88, umbral=18):
     """Para una imagen de estudio sobre fondo blanco (el render de las tarjetas de versión o del menú del
     sitio oficial): recorta al auto y lo centra en 900 × 570 ocupando el 88% del ancho, como las portadas recortadas por Vision (o el 90% del alto si
@@ -822,6 +841,7 @@ if __name__ == '__main__':
     elif a[:1] == ['espejar'] and len(a) > 1: espejar(a[1:])
     elif a[:1] == ['letras'] and len(a) == 3: letras(a[1], a[2])
     elif a[:1] == ['desespejar'] and len(a) > 1: desespejar(a[1:])
+    elif a[:1] == ['recortar'] and len(a) == 3: recortar(a[1], a[2])
     elif a[:1] == ['reponer'] and len(a) == 3: reponer(a[1], a[2])
     elif a[:1] == ['encuadrar'] and len(a) == 3: encuadrar(a[1], a[2])
     elif a[:1] == ['encuadrar'] and len(a) == 5 and a[3] == 'espejar': encuadrar(a[1], a[2], a[4])
