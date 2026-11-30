@@ -199,7 +199,12 @@ que el precio de la versión `ref: true` sea el de la fila de precio de `DATA`.
   con versiones cargadas, la única cuyo nombre tiene todas las palabras de la promo (palabra por palabra: la regla vieja buscaba en el
   texto de la celda y tomaba las promos del Song Pro GL como de la GS); sin versiones, `promoComparable`. Varias o ninguna, o una lista
   en pesos: no se compara. «Rebajas publicadas» y «Dónde comprarlo» comparan cada precio con la lista de su versión y la nombran.
-  Falta: el historial por versión y las páginas estáticas por versión.
+- **Etapa 4, sexta parte (2026-11-29): historial por versión.** `herramientas-precios.py` registra también cada versión que no es la de
+  la tabla en `versiones` de `precios-historial.json` (por slug de versión, con las mismas entradas que `autos`; la primera es la
+  línea base del 2026-11-29) y `--check` falla si falta una. La ficha suma debajo del precio de cada versión «Subió (o Bajó) desde el
+  …; antes, …» cuando la última lista cambió al menos un 1% en la misma moneda (`pintarHistorialVersiones`). `HISTORIAL_PRECIOS`,
+  Novedades y los RSS siguen siendo de la versión de la tabla: anunciar cada versión llenaría Novedades de cambios de la misma lista.
+  Falta: las páginas estáticas por versión.
 
 ## Decisiones (respuestas de Sebastián del 2026-11-27)
 
