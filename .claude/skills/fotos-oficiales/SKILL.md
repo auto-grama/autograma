@@ -19,6 +19,11 @@ Decidido por Sebastián el 2026-11-05 (issue #143). Vale para toda tanda de foto
    importador**, y se instala igual que una foto. Lo que no vale es una imagen con IA de cualquier otro lado.
    El crédito lo dice: columna `nota` de `instalar-oficial` = `imagen generada con IA, publicada por la marca`
    (se nota por el nombre del archivo, «ChatGPT-Image…», o por cómo se ve).
+   **Para la portada, primero el auto sobre fondo blanco** que la marca usa en el menú, las tarjetas de versión
+   o el configurador (2026-11-29): se ve parejo con las demás y no hay que recortarlo. Se instala con
+   `herramientas-fotos.py encuadrar IMAGEN SALIDA [espejar "x0,y0,x1,y1,p;…"]` y después `portada … sin-recorte`
+   (ver «Fotos» en CLAUDE.md). Una foto de ambiente con el auto andando (ruedas movidas, sombras) queda mal
+   recortada.
 3. **Lo que sigue sin entrar**, aunque esté en el sitio oficial:
    - otro modelo u otra versión (la foto grande de la página que es de otro auto; una consola con la palanca
      en otro lugar que la de la versión argentina);
