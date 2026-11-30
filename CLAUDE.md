@@ -310,7 +310,7 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   2026-10-30): un auto nuevo arranca con su marca. Si se renombra un slug, va a `SLUG_VIEJO` (los links y los
   seguidos viejos siguen andando) y a los `redirects` de `vercel.json`; no renombrar slugs sin necesidad.
 - **El panel «Elegir autos» abre sin autos tildados** (2026-11-22, issue #214, pedido de Sebastián: abría con los 268 y había que destildarlos
-  para elegir dos). Solo si se están viendo todos; con una comparación armada abre con esos autos tildados. Mientras no se tilde un modelo a
+  para elegir dos). Solo si se están viendo todos o la Tabla de entrada; con una comparación armada abre con esos autos tildados. Mientras no se tilde un modelo a
   mano, lo elegido **sigue a los filtros** (`panelSigueFiltros`, en `renderModelList`): elegir una marca o un presupuesto tilda los que quedan,
   y sin ningún filtro no queda ninguno. Tildar o destildar un modelo, «Todos», «Ninguno» o Similares cortan el seguimiento. Cerrar sin comparar
   no cambia la tabla.
@@ -457,6 +457,14 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   ahora es la foto del primer auto, a 2,2 s). Lo que queda en el celular es el layout de 86.000 nodos: bajar de ahí pide no armar las
   268 columnas de entrada. Clarity, después de cargar, recorre esos mismos nodos (1,2 s de CPU en la computadora, en tareas cortas).
   `rendimiento.spec.js`.
+  **La Tabla de entrada** (2026-11-29, pedido de Sebastián, issue #131; medido en Windows con el celular emulado y la CPU 4 veces más
+  lenta: 8,6 s de bloqueo, 3,6 de ellos ubicando las 28.700 celdas): sin `?autos=` la Tabla muestra los **10 más vendidos de 2026**
+  (`ENTRADA_N`, `entradaIdx`, `enEntrada`; sin repetir dos de la misma marca con la misma cifra, como los BJ30) y el resumen dice «Los 10
+  más vendidos de 2026» con **«Ver los 268»**, que deja `?todos` en la URL. No es una comparación: la URL no lleva autos, no se ofrece
+  Compartir, el panel abre vacío y el Ranking compite con todos (`rkCandidatos`). **Las celdas se llenan cuando su columna se ve**
+  (`data-pend`, `llenarVisibles`, `celdaHTML`; `ponerCelda` llena la suya): una celda oculta es un `<td>` vacío. Resultado: Tabla de 8,6 a
+  unos 3 s de bloqueo, portada de 4,1 a 2,0 s, de 87.000 a 41.000 nodos. **Los tests que necesitan los 268 cargan `/index.html?todos`**;
+  `?tabla` es la entrada. `tabla-entrada.spec.js`.
 - **Menos controles antes del dato** (2026-11-26, auditoría con Impeccable, `densidad.spec.js`):
   - **«Herramientas» en el celular** (`#herrBtn`): la primera pantalla de la Tabla mostraba solo controles (la primera fila de datos
     quedaba en 871 px de 844). Arriba quedan el buscador, las categorías y «Solo diferencias»; el orden, las barras, «Plegar todo» y
@@ -693,7 +701,7 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
 - **La portada abre "Ayudame a elegir"** (2026-10-09), que es una **vista de la página** como Tabla
   y Ranking (pestaña `#vistaElegir`, sección `#elegirHoja`, `mostrarVista('elegir')`), no un panel
   encima de la tabla: el panel modal confundía (título repetido, tabla oscurecida e inaccesible).
-  Sin parámetros en la URL abre esa vista; con `?autos=`, `?auto=` o `?tabla` va directo. **Los tests cargan `/index.html?tabla`**:
+  Sin parámetros en la URL abre esa vista; con `?autos=`, `?auto=` o `?tabla` va directo. **Los tests cargan `/index.html?todos`** (los 268; `?tabla` abre la Tabla de entrada con 10):
   si un test nuevo carga la página sin parámetros, el panel tapa la tabla.
 - **Visor de fotos** (2026-10-09): tocar la foto de un auto en Ayudame a elegir
   (`data-visor-slug`) o en su página (`#fichaImg`) la abre a pantalla completa (`abrirVisor`),

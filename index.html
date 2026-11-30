@@ -2043,7 +2043,7 @@ input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--byd-blue)}
   <!-- Barra compacta: siempre visible, es la única forma de reabrir el selector -->
   <div class="summary-bar" id="summaryBar">
     <button class="edit-btn" id="openModalBtn" type="button">Elegir autos para comparar</button>
-    <span class="summary-txt"><span id="summaryText" aria-live="polite">268 autos, todos incluidos</span><span id="refInfo" hidden>, con <b></b> como referencia <button class="mini-btn" id="refQuitarBtn" type="button">quitar</button></span></span>
+    <span class="summary-txt"><span id="summaryText" aria-live="polite">268 autos, todos incluidos</span> <button class="mini-btn" id="verTodosBtn" type="button" hidden>Ver los 268</button><span id="refInfo" hidden>, con <b></b> como referencia <button class="mini-btn" id="refQuitarBtn" type="button">quitar</button></span></span>
     <span class="summary-acciones">
       <button class="share-btn" id="seguidosBtn" type="button" hidden>Los que sigo</button>
       <button class="share-btn" id="shareBtn" type="button" hidden>Compartir</button>
@@ -3296,8 +3296,8 @@ DATA.forEach((cat,ci)=>{
   }
 
   cat[1].forEach(row=>{
-    const pctl = pctlFila(row);
     const tr=document.createElement('tr');
+    tr._row = row;   // la fila de DATA (ponerCelda la cambia en el lugar): de acá se llenan las celdas
     tr.dataset.cat=ci;
     if (ci === PRECIO_CAT) tr.dataset.oculta = '1';
     const corta = ETIQUETA_CORTA[row[0]];
@@ -3309,7 +3309,7 @@ DATA.forEach((cat,ci)=>{
       : '';
     tr.dataset.vals=JSON.stringify(row.slice(1));
     tr.innerHTML = '<td class="feat">'+featIco+'<span class="feat-label" data-tip="'+((corta ? row[0] + '. ' : '') + (GLOSSARY[row[0]]||'')).replace(/"/g,'&quot;')+'"'+(cel ? ' data-cel="'+cel+'" data-largo="'+(corta||row[0]).replace(/"/g,'&quot;')+'"' : '')+'>'+(corta||row[0])+'</span></td>' +
-      row.slice(1).map((v,i)=>'<td data-col="'+i+'">'+renderVal(v)+(row[0]===FILA_PRECIO?pesosCeldaHTML(v):'')+wltpCeldaHTML(v,row[0],i)+(pctl?pctlHTML(pctl[i]):'')+'</td>').join('');
+      row.slice(1).map((v,i)=>'<td data-col="'+i+'" data-pend="1"></td>').join('');
     tbody.appendChild(tr);
     allRows.push(tr);
   });
@@ -3435,7 +3435,28 @@ searchInput.addEventListener('input', applyFilters);
 const diffCheckbox = document.getElementById('diffOnly');
 diffCheckbox.addEventListener('change', applyFilters);
 
+// Las celdas se llenan recién cuando su columna se ve (2026-11-29, issue #131): con la Tabla de entrada de 10 autos, armar el
+// contenido de las 28.700 celdas se llevaba casi todo el script de la carga, y Clarity recorría después esos nodos. Una celda
+// vacía lleva data-pend; ponerCelda la llena aunque no se vea.
+function celdaHTML(row, i, pctl){
+  const v = row[i + 1];
+  return renderVal(v) + (row[0] === FILA_PRECIO ? pesosCeldaHTML(v) : '') + wltpCeldaHTML(v, row[0], i) + (pctl ? pctlHTML(pctl[i]) : '');
+}
+function llenarVisibles(){
+  allRows.forEach(tr => {
+    const tds = [...tr.querySelectorAll('td[data-pend]')].filter(td => colVisible[+td.dataset.col]);
+    if (!tds.length) return;
+    const pctl = pctlFila(tr._row);
+    // Se arman todas en una fila suelta y se pasan: un insertAdjacentHTML por celda en la tabla viva tardaba 6 veces más.
+    // Al principio: lo que otro código ya le sumó a la celda vacía (la fábrica y la red en la fila del importador) queda debajo.
+    const suelta = document.createElement('tr');
+    suelta.innerHTML = tds.map(td => '<td>' + celdaHTML(tr._row, +td.dataset.col, pctl) + '</td>').join('');
+    tds.forEach((td, k) => { td.prepend(...suelta.children[k].childNodes); delete td.dataset.pend; });
+  });
+}
 function applyColumnVisibility(){
+  // Mientras carga, con todos visibles todavía no se sabe qué columnas se van a ver: las llena la llamada después de urlCargar.
+  if (!CARGANDO || !colVisible.every(Boolean)) llenarVisibles();
   requestAnimationFrame(() => { if (typeof compactarThead === 'function') compactarThead(); });
   // Con table-layout:fixed el ancho se reparte por POSICIÓN de columna, no por auto:
   // una celda oculta no ocupa lugar y los autos visibles se corren a la izquierda,
@@ -3725,10 +3746,32 @@ const simElegidos = () => CARS.map((_, i) => i).filter(i => matchesFacets(i) && 
 function simAplicar(){ aplicarSeleccion(); }
 // Lo que hace "Comparar": lleva lo elegido en el selector a la tabla. Lo usan
 // también Similares y el link compartido, para que los tres dejen lo mismo.
-function aplicarSeleccion(){
+// La Tabla de entrada (2026-11-29, pedido de Sebastián, issue #131): sin una comparación en la URL, la Tabla muestra los
+// ENTRADA_N autos más patentados de 2026 y no los 268. Ubicar las 28.700 celdas bloqueaba el celular varios segundos; las columnas
+// ocultas van con display:none y no se ubican. No es una comparación: la URL no lleva ?autos=, el Ranking compite con todos, el
+// panel abre vacío y «Ver los 268» (?todos) muestra todos. Cualquier otra selección la deja.
+const ENTRADA_N = 10;
+let enEntrada = false, entradaCache = null;
+function entradaIdx(){
+  if (entradaCache) return entradaCache;
+  const v = i => { const r = rkValor(i, 'Patentamientos 2026 (unidades)'); return r.tipo === 'ok' ? r.n : -1; };
+  const orden = CARS.map((_, i) => i).filter(i => v(i) > 0).sort((a, b) => v(b) - v(a));
+  // Dos autos que el registro inscribe juntos llevan la misma cifra (los BJ30): va uno solo, como en «Los más vendidos».
+  const vistos = new Set(), out = [];
+  for (const i of orden){
+    const k = CARS[i].brand + '\u0000' + v(i);
+    if (vistos.has(k)) continue;
+    vistos.add(k); out.push(i);
+    if (out.length === ENTRADA_N) break;
+  }
+  return (entradaCache = out);
+}
+function aplicarEntrada(){ simFijar(entradaIdx()); aplicarSeleccion({ entrada: true }); }
+function aplicarSeleccion(opt){
+  enEntrada = !!(opt && opt.entrada);
   colVisible = CARS.map((_, i) => matchesFacets(i) && modelChecked.get(i));
   if (refIdx !== null && !colVisible[refIdx]) refIdx = null;   // la referencia salió de la comparación
-  rkFiltro.mios = true;          // una comparación nueva: el ranking arranca con esos autos
+  rkFiltro.mios = !enEntrada;    // una comparación nueva: el ranking arranca con esos autos
   applyColumnVisibility();
   ordenarColumnas();
   marcarReferencia();
@@ -3762,11 +3805,14 @@ function versionesDelPresupuesto(){
 function actualizarResumen(){
   const n = colVisible.filter(Boolean).length;
   const todos = n === CARS.length;
-  document.getElementById('summaryText').textContent = todos ? CARS.length + ' autos, todos incluidos' : 'Comparando ' + n + ' auto' + (n === 1 ? '' : 's');
+  document.getElementById('summaryText').textContent = enEntrada ? 'Los ' + n + ' más vendidos de 2026'
+    : todos ? CARS.length + ' autos, todos incluidos' : 'Comparando ' + n + ' auto' + (n === 1 ? '' : 's');
+  const vt = document.getElementById('verTodosBtn');
+  vt.hidden = !enEntrada; vt.textContent = 'Ver los ' + CARS.length;
   const ref = document.getElementById('refInfo');
   ref.hidden = refIdx === null;
   if (refIdx !== null) ref.querySelector('b').textContent = CARS[refIdx].short;
-  document.getElementById('shareBtn').hidden = todos && refIdx === null && !ordenActual;
+  document.getElementById('shareBtn').hidden = (todos || enEntrada) && refIdx === null && !ordenActual;
   actualizarTitulo();
 }
 // Desplazamientos hechos por el script: sin animación si el sistema pide reducir el movimiento.
@@ -3782,6 +3828,7 @@ function actualizarTitulo(){
     : vistaActual === 'ranking' ? 'Ranking · ' + TITULO_BASE
     : vistaActual === 'grupos' ? 'Grupos automotrices · ' + TITULO_BASE
     : vistaActual === 'conces' ? 'Concesionarios · ' + TITULO_BASE
+    : enEntrada ? TITULO_BASE
     : sel.length < CARS.length && sel.length <= 4 ? sel.map(c => c.short).join(' vs ') + ' · ' + TITULO_BASE
     : sel.length < CARS.length ? sel.length + ' autos · ' + TITULO_BASE : TITULO_BASE;
 }
@@ -4322,7 +4369,7 @@ function openModal(){
   // armada, abre con esos autos tildados para sumar o sacar. Cerrar sin comparar no cambia la tabla.
   // Mientras no se tilde un modelo a mano, lo elegido sigue a los filtros (panelSigueFiltros, en renderModelList):
   // elegir una marca o un presupuesto tilda los que quedan, como antes; sin ningún filtro, ninguno.
-  panelSigueFiltros = colVisible.every(Boolean);
+  panelSigueFiltros = enEntrada || colVisible.every(Boolean);
   if (panelSigueFiltros) renderModelList();
   modalOverlay.style.display = 'flex';
   document.body.classList.add('modal-open');
@@ -4718,7 +4765,7 @@ let rkFiltro = { mios: true, todos: false, body: '', size: '', prop: '', precioM
 function rkCandidatos(){
   const todosIdx = CARS.map((_, i) => i);
   const mios = todosIdx.filter(i => colVisible[i]);
-  const hayMios = mios.length < CARS.length;
+  const hayMios = mios.length < CARS.length && !enEntrada;
   if (hayMios && rkFiltro.mios) return { lista: mios, mios, hayMios };
   const lista = todosIdx.filter(i => {
     const c = CARS[i];
@@ -6053,13 +6100,14 @@ ordenSel.addEventListener('change', () => {
 function urlCalcular(){
   const p = new URLSearchParams();
   const elegidos = CARS.map((_, i) => i).filter(i => colVisible[i]);
-  if (elegidos.length < CARS.length) p.set('autos', elegidos.map(i => SLUG_AUTO[i] + versionURL(i)).join(','));
-  else if (Object.keys(VERSION_COL).length) p.set('v', Object.keys(VERSION_COL).map(i => SLUG_AUTO[i] + versionURL(i)).join(','));
+  if (enEntrada){ if (Object.keys(VERSION_COL).length) p.set('v', Object.keys(VERSION_COL).map(i => SLUG_AUTO[i] + versionURL(i)).join(',')); }
+  else if (elegidos.length < CARS.length) p.set('autos', elegidos.map(i => SLUG_AUTO[i] + versionURL(i)).join(','));
+  else { p.set('todos', ''); if (Object.keys(VERSION_COL).length) p.set('v', Object.keys(VERSION_COL).map(i => SLUG_AUTO[i] + versionURL(i)).join(',')); }
   if (refIdx !== null) p.set('ref', SLUG_AUTO[refIdx]);
   if (ordenActual) p.set('orden', ordenActual);
   if (fichaActual !== null) p.set('auto', SLUG_AUTO[fichaActual]);
   if (vistaActual === 'grupos' || vistaActual === 'conces') p.set('vista', vistaActual === 'grupos' ? 'grupos' : 'concesionarios');
-  let q = p.toString().replace(/%2C/g, ',').replace(/%7E/gi, '~');
+  let q = p.toString().replace(/%2C/g, ',').replace(/%7E/gi, '~').replace(/(^|&)todos=(?=&|$)/, '$1todos');
   // Sin otros parámetros, "?tabla" dice que se está en la tabla o el ranking: sin eso, recargar o
   // compartir abría "Ayudame a elegir" (2026-10-10).
   if (!q && vistaActual !== 'elegir') q = 'tabla';
@@ -6117,12 +6165,13 @@ function sincronizarSeleccion(){
   const porSlug = slug => SLUG_AUTO.indexOf(slugVigente(slug.split('~')[0]));
   aplicarVersionesURL(p);
   const autos = (p.get('autos') || '').split(',').map(porSlug).filter(i => i >= 0);
-  const quiere = autos.length ? autos.slice().sort((a, b) => a - b) : CARS.map((_, i) => i);
+  const entrada = !autos.length && !p.has('todos');
+  const quiere = autos.length ? autos.slice().sort((a, b) => a - b) : entrada ? entradaIdx().slice().sort((a, b) => a - b) : CARS.map((_, i) => i);
   const actuales = CARS.map((_, i) => i).filter(i => colVisible[i]);
   const ref = porSlug(p.get('ref') || ''), orden = p.get('orden') || '';
   const refQuiere = ref >= 0 && quiere.includes(ref) ? ref : null;
   const ordenQuiere = ORDEN_FILAS.some(o => o.clave === orden) ? orden : '';
-  if (quiere.join() === actuales.join() && refQuiere === refIdx && ordenQuiere === ordenActual) return;
+  if (quiere.join() === actuales.join() && entrada === enEntrada && refQuiere === refIdx && ordenQuiere === ordenActual) return;
   ordenActual = ordenQuiere; ordenSel.value = ordenQuiere;
   if (autos.length) simFijar(autos);
   else {
@@ -6132,10 +6181,11 @@ function sincronizarSeleccion(){
      [selectedStatus, STATUSES], [selectedGrupos, GRUPOS]].forEach(([set, todos]) => { set.clear(); todos.forEach(x => set.add(x)); });
     CARS.forEach((_, i) => modelChecked.set(i, true));
     precioMin = PRECIO_PISO; precioMax = PRECIO_TECHO; precioSinDato = true;
+    if (entrada) simFijar(entradaIdx());
   }
   simRefrescarSelector();
   refIdx = refQuiere;
-  aplicarSeleccion();
+  aplicarSeleccion({ entrada });
 }
 window.addEventListener('popstate', e => {
   const st = e.state || {};
@@ -6168,13 +6218,22 @@ function urlCargar(){
   }
   refIdx = ref >= 0 && (!autos.length || autos.includes(ref)) ? ref : null;
   aplicarVersionesURL(p);   // antes de aplicarSeleccion, que guarda la URL
-  if (autos.length || refIdx !== null || ordenActual){
-    aplicarSeleccion();
+  if (autos.length || p.has('todos')){
+    if (autos.length || refIdx !== null || ordenActual) aplicarSeleccion();
+  } else {
+    // Al cargar, la entrada no reescribe la URL: la portada, ?vista= y ?auto= siguen diciendo lo que pidieron.
+    const c = urlCongelada; urlCongelada = true;
+    try { aplicarEntrada(); } finally { urlCongelada = c; }
   }
   const auto = porSlug(p.get('auto') || '');
   if (auto >= 0) abrirFicha(auto);
 }
 
+document.getElementById('verTodosBtn').addEventListener('click', () => {
+  CARS.forEach((_, k) => modelChecked.set(k, true));
+  simRefrescarSelector();
+  aplicarSeleccion();
+});
 document.getElementById('shareBtn').addEventListener('click', async () => {
   const b = document.getElementById('shareBtn');
   const url = location.href;
@@ -6484,7 +6543,7 @@ function ponerCelda(nombre, i, valor){
   tr.dataset.vals = JSON.stringify(row.slice(1));
   const td = tr.querySelector('td[data-col="' + i + '"]'), pctl = pctlFila(row);
   if (!td) return;
-  td.innerHTML = renderVal(valor) + (nombre === FILA_PRECIO ? pesosCeldaHTML(valor) : '') + wltpCeldaHTML(valor, nombre, i) + (pctl ? pctlHTML(pctl[i]) : '');
+  td.innerHTML = celdaHTML(row, i, pctl); delete td.dataset.pend;
   td.classList.toggle('de-otra-version', valor !== DATA_REF.get(clave));
 }
 // Las versiones que se pueden elegir: la de la tabla y las que tienen sus filas cargadas.
@@ -8363,12 +8422,15 @@ elegirHoja.addEventListener('click', e => {
 ordenarColumnas();          // el orden por dimensiones, desde la carga
 // Lo que abre la carga no deja pasos: Atrás desde ahí sale del sitio, como en cualquier página.
 historiaModo = 'off';
+// Antes de urlCargar: la Tabla de entrada guarda la URL (?tabla) y la portada dejaría de reconocerse.
+const PORTADA = !location.search && !location.hash;
 urlCargar();
+llenarVisibles();   // con ?todos (o una URL sin selección nueva) no pasó por applyColumnVisibility
 actualizarResumen();
 if (barrasSeg) aplicarBarras(); else renderDiferencias();
 // La portada empieza en "Ayudame a elegir" (pedido del 2026-10-09). Un link con parámetros
 // (?autos=, ?auto=, ?ref=…) abre lo que pide, y ?tabla abre la tabla directo (lo usan los tests).
-if (!location.search && !location.hash) mostrarVista('elegir');
+if (PORTADA) mostrarVista('elegir');
 // Un link a Grupos, Concesionarios o el Ranking (?vista=grupos / ?vista=concesionarios / ?vista=ranking) abre esa vista.
 { const vq = new URLSearchParams(location.search).get('vista'); if (vq === 'grupos' || vq === 'concesionarios') mostrarVista(vq === 'grupos' ? 'grupos' : 'conces'); else if (vq === 'ranking') mostrarVista('ranking'); }
 historiaModo = 'push';

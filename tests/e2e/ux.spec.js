@@ -20,7 +20,7 @@ test.beforeEach(async ({ page }) => {
 test.afterEach(() => expect(errores).toEqual([]));
 
 async function abrir(page, query = ''){
-  await page.goto('/index.html' + (query || '?tabla'));
+  await page.goto('/index.html' + (query || '?todos'));
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
 }
 
@@ -487,7 +487,7 @@ test('celular apaisado: con pocos autos las columnas llenan la pantalla, con tod
   expect(dos).toHaveLength(3);
   expect(dos.reduce((a, b) => a + b, 0)).toBeGreaterThan(844 - 16);
   expect(dos.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(844);
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const todos = await anchos();
   expect(Math.round(todos[1])).toBe(144);
 });

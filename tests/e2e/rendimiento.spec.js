@@ -14,7 +14,7 @@ const medirCLS = () => { window.__cls = 0; new PerformanceObserver(l => l.getEnt
 test('la vista Tabla carga sin saltos (CLS menor a 0,1)', async ({ page }, info) => {
   test.skip(info.project.name !== 'escritorio', 'el salto era de la computadora: en el celular las categorías van en una fila');
   await page.addInitScript(medirCLS);
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await expect(page.locator('#mainTable tbody tr').first()).toBeAttached();
   await page.waitForTimeout(1500);
   expect(await page.evaluate(() => window.__cls)).toBeLessThan(0.1);
@@ -24,7 +24,7 @@ test('los botones de categorías vienen en el HTML, uno por categoría visible y
   const html = await (await request.get('/index.html')).text();
   const bloque = html.slice(html.indexOf('<!-- cats:inicio'), html.indexOf('<!-- cats:fin -->'));
   const enHtml = (bloque.match(/class="cat-btn/g) || []).length;
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const r = await page.evaluate(() => ({ cats: DATA.length - 1, botones: document.querySelectorAll('#catScroll .cat-btn').length }));
   expect(enHtml).toBe(r.cats + 1);
   expect(r.botones).toBe(r.cats + 1);   // el script no suma otros

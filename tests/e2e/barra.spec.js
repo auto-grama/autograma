@@ -31,7 +31,7 @@ test('el logo está siempre en el mismo lugar: en cada vista, al comparar y con 
 });
 
 test('Imprimir va con Compartir en la computadora y en «Más» en el celular', async ({ page }, info) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   if (info.project.name === 'escritorio'){
     await expect(page.locator('#summaryBar #imprimirBtn')).toBeVisible();
     await expect(page.locator('#imprimirMasBtn')).toBeHidden();
@@ -52,7 +52,7 @@ test('un link con ?vista=ranking abre el Ranking', async ({ page }) => {
 
 test('en el celular, lo general del sitio va en «Más»', async ({ page }, info) => {
   test.skip(info.project.name !== 'celular', 'en la computadora va a la vista en la barra');
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const mas = page.locator('#masBtn'), menu = page.locator('#herrGral');
   await expect(menu).toBeHidden();
   // El logo y «Más» en la misma fila; las tres vistas debajo.

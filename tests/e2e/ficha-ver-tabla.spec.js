@@ -16,7 +16,7 @@ const ORIGENES = [
 
 for (const [nombre, abrir] of ORIGENES) {
   test(`desde ${nombre}, «Ver todos sus datos en la tabla» muestra la tabla con ese auto`, async ({ page }) => {
-    await page.goto('/index.html?tabla');
+    await page.goto('/index.html?todos');
     await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
     await page.evaluate(a => { new Function(a)(); }, abrir);
     const i = await page.evaluate(() => CARS.findIndex(c => c.name === 'BYD Shark'));
@@ -35,7 +35,7 @@ for (const [nombre, abrir] of ORIGENES) {
 }
 
 test('el botón Atrás vuelve a la pantalla desde la que se abrió la ventana', async ({ page }) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await page.evaluate(() => irAVista('elegir'));
   await page.evaluate(() => abrirFicha(CARS.findIndex(c => c.name === 'BYD Shark')));
   await page.locator('#fichaVerTabla').click();

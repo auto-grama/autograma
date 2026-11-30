@@ -91,7 +91,7 @@ for (const tema of ['light', 'dark']) {
   test(`tema ${tema}: el texto de ayuda de los buscadores se lee (4,5:1)`, async ({ page }) => {
     // El gris del navegador sobre el campo sin fondo propio daba 2,43:1 en el tema oscuro.
     await page.emulateMedia({ colorScheme: tema });
-    await page.goto('/index.html?tabla');
+    await page.goto('/index.html?todos');
     await expect(page.locator('#search')).toBeVisible();
     const fallas = await page.evaluate(() => {
       const lum = c => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
@@ -108,7 +108,7 @@ for (const tema of ['light', 'dark']) {
 test('Concesionarios en un celular de 390 px no se desborda de costado (WCAG 1.4.10)', async ({ page }) => {
   // 8 links con URL o mails largos (p. ej. «https://www.toyotamilanesio.ar/toyotamilanesio.com.ar/») estiraban la página a 482 px.
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await abrirGeneral(page);
   await page.click('#concesBtn');
   await expect.poll(() => page.locator('#concesVista .cc-linea a').count()).toBeGreaterThan(100);

@@ -58,7 +58,7 @@ test('un auto sin reseñas no muestra la sección', async ({ page }) => {
 
 test('el encabezado de cada auto con video lleva el botón "Video" a su prueba más reciente, con la fecha al pasar el mouse', async ({ page }) => {
   // Pedido del 2026-10-09: link en la tabla y la fecha de subida en el mouse over.
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
   // Una sola lectura de la página en lugar de ~290 `expect` seguidos (2026-11-08): en el CI lento pasaba los 20 s del test sin que nada estuviera mal.
   const ths = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('#theadTable th[data-idx]')].map(th => { const a = th.querySelectorAll('.th-video'); return [th.dataset.idx, { n: a.length, href: a[0] && a[0].getAttribute('href'), title: a[0] && a[0].getAttribute('title') }]; })));
