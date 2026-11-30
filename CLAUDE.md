@@ -1188,7 +1188,7 @@ portada primero y el resto en el orden de las vistas.
   **Primero el render de estudio** (2026-11-29, pedido de Sebastián: la S10 salía de un cuadro de video con la rueda movida,
   mal recortada, y la patente pegada en un rectángulo): casi todas las marcas publican el auto sobre fondo blanco en el menú,
   las tarjetas de versión o el configurador (la S10: `jelly-flyout-s10-my27.jpg`). Se prefiere a una foto de ambiente, no
-  pasa por Vision y `herramientas-fotos.py encuadrar IMAGEN SALIDA [espejar CAJAS]` lo centra en 900 × 570 ocupando el 92%
+  pasa por Vision y `herramientas-fotos.py encuadrar IMAGEN SALIDA [espejar CAJAS]` lo centra en 900 × 570 ocupando el 88%
   del ancho; con `espejar` lo da vuelta con las letras al derecho **a la resolución del origen** (a 900 px una chapa de 9
   letras mide 45 px y se deforma). Cada caja de `letras` lleva la pendiente de su superficie (`x0,y0,x1,y1,p`): la zona se
   da vuelta a lo largo de ese plano, no se pega derecha en un rectángulo. Las cajas necesitan unos píxeles de margen: el
