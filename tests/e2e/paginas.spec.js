@@ -59,7 +59,9 @@ test('cada auto tiene su RSS válido, y su página lo anuncia', async ({ page },
   test.skip(info.project.name !== 'escritorio', 'no depende del viewport');
   const fs = require('fs');
   const autos = fs.readdirSync(path.join(RAIZ, 'autos'));
-  expect(autos.filter(f => f.endsWith('.xml')).length).toBe(autos.filter(f => f.endsWith('.html')).length);
+  // Cada modelo tiene su RSS; las páginas de versión (etapa 4 del issue #224) no: sus cambios van en el RSS del modelo.
+  const { SLUGS } = require('./helpers').leerIndex();
+  expect(autos.filter(f => f.endsWith('.xml')).sort()).toEqual(SLUGS.map(s => s + '.xml').sort());
   const rss = fs.readFileSync(path.join(RAIZ, 'autos/byd-song-pro.xml'), 'utf8');
   expect(rss).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<rss version="2.0"><channel>/);
   await page.goto('/autos/byd-song-pro.html');

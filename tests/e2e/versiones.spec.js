@@ -244,3 +244,24 @@ test('cada versión con precio está en el historial, y la ficha dice el precio 
   await expect(page.locator(`.ficha-vers tr[data-v="${v.v}"] .vers-antes`)).toHaveText(`Subió desde el 1/11/2026; antes, USD ${(n - 2000).toLocaleString('es-AR')}`);
   if (chico) await expect(page.locator(`.ficha-vers tr[data-v="${chico.v}"] .vers-antes`)).toHaveCount(0);
 });
+
+// Páginas estáticas por versión (etapa 4, decisión 6): herramientas-paginas.py arma autos/<versión>.html para cada versión con
+// equipamiento que no es la de la tabla, con sus celdas, la suma al sitemap y la linkea desde la página del modelo.
+test('cada versión con equipamiento tiene su página, en el sitemap y linkeada desde el modelo', () => {
+  const sitemap = fs.readFileSync(path.join(RAIZ, 'sitemap.xml'), 'utf8');
+  let n = 0;
+  for (const [modelo, L] of Object.entries(PRECIOS)) for (const x of L) {
+    if (x.ref || x.pend || !JS.versiones[x.v]) continue;
+    n++;
+    const ruta = path.join(RAIZ, 'autos', x.v + '.html');
+    expect(fs.existsSync(ruta), x.v).toBe(true);
+    const pag = fs.readFileSync(ruta, 'utf8');
+    expect(pag, x.v).toContain('<link rel="canonical" href="https://autograma.vercel.app/autos/' + x.v + '">');
+    expect(pag, x.v).toContain('href="/?autos=' + modelo + '~');
+    expect(pag, x.v).toContain(visible(x.p));
+    expect(sitemap, x.v).toContain('/autos/' + x.v + '</loc>');
+    expect(fs.readFileSync(path.join(RAIZ, 'autos', modelo + '.html'), 'utf8'), x.v).toContain('href="/autos/' + x.v + '"');
+  }
+  expect(n).toBeGreaterThan(0);
+  for (const L of Object.values(PRECIOS)) for (const x of L) if (x.pend) expect(fs.existsSync(path.join(RAIZ, 'autos', x.v + '.html')), x.v).toBe(false);
+});
