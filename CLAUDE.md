@@ -597,7 +597,7 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   «En qué se diferencian» (`pintarVersionesDif`). **Ayudame a elegir** deja entrar un modelo por otra versión solo si esa versión tiene
   su equipamiento cargado (decisión de Sebastián del 2026-11-29), y entonces el puntaje y los motivos salen de esa versión
   (`elegirConVersion`). El **Presupuesto del panel** también entra por versión, y al comparar la columna muestra la versión que entra
-  (`versionesDelPresupuesto`). Lo que falta de la etapa 4 está en `docs/versiones-por-modelo.md`.
+  (`versionesDelPresupuesto`). Desde el 2026-11-29 cada versión con equipamiento tiene su página estática (`autos/<slug-de-versión>`, la arma `herramientas-paginas.py`, sin RSS propio) y `precios-historial.json` guarda su precio (`versiones`).
 
 ## Ciclos, potencia total y garantía (2026-10-04)
 

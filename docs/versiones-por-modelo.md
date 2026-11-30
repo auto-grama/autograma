@@ -204,7 +204,11 @@ que el precio de la versión `ref: true` sea el de la fila de precio de `DATA`.
   línea base del 2026-11-29) y `--check` falla si falta una. La ficha suma debajo del precio de cada versión «Subió (o Bajó) desde el
   …; antes, …» cuando la última lista cambió al menos un 1% en la misma moneda (`pintarHistorialVersiones`). `HISTORIAL_PRECIOS`,
   Novedades y los RSS siguen siendo de la versión de la tabla: anunciar cada versión llenaría Novedades de cambios de la misma lista.
-  Falta: las páginas estáticas por versión.
+- **Etapa 4, séptima parte (2026-11-29): páginas por versión.** `herramientas-paginas.py` arma `autos/<slug-de-versión>.html` para
+  cada versión con equipamiento que no es la de la tabla (las `pend` no: serían la página del modelo con otro precio), con las
+  celdas de su versión (la de CV, desde la de kW, como `cvDesdeKw`), y la suma al sitemap. El título, la descripción y el primer
+  párrafo nombran la versión, su precio y qué suma o no trae frente a la de la tabla (filas con ✓ contra –). Colores, service,
+  llamados, videos y comparaciones quedan en la página del modelo, que suma «Versiones» con link a cada una. Sin RSS propio.
 
 ## Decisiones (respuestas de Sebastián del 2026-11-27)
 

@@ -195,8 +195,20 @@ def galeria_html(slug, nombre):
     return f'<section class="galeria"><h2>Más fotos</h2>{"".join(figs)}</section>' if figs else ''
 
 
-def pagina(i, data, car, slug, credito, colores, videos, vs=(), extra=None):
-    nombre = car['name']
+def versiones_html(lista):
+    """Las versiones de un modelo con su precio; las que tienen página llevan link, la que se está mirando va marcada."""
+    if not lista: return ''
+    e = H.escape
+    filas = ''.join('<tr><th scope="row">' + (f'<b>{e(n)}</b> <small>esta página</small>' if actual else f'<a href="{e(href)}">{e(n)}</a>' if href else e(n)) +
+                    (' <small>la de la tabla</small>' if ref else '') + f'</th><td>{e(precio)}</td></tr>' for n, precio, href, actual, ref in lista)
+    return (f'<section><h2>Versiones ({len(lista)})</h2><table>{filas}</table><p class="nota">Las versiones de su misma propulsión, con el '
+            'precio de lista que publica la marca. Las que no tienen link todavía no tienen su equipamiento cargado.</p></section>')
+
+
+def pagina(i, data, car, slug, credito, colores, videos, vs=(), extra=None, ver=None, versiones=()):
+    """La página de un modelo o, con `ver` ({slug, nombre, intro, sufijo}), la de una de sus versiones: `data` ya trae sus celdas."""
+    nombre = ver['nombre'] if ver else car['name']
+    pslug = ver['slug'] if ver else slug
     filas = {f[0]: f[i + 1] for cat in data for f in cat[1]}
     precio, _ = celda(filas['Precio de lista (versión más completa de la tabla)'])
     largo, _ = celda(filas['Longitud (mm)'])
@@ -204,8 +216,9 @@ def pagina(i, data, car, slug, credito, colores, videos, vs=(), extra=None):
     desc_partes = [f'{nombre}: {tipo}', car.get('body', ''), ESTADO.get(car['status'], '')]
     if precio != 'Sin dato': desc_partes.append(f'precio {precio}')
     desc = ', '.join(p for p in desc_partes if p) + '. Ficha técnica oficial, equipamiento, colores y comparación con otros autos 0 km en Argentina.'
+    if ver: desc = f'{nombre}, versión del {car["name"]}' + (f', precio {precio}' if precio != 'Sin dato' else '') + '. ' + ver['intro'] + ' Ficha técnica y equipamiento en Argentina.'
     titulo = f'{nombre}: precio, ficha técnica y equipamiento en Argentina'
-    url = f'{SITIO}/autos/{slug}'
+    url = f'{SITIO}/autos/{pslug}'
     foto = f'{SITIO}/fotos/{slug}-1.jpg{fv(slug)}' if tiene_foto(slug) else f'{SITIO}/og.jpg'
     e = H.escape
     # Ficha completa, por categoría
@@ -236,6 +249,7 @@ def pagina(i, data, car, slug, credito, colores, videos, vs=(), extra=None):
     ld = {'@context': 'https://schema.org', '@type': 'Car', 'name': nombre, 'url': url, 'image': foto,
           'brand': {'@type': 'Brand', 'name': car['brand']}, 'bodyType': car.get('body', ''),
           'vehicleConfiguration': tipo}
+    if ver: colores, videos, extra = {}, {}, None
     usd = precio_usd(filas['Precio de lista (versión más completa de la tabla)'])
     if usd and car['status'] == 'venta':
         ld['offers'] = {'@type': 'Offer', 'price': usd, 'priceCurrency': 'USD', 'availability': 'https://schema.org/InStock'}
@@ -248,7 +262,7 @@ def pagina(i, data, car, slug, credito, colores, videos, vs=(), extra=None):
 <meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{foto}"><meta property="og:image:width" content="{900 if tiene_foto(slug) else 1200}"><meta property="og:image:height" content="{570 if tiene_foto(slug) else 630}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="{e(nombre)}: cambios de precio y promociones" href="/autos/{slug}.xml">
+{'' if ver else f'<link rel="alternate" type="application/rss+xml" title="{e(nombre)}: cambios de precio y promociones" href="/autos/{slug}.xml">'}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>
 :root{{--paper:#EEF1EE;--ink:#17211D;--ink2:#4B5A53;--line:#C9D4CE;--accent:#00843D;--sobre-accent:#fff;--link:#006B32}}
@@ -268,13 +282,14 @@ td small{{display:block;font-size:.75rem;color:var(--ink2)}} .colores{{list-styl
 {BARRA_CSS}
 </style>{CLARITY}</head>
 <body>{barra()}<main>
-<p class="sub"><a href="/">Inicio</a> / {e(car['brand'])}</p>
+<p class="sub"><a href="/">Inicio</a> / {e(car['brand'])}{f' / <a href="/autos/{slug}">{e(car["name"])}</a>' if ver else ''}</p>
 <h1>{e(nombre)}</h1>
 <p class="sub">{e(tipo.capitalize())}, {e(car.get('body', ''))}. {e(ESTADO.get(car['status'], ''))}. Precio de lista: {e(precio)}.</p>
-<figure><img src="{img_auto(slug)}" alt="{e(nombre)}" width="900" height="570">{f'<figcaption>{e(credito)}</figcaption>' if credito else ''}</figure>
-<a class="cta" href="/?auto={slug}">Compararlo con otros autos</a>
-{galeria_html(slug, nombre)}
-<p class="nota">Para enterarte cuando cambie su precio o salga una promoción, sumá <a href="/autos/{slug}.xml">su RSS</a> a tu lector de noticias.</p>
+{f'<p>{e(ver["intro"])}</p>' if ver else ''}<figure><img src="{img_auto(slug)}" alt="{e(car['name'] if ver else nombre)}" width="900" height="570">{f'<figcaption>{e(("Las fotos son de la " + car["name"] + ", la versión de la tabla. " if ver else "") + credito)}</figcaption>' if credito else ''}</figure>
+<a class="cta" href="{f'/?autos={slug}~{ver["sufijo"]}' if ver else f'/?auto={slug}'}">Compararlo con otros autos</a>
+{galeria_html(slug, car["name"])}
+{f'<p class="nota">Los colores, el service oficial, los llamados a revisión, las reseñas en video y las comparaciones están en <a href="/autos/{slug}">la página del {e(car["name"])}</a>.</p>' if ver else f'<p class="nota">Para enterarte cuando cambie su precio o salga una promoción, sumá <a href="/autos/{slug}.xml">su RSS</a> a tu lector de noticias.</p>'}
+{versiones_html(versiones)}
 {vs_html(vs)}
 {service_llamados_html(slug, extra) if extra else ''}
 {colores_html}
@@ -557,6 +572,58 @@ def red_oficial():
     return {'fecha': d.get('fecha'), 'marcas': red}
 
 
+def cv_desde_kw(k):
+    """La celda de CV de una versión, desde la de kW: lo mismo que cvDesdeKw de index.html."""
+    if k.startswith('NR:') or k == 'ND': return k
+    m0 = re.match(r'^(NOTE|EXT|DET):', k); pre = m0.group(1) if m0 else 'DET'
+    vis, *exp = re.sub(r'^(NOTE|EXT|DET):', '', k).split('|')
+    m = re.match(r'^(\d[\d.,]*)(.*)$', vis)
+    if not m: return 'NR:s/d|La potencia en kW de esta versión no es una cifra.'
+    n = float(m.group(1).replace('.', '').replace(',', '.'))
+    cv = f'{int(n / 0.73549875 + 0.5):,}'.replace(',', '.')
+    return pre + ':' + cv + m.group(2) + '|' + ' '.join(['Calculado desde los ' + m.group(1) + ' kW de la ficha (1 CV = 0,7355 kW).'] + (['|'.join(exp)] if exp else []))
+
+
+def sufijo_version(slug, v):
+    m, p = slug.split('-'), v.split('-'); k = 0
+    while k < len(m) and k < len(p) - 1 and m[k] == p[k]: k += 1
+    return '-'.join(p[k:])
+
+
+def paginas_de_versiones(i, data, car, slug, cred, vers, vj):
+    """(lista de versiones para la página del modelo, [(slug, html)] de cada versión con equipamiento que no es la de la tabla).
+    Una versión con solo el precio («pend») no tiene página: sería la del modelo con otro precio."""
+    if len(vers) < 2: return (), []
+    def usd_de(x):
+        n = numero(celda(x['p'])[0].replace('$ ', '')); return (n is None, n or 0)
+    orden = sorted(vers, key=usd_de)
+    con_pag = {x['v'] for x in vers if not x.get('ref') and not x.get('pend') and x['v'] in vj['versiones']}
+    ref = next(x for x in vers if x.get('ref'))
+    lista = lambda actual: [(x['n'], celda(x['p'])[0], f'/autos/{slug}' if x.get('ref') else f'/autos/{x["v"]}' if x['v'] in con_pag else None,
+                             x['v'] == actual, bool(x.get('ref'))) for x in orden]
+    filas_ref = {f[0]: f[i + 1] for cat in data for f in cat[1]}
+    tilde = lambda c: c == 'YES' or (not c.startswith('NR:') and re.match(r'^Sí(?!\w)', celda(c)[0]) is not None)
+    no = lambda c: c == 'NO' or (not c.startswith('NR:') and re.match(r'^No(?!\w)', celda(c)[0]) is not None)
+    corta = lambda L: ', '.join(re.sub(r' \(.*\)$', '', f).lower() for f in L[:6]) + (f' y {len(L) - 6} más' if len(L) > 6 else '')
+    paginas = []
+    for x in vers:
+        if x['v'] not in con_pag: continue
+        celdas = {f: c for f, c in vj['versiones'][x['v']]['celdas'].items() if c != '=ref'}
+        if 'Potencia total del sistema (kW)' in celdas:
+            celdas['Potencia total del sistema (CV)'] = cv_desde_kw(celdas['Potencia total del sistema (kW)'])
+        celdas['Precio de lista (versión más completa de la tabla)'] = x['p']
+        d2 = [[cat, [[f[0]] + [celdas.get(f[0], f[k]) if k == i + 1 else f[k] for k in range(1, len(f))] for f in fs]] for cat, fs in data]
+        nuevas = {f: celdas[f] for f in celdas}
+        suma = [f for f in vj['filas'] if f in nuevas and f in filas_ref and tilde(nuevas[f]) and no(filas_ref[f])]
+        falta = [f for f in vj['filas'] if f in nuevas and f in filas_ref and tilde(filas_ref[f]) and no(nuevas[f])]
+        partes = [t for t in (f'suma {corta(suma)}' if suma else '', f'no trae {corta(falta)}' if falta else '') if t]
+        intro = (f'Frente a la {ref["n"]}, la versión de la tabla: ' + '; '.join(partes) + '.') if partes else \
+            f'Según las fichas, no suma ni pierde equipamiento frente a la {ref["n"]}, la versión de la tabla.'
+        ver = {'slug': x['v'], 'nombre': x['n'], 'intro': intro, 'sufijo': sufijo_version(slug, x['v'])}
+        paginas.append((x['v'], pagina(i, d2, car, slug, cred, {}, {}, ver=ver, versiones=lista(x['v']))))
+    return lista(None), paginas
+
+
 def generar():
     data, cars, slugs, creditos, colores, videos, extra = leer()
     salida = {}
@@ -570,15 +637,21 @@ def generar():
     hist = json.loads(re.search(r'const HISTORIAL_PRECIOS = (\{.*?\});\n', s0).group(1))
     red_json = json.load(open(os.path.join(RAIZ, 'concesionarios.json'), encoding='utf-8'))
     hoy = date.today().isoformat()
+    vp = json.loads(re.search(r'/\*versiones:inicio\*/const VERSIONES_PRECIO = (.*?);/\*versiones:fin\*/', s0, re.S).group(1))
+    vj = json.load(open(os.path.join(RAIZ, 'versiones.json'), encoding='utf-8'))
+    urls_ver = []
     for i, (car, slug, cred) in enumerate(zip(cars, slugs, creditos)):
-        salida[os.path.join(DIR, slug + '.html')] = pagina(i, data, car, slug, cred, colores, videos, vs_de.get(i, ()), extra)
+        lista, paginas_ver = paginas_de_versiones(i, data, car, slug, cred, vp.get(slug, []), vj)
+        for v_slug, html in paginas_ver:
+            salida[os.path.join(DIR, v_slug + '.html')] = html; urls_ver.append(f'{SITIO}/autos/{v_slug}')
+        salida[os.path.join(DIR, slug + '.html')] = pagina(i, data, car, slug, cred, colores, videos, vs_de.get(i, ()), extra, versiones=lista)
         lp = precio_usd(celda(data[0][1][0][i + 1])[0])
         salida[os.path.join(DIR, slug + '.xml')] = rss_auto(car, slug, hist, red_json, hoy, int(lp) if lp else None)
     pag_nov, rss = novedades(cars, slugs)
     salida[os.path.join(RAIZ, 'novedades.html')] = pag_nov
     salida[os.path.join(RAIZ, 'novedades.xml')] = rss
     salida[os.path.join(RAIZ, 'quien-hace-esto.html')] = quien()
-    urls = [SITIO + '/', SITIO + '/novedades', SITIO + '/quien-hace-esto'] + [f'{SITIO}/autos/{s}' for s in slugs] + [f'{SITIO}/comparar/{slugs[a]}-vs-{slugs[b]}' for a, b in pares]
+    urls = [SITIO + '/', SITIO + '/novedades', SITIO + '/quien-hace-esto'] + [f'{SITIO}/autos/{s}' for s in slugs] + urls_ver + [f'{SITIO}/comparar/{slugs[a]}-vs-{slugs[b]}' for a, b in pares]
     salida[os.path.join(RAIZ, 'sitemap.xml')] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                                  ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
     salida[os.path.join(RAIZ, 'robots.txt')] = f'User-agent: *\nAllow: /\nSitemap: {SITIO}/sitemap.xml\n'
