@@ -68,7 +68,7 @@ DESCARTADAS_OFICIAL = os.path.join(RAIZ, 'fotos-oficiales-descartadas.tsv')   # 
 PORTADAS = os.path.join(RAIZ, 'fichas-fuentes.tsv')
 CAND = os.path.join(RAIZ, '.fotos-candidatas')      # está en .gitignore
 SWIFT = os.path.join(RAIZ, 'herramientas-recortar-fotos.swift')
-UA = 'autolofy-comparativo/1.0 (https://github.com/mgorganchian/autolofy)'
+UA = 'autolofy-comparativo/1.0 (https://github.com/auto-grama/autograma)'
 
 # Una foto por vista, en este orden en el carrusel (la portada queda siempre primera).
 VISTAS = [('tres-cuartos-delantero', 'Tres cuartos delantero'), ('frente', 'Frente'),

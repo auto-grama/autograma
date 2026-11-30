@@ -11,7 +11,7 @@ Documento para pasarle a Claude Code (corriendo local en la Mac de Mati) y que p
 ## 1. Qué es esto y dónde vive
 
 - Archivo HTML autocontenido (sin dependencias externas, todo inline) que compara **49 autos** **[corregido: eran 47]** chinos/electrificados disponibles (o por llegar) en Argentina, en una tabla de **92 filas** de características agrupadas en **14 categorías**.
-- **Repo**: github.com/mgorganchian/autolofy (branch `main`, archivo `index.html` en la **raíz del repo, sin carpeta**).
+- **Repo**: github.com/auto-grama/autograma (antes mgorganchian/autolofy) (branch `main`, archivo `index.html` en la **raíz del repo, sin carpeta**).
 - **Deploy**: **https://autograma.vercel.app/** (Vercel, proyecto `autolofy`; desde el 2026-11-27 el sitio se llama Autograma y `autolofy.vercel.app` redirige), conectado por GitHub → cada merge a `main` dispara un redeploy.
 - **Acceso de escritura**: se hace con un token fine-grained con scope **solo a este repo**, en la cuenta personal (no la organización de trabajo). Hay otro token, de solo lectura y de otro proyecto — **no tocar, no confundir, no reusar**. Los nombres concretos están en `CONTEXTO_LOCAL_PRIVADO.md`, que está en `.gitignore` porque **este repo es público**.
 
