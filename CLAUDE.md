@@ -2,8 +2,9 @@
 
 Autograma (https://autograma.vercel.app) compara **268 autos** 0 km vendidos (o por llegar) en Argentina.
 Empezó con los chinos y electrificados; el nombre cambió a Autolofy el 2026-10-28 y a **Autograma** el 2026-11-27
-(issue #202, pedido de Sebastián): `autolofy.vercel.app` redirige con un 308 a `autograma.vercel.app`. Lo interno sigue
-con el nombre viejo a propósito: el repo `mgorganchian/autolofy`, los proyectos de Vercel `autolofy` y `autolofy-plan`,
+(issue #202, pedido de Sebastián): `autolofy.vercel.app` redirige con un 308 a `autograma.vercel.app`. El repo se mudó el
+2026-11-30 a **`auto-grama/autograma`** (`mgorganchian/autolofy` redirige ahí; el remoto `origin` apunta al nuevo). Lo interno
+sigue con el nombre viejo a propósito: los proyectos de Vercel `autolofy` y `autolofy-plan`,
 la clave `autolofy_soy`, el esquema y el rol de la base, las variables `AUTOLOFY_*` y la rutina (`ar.autolofy.chequeo`).
 Desde el 2026-10-28 también entran autos de marcas no chinas (decisión de Mati y Sebastián del
 27/10: los 0 km principales, los eléctricos y los híbridos); los primeros fueron los 9 rivales
@@ -1374,7 +1375,7 @@ Configuración para las skills de Matt Pocock (`mattpocock/skills`), armada con
 
 ### Issue tracker
 
-Los issues viven en GitHub Issues de `mgorganchian/autolofy` y se manejan con `gh`. See `docs/agents/issue-tracker.md`.
+Los issues viven en GitHub Issues de `auto-grama/autograma` y se manejan con `gh`. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
