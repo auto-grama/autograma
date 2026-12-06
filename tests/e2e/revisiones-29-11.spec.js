@@ -52,7 +52,7 @@ test('los mangos del presupuesto reciben el toque en 44 × 44 px', async ({ page
 });
 
 test('las flechitas de las fotos tienen una zona de 44 px de alto y ancho', async ({ page }) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const z = await page.evaluate(() => {
     const b = document.querySelector('#theadTable .mini-nav.sig'); const cs = getComputedStyle(b, '::before');
     const bb = b.getBoundingClientRect();
@@ -63,7 +63,7 @@ test('las flechitas de las fotos tienen una zona de 44 px de alto y ancho', asyn
 });
 
 test('las casillas miden 1,1 rem', async ({ page }) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const w = await page.locator('#diffOnly').evaluate(e => e.getBoundingClientRect().width / parseFloat(getComputedStyle(document.documentElement).fontSize));
   expect(w).toBeGreaterThanOrEqual(1.09);
 });
@@ -113,7 +113,7 @@ test('Ayudame a elegir: tocar una opción no abre su cartel; «Empezar de nuevo�
 
 test('Tabla: los autos sin video reservan el lugar del botón', async ({ page }) => {
   test.skip(page.viewportSize().width < 641, 'en el celular «Video» baja de renglón y el hueco no va');
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const altos = await page.$$eval('#theadTable .th-acciones', as => [...new Set(as.map(a => Math.round(a.getBoundingClientRect().height)))]);
   expect(altos.length).toBe(1);
   expect(await page.locator('.th-video-vacio').count()).toBeGreaterThan(0);

@@ -102,7 +102,7 @@ test('"Quién hace esto": existe, está en el sitemap y el pie del comparativo l
   await page.goto('/quien-hace-esto.html');
   await expect(page.locator('h1')).toHaveText('Quién hace esto');
   await expect(page.locator('main')).toContainText('No tengo ninguna relación comercial');
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await expect(page.locator('footer a[href="/quien-hace-esto"]')).toHaveCount(1);
 });
 
@@ -125,7 +125,7 @@ test('el iPhone tiene el isologo para la pantalla de inicio en todas las página
   const png = fs.readFileSync(path.join(RAIZ, 'apple-touch-icon.png'));
   expect(png.subarray(1, 4).toString()).toBe('PNG');
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]);
-  for (const url of ['/index.html?tabla', '/autos/chery-tiggo-7-pro-phev.html', '/novedades.html', '/quien-hace-esto.html']) {
+  for (const url of ['/index.html?todos', '/autos/chery-tiggo-7-pro-phev.html', '/novedades.html', '/quien-hace-esto.html']) {
     await page.goto(url);
     await expect(page.locator('link[rel="apple-touch-icon"]'), url).toHaveAttribute('href', '/apple-touch-icon.png');
     await expect(page.locator('meta[name="apple-mobile-web-app-title"]'), url).toHaveAttribute('content', 'Autograma');

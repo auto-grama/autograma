@@ -31,7 +31,7 @@ for (const tema of ['light', 'dark']) {
   test(`el botón «Elegir autos para comparar» se lee al pasar el mouse (tema ${tema})`, async ({ page }, info) => {
     test.skip(info.project.name !== 'escritorio', 'el hover es de la computadora');
     await page.emulateMedia({ colorScheme: tema });
-    await page.goto('/index.html?tabla');
+    await page.goto('/index.html?todos');
     const b = page.locator('#openModalBtn');
     await b.hover();
     // Antes: texto blanco sobre #E3EBE5 (1,22:1) en el tema claro.

@@ -13,7 +13,7 @@ let errores;
 test.beforeEach(async ({ page }) => { errores = vigilarErrores(page); });
 test.afterEach(() => expect(errores).toEqual([]));
 async function abrir(page, query = ''){
-  await page.goto('/index.html' + (query || '?tabla'));
+  await page.goto('/index.html' + (query || '?todos'));
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
 }
 
@@ -227,7 +227,7 @@ test('las flechitas de las miniaturas cambian la foto en el lugar, y al agrandar
 });
 
 test('cada lugar con fotos de autos trae sus flechitas', async ({ page }) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
   await expect(page.locator('#theadTable .minicar[data-mini-slug="gwm-tank-300"] .mini-nav')).toHaveCount(2);
   await page.click('#vistaRanking');
@@ -248,7 +248,7 @@ test('cada lugar con fotos de autos trae sus flechitas', async ({ page }) => {
 
 test('en el celular los nombres de fila no se parten en cualquier sílaba ni hay textos cortados con "…"', async ({ page }) => {
   // Pedido del 2026-10-10: con la letra al 130%, lo que no entra se resume (ETIQUETA_CEL), no se corta.
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
   const huerfanas = await page.evaluate(() => { const n = new Set(DATA.flatMap(([, f]) => f.map(r => r[0]))); return Object.keys(ETIQUETA_CEL).filter(k => !n.has(k)); });
   expect(huerfanas).toEqual([]);
@@ -309,7 +309,7 @@ test('ayudame a elegir: el nombre del auto abre su ficha, y la foto la agranda',
 
 test('respaldo de fábrica: la fábrica en el Mercosur tiene fuente, se ve en la tabla y pesa en A tu medida', async ({ page }) => {
   // Pedido del 2026-10-10: después del precio, de lo que más pesa (repuestos).
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
   const fabs = await page.evaluate(() => Object.entries(MARCAS_INFO).filter(([, m]) => m.fabrica_mercosur).map(([k, m]) => [k, m.fabrica_mercosur]));
   expect(fabs.map(([k]) => k).sort()).toEqual(['Audi', 'BMW', 'BYD', 'Changan', 'Chery', 'Chevrolet', 'Citroën', 'Fiat', 'Ford', 'Haval', 'Honda', 'Hyundai', 'Jeep', 'Nissan', 'Ora', 'Peugeot', 'Poer', 'RAM', 'Renault', 'Tank', 'Toyota', 'Volkswagen']);
@@ -358,7 +358,7 @@ test('tema claro: el encabezado, el de la tabla y las categorías son claros, y 
 test('accesibilidad y carga: el panel "Elegir autos" se maneja con teclado y sus fotos no se bajan de entrada', async ({ page }) => {
   // Arreglos medidos el 2026-10-10: Tab se escapaba al fondo, Esc no cerraba y las 124 fotos
   // del panel cerrado se bajaban en cada visita (1,15 MB).
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
   const sinLazy = await page.locator('#modelList img').evaluateAll(is => is.filter(i => i.loading !== 'lazy').length);
   expect(sinLazy).toBe(0);
@@ -379,7 +379,7 @@ test('accesibilidad y carga: el panel "Elegir autos" se maneja con teclado y sus
 test('botón Atrás: deshace el último paso (ficha, Grupos, vista, comparar) sin salir del sitio', async ({ page }) => {
   // Pedido del 2026-10-10 (Baymard: el 59% de los sitios lo rompe).
   test.setTimeout(60_000);   // seis pasos que vuelven a dibujar la tabla entera: con la máquina cargada no entraba en 20 s
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
   const inicio = page.url();
   // Ficha: abrir y volver
@@ -430,12 +430,12 @@ test('botón Atrás: cierra el visor de fotos y el panel "Elegir autos"', async 
   await page.goBack();
   await expect(page.locator('#visorFotos')).toBeHidden();
   await expect(page.locator('#elegirHoja')).toBeVisible();     // sigue en la portada
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await page.click('#openModalBtn');
   await expect(page.locator('#modalOverlay')).toBeVisible();
   await page.goBack();
   await expect(page.locator('#modalOverlay')).toBeHidden();
-  await expect(page).toHaveURL(/\?tabla$/);
+  await expect(page).toHaveURL(/\?todos$/);
 });
 
 test('encabezado compacto: al bajar, las fotos se van y el encabezado fijo ocupa la mitad', async ({ page }) => {
@@ -450,7 +450,7 @@ test('encabezado compacto: al bajar, las fotos se van y el encabezado fijo ocupa
 
 test('mejoras de UX: buscador con sinónimos, precio escrito con filtro quitable y cantidades por opción', async ({ page }) => {
   // 2026-10-10 (Baymard): siglas y sinónimos en el buscador, precio con campos y filtros activos con ✕.
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
   await page.fill('#search', 'maletero');
   await expect(page.locator(`${FILAS_DATOS}:not(.hidden)`)).toHaveCount(1);

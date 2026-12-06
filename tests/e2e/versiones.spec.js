@@ -88,7 +88,7 @@ test('cada precio y cada celda de versión tiene su fuente https registrada', ()
 test('el encabezado dice desde cuánto y cuántas versiones, y la ficha las lista de la más barata a la más cara', async ({ page }) => {
   const [modelo, lista] = Object.entries(PRECIOS).find(([, l]) => l.length > 2) || [];
   test.skip(!modelo, 'no hay versiones cargadas');
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const desde = page.locator('th[data-idx="' + SLUGS.indexOf(modelo) + '"] .precio-desde');
   await expect(desde).toContainText(lista.length + ' versiones');
   await page.goto('/index.html?auto=' + modelo);
@@ -184,7 +184,7 @@ test('Ayudame a elegir deja entrar un modelo por otra versión solo si tiene su 
 
 // Etapa 4: el Presupuesto del panel deja entrar un modelo por una versión con equipamiento, y al comparar la columna muestra esa versión.
 test('el Presupuesto del panel entra por versión y la comparación muestra la versión que entra', async ({ page }) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const caso = await page.evaluate(async () => {
     await cargarVersiones();
     for (let i = 0; i < CARS.length; i++){
@@ -207,7 +207,7 @@ test('el Presupuesto del panel entra por versión y la comparación muestra la v
 
 // Etapa 4: una promo se compara con la lista de la versión que nombra, si es una sola versión del modelo y su lista está en dólares.
 test('una promo se compara con la lista de la versión que nombra, y si nombra varias no se compara', async ({ page }) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const r = await page.evaluate(() => {
     for (let i = 0; i < CARS.length; i++){
       const l = (VERSIONES_PRECIO[SLUG_AUTO[i]] || []).filter(x => !x.ref && /^USD [\d.]+$/.test(visiblePrecio(x.p)));

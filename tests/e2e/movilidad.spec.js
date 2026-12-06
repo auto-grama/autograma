@@ -4,7 +4,7 @@ const { test, expect } = require('@playwright/test');
 const { vigilarErrores } = require('./helpers');
 
 let errores;
-test.beforeEach(async ({ page }) => { errores = vigilarErrores(page); await page.goto('/index.html?tabla'); });
+test.beforeEach(async ({ page }) => { errores = vigilarErrores(page); await page.goto('/index.html?todos'); });
 test.afterEach(() => expect(errores).toEqual([]));
 
 const base = { presu: '', plazas: '5', quien: '', carro: '', uso: 'mixto', enchufe: 'nose' };

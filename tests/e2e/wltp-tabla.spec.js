@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 
 test('la tabla muestra el estimado WLTP debajo de la cifra, marcado como estimado y con su cuenta', async ({ page }) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const est = page.locator('#mainTable .wltp-est');
   expect(await est.count()).toBeGreaterThan(20);
   const datos = await est.evaluateAll(els => els.map(e => ({
@@ -20,7 +20,7 @@ test('la tabla muestra el estimado WLTP debajo de la cifra, marcado como estimad
 });
 
 test('un auto con la cifra en WLTP o WLTC, o sin ciclo informado, no lleva estimado', async ({ page }) => {
-  await page.goto('/index.html?tabla');
+  await page.goto('/index.html?todos');
   const mal = await page.evaluate(() => {
     const malos = [];
     document.querySelectorAll('#mainTable tr[data-nombre="Autonomía eléctrica (km)"] td[data-col]').forEach(td => {
