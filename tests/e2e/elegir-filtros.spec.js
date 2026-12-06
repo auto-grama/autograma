@@ -11,29 +11,30 @@ test.beforeEach(async ({ page }) => {
 const marcados = (page, k) => page.locator('input[name="elm-' + k + '"]:checked').evaluateAll(l => l.map(x => x.value));
 
 test('el tamaño sale de quiénes viajan y de las plazas, y se puede cambiar', async ({ page }) => {
-  // Arranca «Con niños» (2026-11-07): el tamaño no se achica, los límites los ponen las plazas y el ISOFIX. Solo «Adulto atrás» saca la A y la B.
-  expect(await marcados(page, 'seg')).toEqual(['A', 'B', 'C', 'D']);
+  // Arranca en «Me da igual» (issue #261): nada tildado. «Con niños» tampoco lo achica (los límites los ponen las plazas y el ISOFIX);
+  // solo «Adulto atrás» deja mediano y grande.
+  expect(await marcados(page, 'seg')).toEqual(['__igual']);
   await page.locator('label:has(input[name="el-quien"][value=""])').click();
-  expect(await marcados(page, 'seg')).toEqual(['A', 'B', 'C', 'D']);
+  expect(await marcados(page, 'seg')).toEqual(['__igual']);
   await page.locator('label:has(input[name="el-quien"][value="ninos"])').click();
-  expect(await marcados(page, 'seg')).toEqual(['A', 'B', 'C', 'D']);
+  expect(await marcados(page, 'seg')).toEqual(['__igual']);
   await page.locator('label:has(input[name="el-quien"][value="adultos"])').click();
   expect(await marcados(page, 'seg')).toEqual(['C', 'D']);
   // Con 6 o 7 plazas no se fija el tamaño (issue #184): el filtro de plazas ya garantiza los asientos.
   await page.locator('label:has(input[name="el-plazas"][value="6"])').click();
-  expect(await marcados(page, 'seg')).toEqual(['A', 'B', 'C', 'D']);
+  expect(await marcados(page, 'seg')).toEqual(['__igual']);
   // Lo toca a mano: ya no lo pisan las respuestas, y vuelve con «Volver a la sugerencia».
-  await page.locator('label:has(input[name="elm-seg"][value="C"])').click();
-  expect(await marcados(page, 'seg')).toEqual(['A', 'B', 'D']);
+  await page.locator('label:has(input[name="elm-seg"][value="B"])').click();
+  expect(await marcados(page, 'seg')).toEqual(['B']);
   await page.locator('label:has(input[name="el-plazas"][value="5"])').click();
-  expect(await marcados(page, 'seg')).toEqual(['A', 'B', 'D']);
+  expect(await marcados(page, 'seg')).toEqual(['B']);
   await page.locator('[data-sugerir="seg"]').click();
   expect(await marcados(page, 'seg')).toEqual(['C', 'D']);
   // Destildar todo equivale a no filtrar.
   await page.locator('label:has(input[name="el-plazas"][value="5"])').click();
   await page.locator('label:has(input[name="el-quien"][value=""])').click();
   for (const l of await marcados(page, 'seg')) await page.locator('label:has(input[name="elm-seg"][value="' + l + '"])').click();
-  expect(await marcados(page, 'seg')).toEqual(['A', 'B', 'C', 'D']);
+  expect(await marcados(page, 'seg')).toEqual(['__igual']);
 });
 
 test('la propulsión sale del uso y del enchufe: EV, PHEV o HEV, y nunca mild ni nafta', async ({ page }) => {
@@ -162,7 +163,7 @@ test('con 6 o 7 plazas entran la Spin y el Aircross de 7 asientos, que son chico
     const q = elegirNorm({ presu: '', plazas: '6', quien: '', carro: '', uso: 'mixto', enchufe: 'nose', segMan: false, propMan: true, prop: '' });
     return { seg: q.seg, spin: CARS.map((c, i) => i).filter(i => /Spin|Aircross .*7$/.test(CARS[i].name) && CARS[i].status === 'venta').map(i => [CARS[i].size, elegirDesvio(i, q)]) };
   });
-  expect(r.seg).toBe('A,B,C,D');
+  expect(r.seg).toBe('');
   expect(r.spin.length).toBeGreaterThan(0);
   expect(r.spin.map(x => x[0])).toEqual(['compact', 'compact']);
   for (const [, d] of r.spin) expect(d).not.toBeNull();

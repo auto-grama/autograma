@@ -1207,6 +1207,9 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
   .legend-toggle.primario{background:var(--byd-blue);border-color:var(--byd-blue);color:var(--sobre-verde);font-weight:600}
   .elegir{max-width:1100px;margin:0 auto;padding:14px 16px 0}
   .elegir-titulo{margin:0 0 2px;font-family:var(--fuente-titulo);font-size:1.6rem}
+/* Issue #261: «Empezar de nuevo» como botón de borde y el cartel que reemplaza a las sugerencias mientras faltan respuestas. */
+.elegir-reiniciar{margin-left:6px;vertical-align:baseline}
+.elegir-faltan{margin:8px 0 0;padding:14px 16px;border:1px dashed var(--line);border-radius:6px;background:var(--surface);color:var(--ink-2);line-height:1.45}
   .elegir-preg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 18px;margin:8px 0 12px}
   .elegir-preg fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:6px 0 0}
   .elegir-preg .elegir-leyenda{font-family:var(--fuente-tabla);font-weight:700;font-size:.82rem;padding:0;margin-bottom:4px}
@@ -1583,20 +1586,13 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
     letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
   #mainTitle{display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
   #headerSubtitle{font-size:.92rem;line-height:1.45;max-width:62ch;opacity:1;color:rgb(var(--h-rgb) / .78)}
-  /* Cota de plano: la línea de medida con sus topes, como en el dibujo acotado de una ficha. */
-  .cota{display:flex;align-items:flex-end;gap:10px;max-width:440px;margin:14px 0 4px;color:rgb(var(--h-rgb) / .75);
-    font-family:var(--fuente-tabla);font-weight:500;font-size:.74rem;font-variant-numeric:tabular-nums}
-  .cota::before,.cota::after{content:"";flex:1;height:8px;border-bottom:1px solid currentColor;margin-bottom:5px}
-  .cota::before{border-left:1px solid currentColor}
-  .cota::after{border-right:1px solid currentColor}
   /* Encabezado (2026-11-15, issues #192 y siguiente, pedido de Sebastián): en la computadora el logo, el
-     título, la bajada y la cota van centrados en todas las vistas, y debajo la fila de navegación: las
+     título y la bajada van centrados en todas las vistas, y debajo la fila de navegación: las
      pestañas a la izquierda y Concesionarios, Grupos, Imprimir y el tema a la derecha. En Ayudame a elegir
      los bordes son los de la columna de .elegir (1100 px con 16 de margen); la tabla usa todo el ancho. */
   @media (min-width:900px){
     #mainTitle{justify-content:center}
     #headerSubtitle{text-align:center;margin-left:auto;margin-right:auto}
-    .cota{margin-left:auto;margin-right:auto;width:100%}
     header{
       padding-left:max(16px,calc((100% - 1100px) / 2 + 16px));padding-right:max(16px,calc((100% - 1100px) / 2 + 16px))}
   }
@@ -1873,7 +1869,6 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
     .ref-btn{font-size:0.72rem}
     .ref-cmp{font-size:0.72rem}
     .precio-fecha{font-size:.792rem}
-    .cota{display:none}   /* repetía el 124 del subtítulo y sumaba dos renglones (2026-10-10) */
     .legend-toggle,.diff-toggle{font-size:0.912rem}
   }
   /* Barra de herramientas en el celular (2026-10-31, pedido de Mati): grilla de columnas iguales, sin botones
@@ -1928,7 +1923,7 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
 
   /* ============ Barra del sitio (2026-11-17, issue #200) ===================
      La misma en todas las vistas: logo, las tres vistas y lo general. El encabezado entero sigue la columna
-     de 1100 px de Ayudame a elegir en todas las vistas. El título grande, la bajada y la cota van solo en
+     de 1100 px de Ayudame a elegir en todas las vistas. El título grande y la bajada van solo en
      Ayudame a elegir; en las demás el h1 queda para los lectores de pantalla. */
   .barra{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;min-height:56px;margin:-10px 0 12px;position:relative}
   .barra-marca{display:flex;align-items:center;flex-shrink:0;border-radius:4px}
@@ -1939,8 +1934,7 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
   .barra-mas,.barra .solo-mas{display:none}
   html:not(.arranca-elegir) body:not(.vista-elegir) #mainTitle{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;
     clip:rect(0 0 0 0);white-space:nowrap}
-  html:not(.arranca-elegir) body:not(.vista-elegir) #headerSubtitle,
-  html:not(.arranca-elegir) body:not(.vista-elegir) header .cota{display:none}
+  html:not(.arranca-elegir) body:not(.vista-elegir) #headerSubtitle{display:none}
   @media screen and (max-width:640px){
     .barra{display:grid;grid-template-columns:1fr auto;gap:8px;margin:-14px 0 10px}
     .barra-marca svg{height:36px}
@@ -2038,7 +2032,6 @@ input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--byd-blue)}
   <!-- Título grande: solo en Ayudame a elegir. En las otras vistas queda para los lectores de pantalla. -->
   <h1 id="mainTitle"><span>Elegí tu 0 km</span></h1>
   <p id="headerSubtitle">268 autos y sus fichas oficiales.</p>
-  <div class="cota" aria-hidden="true"><span>268 autos</span></div>
 
   <!-- Barra compacta: siempre visible, es la única forma de reabrir el selector -->
   <div class="summary-bar" id="summaryBar">
@@ -7729,7 +7722,7 @@ const ELEGIR_PREG = [
   { k: 'carro', t: '¿Qué tipo de auto preferís?', multi: true, igual: true, ops: [['suv', 'SUV o crossover'], ['sedan', 'Sedán'], ['hatch', 'Hatchback'], ['pickup', 'Pickup'], ['minivan', 'Minivan'], ['coupe', 'Coupé o descapotable']] },
   // Tamaño (issue #184, 2026-11-11): la palabra en grande y debajo la letra con autos conocidos (los más patentados de 2026 de cada
   // segmento en la tabla). El tipo de auto va antes: si se eligen solo deportivos, el tamaño no aplica.
-  { k: 'seg', t: '¿De qué tamaño?', multi: true, sug: 'seg', ops: [['A', 'Urbano', 'Kwid, Mobi'], ['B', 'Chico', '208, Cronos, Yaris Cross'], ['C', 'Mediano', 'Corolla, Territory'], ['D', 'Grande', 'Song Pro, SW4, Hilux']] },
+  { k: 'seg', t: '¿De qué tamaño?', multi: true, igual: true, sug: 'seg', ops: [['A', 'Urbano', 'Kwid, Mobi'], ['B', 'Chico', '208, Cronos, Yaris Cross'], ['C', 'Mediano', 'Corolla, Territory'], ['D', 'Grande', 'Song Pro, SW4, Hilux']] },
   { k: 'prop', t: '¿Qué propulsión?', multi: true, igual: true, sug: 'prop', ops: [['ev', 'Eléctrico (EV)'], ['phev', 'Enchufable (PHEV)'], ['hev', 'Híbrido (HEV)'], ['mhev', 'Mild-hybrid'], ['ice', 'Nafta o diésel']] },
 ];
 // Cuántos sugiere (pedido del 2026-10-09): 5 en escritorio, donde entran en una fila, y 4 en
@@ -7740,14 +7733,13 @@ const ELEGIR_N = ELEGIR_ANCHO.matches ? 5 : 4;
 const elegirN = () => ELEGIR_N;
 // Arranca vacío (2026-11-21, auditoría de UX, decisión de Mati): lo que viene marcado se lee como recomendación, y antes arrancaba
 // con 5 plazas, «Con niños», «Ciudad y ruta», «No sé» y el presupuesto más barato, que dejaban sugeridos enchufables sin que nadie lo
-// pidiera. Ahora nada viene marcado ('' = sin responder) y, hasta que la persona contesta ELEGIR_MIN_RESP preguntas, se muestran los
-// más patentados en 2026 entre los que cumplen lo marcado (elegirRespondidas, «Los más vendidos»).
+// pidiera. Ahora nada viene marcado ('' = sin responder). Las sugerencias aparecen recién cuando están respondidas las tres preguntas
+// que no tienen «Me da igual» (issue #261, decisión de Sebastián): hasta entonces, solo un cartel que dice cuáles faltan. Sin ellas
+// la lista se ordenaría casi solo por respaldo y equipamiento, y no se supone ninguna respuesta. Ya no se muestran «Los más vendidos».
 // ELEGIR_INICIAL es también lo que repone «Empezar de nuevo» (issue #192).
-const ELEGIR_INICIAL = Object.freeze({ presu: '', plazas: '', quien: '', movilidad: '', uso: '', enchufe: '', carro: '', seg: 'A,B,C,D', prop: '', segMan: false, propMan: false });
-const ELEGIR_MIN_RESP = 2;
-// Cuántas preguntas respondió la persona con algo que no sea «Me da igual» (los filtros sugeridos solo cuentan si los tocó).
-const elegirRespondidas = r => ['presu', 'plazas', 'quien', 'movilidad', 'uso', 'enchufe', 'carro'].filter(k => r[k]).length +
-  (r.segMan && elegirLista(r.seg).length < 4 ? 1 : 0) + (r.propMan && r.prop ? 1 : 0);
+const ELEGIR_INICIAL = Object.freeze({ presu: '', plazas: '', quien: '', movilidad: '', uso: '', enchufe: '', carro: '', seg: '', prop: '', segMan: false, propMan: false });
+const ELEGIR_CLAVE = [['plazas', 'cuántos pasajeros'], ['uso', 'para qué lo vas a usar'], ['enchufe', 'si podés cargarlo']];
+const elegirFaltan = r => ELEGIR_CLAVE.filter(([k]) => !r[k]).map(x => x[1]);
 let elegirResp = Object.assign({}, ELEGIR_INICIAL);
 try { const g = JSON.parse(localStorage.getItem('elegir') || 'null'); if (g) elegirResp = Object.assign(elegirResp, g); } catch (e) {}
 // Respuestas guardadas con opciones que ya no existen (topes o franjas anteriores, "suv"): se reinician.
@@ -7755,7 +7747,8 @@ try { const g = JSON.parse(localStorage.getItem('elegir') || 'null'); if (g) ele
 if (typeof elegirResp.carro === 'string') elegirResp.carro = elegirResp.carro.split(',').map(v => /^suv-/.test(v) ? 'suv' : v === 'auto' ? 'sedan,hatch,coupe' : v).filter(Boolean).join(',');
 const elegirVale = (k, v) => { const q = ELEGIR_PREG.find(x => x.k === k);
   return k === 'presu' ? v === '' || /^\d+-(\d+)?$/.test(v) : q.multi ? typeof v === 'string' && v.split(',').filter(Boolean).every(x => q.ops.some(o => o[0] === x)) : q.ops.some(o => o[0] === v); };
-if (!elegirVale('seg', elegirResp.seg)) elegirResp.seg = 'A,B,C,D';
+// Los cuatro tamaños tildados (como se guardaba antes del issue #261) son lo mismo que «Me da igual».
+if (!elegirVale('seg', elegirResp.seg) || elegirResp.seg.split(',').length === 4) elegirResp.seg = '';
 if (!elegirVale('prop', elegirResp.prop)) elegirResp.prop = '';
 elegirResp.segMan = elegirResp.segMan === true; elegirResp.propMan = elegirResp.propMan === true;
 if (elegirResp.presu !== null && !elegirVale('presu', elegirResp.presu)) elegirResp.presu = null;   // se arma al dibujar (presuInicial usa las respuestas)
@@ -7876,7 +7869,8 @@ const SEG_ABCD = { mini: 'A', compact: 'B', mid: 'C', big: 'D', xl: 'D' };
 const SEG_NOMBRE = { A: 'urbano', B: 'chico', C: 'mediano', D: 'grande' };
 const CARRO_GRUPO = { SUV: 'suv', Crossover: 'suv', 'Sedán': 'sedan', Hatchback: 'hatch', Pickup: 'pickup', Minivan: 'minivan', 'Coupé': 'coupe', Convertible: 'coupe' };
 const elegirLista = v => (v || '').split(',').filter(Boolean);
-const elegirSugSeg = r => +r.plazas >= 6 ? 'A,B,C,D' : r.quien === 'ninos' ? 'A,B,C,D' : r.quien === 'adultos' ? 'C,D' : 'A,B,C,D';
+// '' = me da igual (issue #261: el tamaño arranca sin nada tildado, como el tipo de auto y la propulsión).
+const elegirSugSeg = r => +r.plazas < 6 && r.quien === 'adultos' ? 'C,D' : '';
 const elegirSugProp = r => !r.enchufe || r.uso === 'tierra' || r.uso === 'carga' ? '' : r.enchufe === 'no' ? 'hev' : r.enchufe === 'si' && r.uso === 'ciudad' ? 'ev' : 'phev';
 // Aplica lo sugerido a los filtros que la persona no tocó a mano.
 const elegirNorm = r => Object.assign({}, r, r.segMan ? {} : { seg: elegirSugSeg(r) }, r.propMan ? {} : { prop: elegirSugProp(r) });
@@ -7989,8 +7983,7 @@ function elegirConVersion(i, r, fn){
   }
 }
 function elegirCalcular(r){
-  const plazas = +r.plazas, neutral = elegirRespondidas(r) < ELEGIR_MIN_RESP;
-  const ventas = i => { const v = rkValor(i, 'Patentamientos 2026 (unidades)'); return v.tipo === 'ok' ? v.n : -1; };
+  const plazas = +r.plazas;
   const sinPrecioIdx = [], desvio = {};
   const cands = CARS.map((c, i) => i).filter(i => {
     const d = elegirDesvio(i, r);
@@ -8055,7 +8048,6 @@ function elegirCalcular(r){
       kw && pot.tipo === 'ok' ? Math.round(pot.n) + ' CV' : ''].filter(Boolean).join(', ');
     motivos.push([caract(true, true), caract(false, true), caract(false, false)].find(t => t.length <= 26) || caract(false, false));
     const resto = [];
-    if (neutral && ventas(i) >= 0) resto.push(ventas(i).toLocaleString('es-AR') + ' patentados en 2026');
     if (r.quien === 'ninos' && isofixDe(i) === true) resto.push('Con ISOFIX');
     if (r.movilidad === 'silla'){ const b = rkValor(i, 'Volumen de baúl/carga (L)'); if (b.tipo === 'ok') resto.unshift('Baúl de ' + Math.round(b.n) + ' L');
       if (siNoDe('Asientos traseros plegables', i) === true) resto.push('Asientos que se pliegan');
@@ -8075,10 +8067,9 @@ function elegirCalcular(r){
     const flojo = ps.filter(x => x[1].c === 0).map(x => MOTIVO_CORTO[x[0]] || rkTitulo(x[0]).toLowerCase());
     const casi = desvio[i] ? desvio[i].txt : '';
     // Con el "casi" arriba quedan 3 renglones para lo demás: siempre 4 en total.
-    return { i, puntos, parte, casi, neutral, d: desvio[i] ? desvio[i].d : 0, motivos: motivos.concat(resto).filter(Boolean).slice(0, casi ? 3 : 4), flojo };
+    return { i, puntos, parte, casi, d: desvio[i] ? desvio[i].d : 0, motivos: motivos.concat(resto).filter(Boolean).slice(0, casi ? 3 : 4), flojo };
   }));
-  // Con menos de ELEGIR_MIN_RESP respuestas no hay con qué puntuar: van primero los más patentados en 2026.
-  const orden = (a, b) => neutral ? ventas(b.i) - ventas(a.i) || b.puntos - a.puntos : b.puntos - a.puntos;
+  const orden = (a, b) => b.puntos - a.puntos;
   const cumplen = res.filter(x => !x.casi).sort(orden);
   // Los "casi", del que menos se aparta al que más; a igual desvío, el de más puntos.
   const casi = res.filter(x => x.casi).sort((a, b) => a.d - b.d || orden(a, b));
@@ -8089,21 +8080,19 @@ function elegirCalcular(r){
     if (top.length >= N || top.includes(x)) return;
     const m = CARS[x.i].brand;
     if (tope && (porMarca[m] || 0) >= 2) return;
-    // Dos autos que el registro no separa llevan la misma cifra (los BJ30 4x2 y 4x4): en «Los más vendidos» va uno solo.
-    if (tope && neutral && top.some(y => CARS[y.i].brand === m && ventas(y.i) === ventas(x.i))) return;
     porMarca[m] = (porMarca[m] || 0) + 1; top.push(x);
   });
   tomar(cumplen, true); tomar(casi, true); tomar(cumplen, false); tomar(casi, false);
   // Los que cumplen van primero también en la lista final.
   top.sort((a, b) => (!!a.casi - !!b.casi) || (a.casi ? a.d - b.d : orden(a, b)));
-  return { neutral, faltan: ELEGIR_MIN_RESP - elegirRespondidas(r), top, todos: cumplen.map(x => x.i), total: cumplen.length, casi: top.filter(x => x.casi).length, sinPrecio: sinPrecioIdx.length, sinPrecioIdx };
+  return { top, todos: cumplen.map(x => x.i), total: cumplen.length, casi: top.filter(x => x.casi).length, sinPrecio: sinPrecioIdx.length, sinPrecioIdx };
 }
 function pintarElegir(cambio){
   Object.assign(elegirResp, elegirNorm(elegirResp));
   if (elegirResp.presu === null) elegirResp.presu = '';
   // Con un presupuesto, las versiones con equipamiento pueden hacer entrar a su modelo: se bajan una vez y se vuelve a calcular.
   if (elegirResp.presu && !VERS_DATOS) cargarVersiones().then(() => { if (vistaActual === 'elegir') pintarElegir(false); }).catch(() => {});
-  const r = elegirResp, out = elegirCalcular(r);
+  const r = elegirResp, faltan = elegirFaltan(r), out = faltan.length ? { top: [], todos: [], total: 0, sinPrecioIdx: [] } : elegirCalcular(r);
   const hoja = document.getElementById('elegirHoja');
   // Si una respuesta no mueve las sugerencias, se dice: si no, parece que no recalculó.
   const igual = cambio && hoja.dataset.top === out.top.map(x => x.i).join(',');
@@ -8113,18 +8102,20 @@ function pintarElegir(cambio){
   // Es una vista de la página, como Tabla y Ranking (2026-10-09): el título del sitio es el de la
   // página, y acá va el de la sección.
   hoja.innerHTML = '<h2 id="elegirTitulo" class="elegir-titulo">Ayudame a elegir</h2>' +
-    '<p class="ficha-nota">Respondé 5 preguntas y te sugerimos ' + elegirN() + ' autos. Con tus respuestas se arman solos 3 filtros que podés cambiar. ' +
-      '<button type="button" class="mini-btn" id="elegirTabla">Ver la tabla</button> ' +
-      '<button type="button" class="mini-btn" id="elegirReiniciar"' + (Object.keys(ELEGIR_INICIAL).some(k => String(r[k]) !== String(ELEGIR_INICIAL[k])) ? '' : ' hidden') + ' title="Vuelve todas las respuestas y los filtros a como estaban al entrar">Empezar de nuevo</button></p>' +
+    // Qué hacer, en una oración (issue #261, texto de Sebastián). «Empezar de nuevo» es un botón de borde, no un link chico.
+    '<p class="ficha-nota elegir-bajada">Marcá lo que buscás en un auto y te sugerimos las mejores opciones. Podés saltear lo que no te importe. ' +
+      '<button type="button" class="ficha-btn elegir-reiniciar" id="elegirReiniciar"' + (Object.keys(ELEGIR_INICIAL).some(k => String(r[k]) !== String(ELEGIR_INICIAL[k])) ? '' : ' hidden') + ' title="Vuelve todas las respuestas y los filtros a como estaban al entrar">Empezar de nuevo</button></p>' +
     '<div class="elegir-cuerpo"><div class="elegir-preg">' + ELEGIR_PREG.map(q => q.deslizador ? presuHTML(r) : q.interruptor ? '' : q.multi ? elegirMultiHTML(q, r) : '<fieldset role="group" aria-label="' + q.t + '"><div class="elegir-leyenda' + (q.k === 'quien' ? ' quien-leyenda' : '') + '">' + q.t + (q.k === 'quien' ? movilidadBtnHTML(r) : '') + '</div><div class="elegir-ops" data-n="' + q.ops.length + '" data-q="' + q.k + '" style="--n:' + q.ops.length + '">' +
       q.ops.map(([v, t, pesos]) => '<label><input type="radio" name="el-' + q.k + '" value="' + v + '"' + (r[q.k] === v ? ' checked' : '') + '><span' +
         ((ELEGIR_TIP[q.k] || {})[v] ? ' data-tip="' + ELEGIR_TIP[q.k][v] + '"' : q.k === 'presu' && v ? ' data-tip="' + usdExacto(v) + ' Los autos con la lista en pesos entran por su precio pasado a dólares al ' + DOLAR_TXT + '."' : '') + '>' + (q.k === 'quien' ? quienSVG(v, r.plazas) : q.k === 'movilidad' && v ? SVG_ACCESO : '') + t +
         (pesos ? '<small class="precio-pesos">' + pesos + '</small>' : '') + '</span></label>').join('') + '</div>' +
       (q.k === 'quien' && r.movilidad === 'silla' ? '<p class="quien-nota quien-nota-silla">Con silla de ruedas: solo autos con baúl al menos como el del BYD Song Pro, donde la silla entra de costado. Probala en el auto antes de comprar.</p>' : '') +
       (q.k === 'quien' && r.quien ? '<p class="quien-nota">' + (r.quien === 'ninos' ? 'Atrás van los chicos con silla; adelante, dos adultos.' : 'Va algún adulto atrás: los autos chicos pueden quedar justos.') + '</p>' : '') + '</fieldset>').join('') + '</div>' +
-    '<div class="elegir-resultados">' + elegirResumenHTML(r) + '<h3 class="elegir-res-tit" id="elegirResTit">' + (out.total ? (out.neutral ? 'Los más vendidos' : 'Te sugerimos') : 'Ningún auto a la venta cumple todo eso') + '</h3>' +
-    (out.total && out.neutral ? '<p class="ficha-nota elegir-neutral">Los autos de la tabla con más patentamientos en 2026' + (elegirRespondidas(r) ? ', entre los que cumplen lo que marcaste' : '') + '. ' +
-      (out.faltan > 1 ? 'Respondé dos preguntas' : 'Respondé una pregunta más') + ' y te sugerimos autos a tu medida.</p>' : '') +
+    // Sin las tres preguntas clave, ni autos ni barra: solo el cartel con lo que falta (issue #261).
+    (faltan.length ? '<div class="elegir-resultados"><h3 class="elegir-res-tit" id="elegirResTit">Te sugerimos</h3>' +
+      '<p class="elegir-faltan" role="status">Para poder sugerirte autos tenés que marcar las opciones que no tienen selección: ' +
+      rkEsc(faltan.length > 1 ? faltan.slice(0, -1).join(', ') + ' y ' + faltan[faltan.length - 1] : faltan[0]) + '.</p></div></div>' :
+    '<div class="elegir-resultados">' + elegirResumenHTML(r) + '<h3 class="elegir-res-tit" id="elegirResTit">' + (out.total ? 'Te sugerimos' : 'Ningún auto a la venta cumple todo eso') + '</h3>' +
     // Sin ninguno que cumpla: qué aflojar, y abajo los más cercanos (2026-10-30).
     (!out.total ? elegirAflojarHTML(r) + (out.top.length ? '<h3 class="elegir-res-tit">Los más cercanos</h3>' : '') : '') +
     (out.top.length ? (out.casi && out.total ? '<p class="ficha-nota">Cumplen todo ' + (out.total === 1 ? 'uno solo' : out.total) + '. Los demás se apartan en una cosa, y lo dicen arriba.</p>' : '') +
@@ -8143,7 +8134,12 @@ function pintarElegir(cambio){
       (out.sinPrecio ? '<p class="elegir-acc"><span class="ficha-nota">' + out.sinPrecio + ' auto' + (out.sinPrecio === 1 ? '' : 's') + ' más cumple' + (out.sinPrecio === 1 ? '' : 'n') + ' lo demás pero no publica' + (out.sinPrecio === 1 ? '' : 'n') + ' precio.</span></p>' : '') +
       '<p class="ficha-nota">Los precios en pesos van al ' + DOLAR_TXT + '.</p>'
       : (out.sinPrecio ? '<p class="ficha-nota">Hay ' + out.sinPrecio + ' autos sin precio publicado que no se pueden filtrar por presupuesto.</p>' : '') +
-        '') + '</div></div>';   // cierra .elegir-resultados y .elegir-cuerpo
+        '') + '</div></div>');   // cierra .elegir-resultados y .elegir-cuerpo
+  if (faltan.length){
+    hoja.dataset.top = ''; delete hoja.dataset.total; hoja.dataset.todos = ''; hoja.dataset.sinprecio = '';
+    const pp = presuLeer(r.presu || presuInicial()); presuBurbujas(pp.min, pp.max);
+    return;
+  }
   // Barra al pie del panel (2026-10-09): en el celular la lista queda debajo de las preguntas,
   // fuera de la pantalla, y parecía que tocar una opción no cambiaba nada. La barra muestra
   // siempre las sugerencias y se ilumina en cada cambio.
@@ -8174,26 +8170,24 @@ function pintarElegir(cambio){
 // Filtros de casillas (tamaño, propulsión, tipo de auto). «Me da igual» es una casilla que apaga las demás; los que arman las
 // respuestas dicen de dónde salió lo sugerido y, si la persona lo tocó, dejan volver a la sugerencia.
 function elegirMultiHTML(q, r){
-  const sel = elegirLista(r[q.k]), todos = q.k === 'seg' ? sel.length === 4 : !sel.length, ops = q.ops;
+  const sel = elegirLista(r[q.k]), todos = !sel.length, ops = q.ops;
   const man = q.k === 'seg' ? r.segMan : q.k === 'prop' ? r.propMan : false;
   const cart = (q.k === 'seg' ? ELEGIR_TIP.seg : q.k === 'prop' ? ELEGIR_TIP.prop : ELEGIR_TIP.carro);
   // Solo deportivos: el tamaño no aplica (issue #184, pedido de Sebastián): las opciones quedan grisadas y sin efecto.
   const carros = elegirLista(r.carro), sinTam = q.k === 'seg' && carros.length && carros.every(x => x === 'coupe');
   const nota = sinTam ? '<p class="filtro-nota">Los deportivos no se eligen por tamaño.</p>' : !q.sug ? '' : man ? '<p class="filtro-nota">Lo cambiaste vos. <button type="button" class="mini-btn" data-sugerir="' + q.k + '">Volver a la sugerencia</button></p>'
-    : '<p class="filtro-nota">' + (q.k === 'seg' ? 'Sugerido según quiénes viajan.' : 'Sugerido según el uso y si podés o podrías cargarlo.') + ' Cambialo si querés.</p>';
+    : !r[q.k] ? '' : '<p class="filtro-nota">' + (q.k === 'seg' ? 'Sugerido según quiénes viajan.' : 'Sugerido según el uso y si podés o podrías cargarlo.') + ' Cambialo si querés.</p>';
   // «Me da igual» va como casilla al costado del título (2026-11-07, pedido de Mati: así sale un renglón).
   const igual = q.igual ? '<label class="leyenda-igual"><input type="checkbox" name="elm-' + q.k + '" value="__igual"' + (todos ? ' checked' : '') + '> Me da igual</label>' : '';
   return '<fieldset role="group" aria-label="' + q.t + '"' + (sinTam ? ' class="sin-efecto" disabled' : '') + '><div class="elegir-leyenda' + (q.igual ? ' con-igual' : '') + '"><span>' + q.t + '</span>' + igual + '</div><div class="elegir-ops" data-n="' + ops.length + '" data-q="' + q.k + '" style="--n:' + ops.length + '">' +
-    ops.map(([v, t, ej]) => { const on = q.k === 'seg' ? sel.includes(v) : !todos && sel.includes(v), tip = cart[v];
+    ops.map(([v, t, ej]) => { const on = !todos && sel.includes(v), tip = cart[v];
       return '<label><input type="checkbox" name="elm-' + q.k + '" value="' + v + '"' + (on ? ' checked' : '') + '><span' + (tip ? ' data-tip="' + tip + '"' : '') + '>' + (q.k === 'seg' ? '<b>' + t + '</b><small class="seg-ej">' + v + '<span class="seg-ejs">' + ej + '</span></small>' : t) + '</span></label>'; }).join('') +
     '</div>' + nota +
     // En el celular los ejemplos no entran en los botones (issue #184): van en una nota, con los tamaños elegidos.
-    (q.k === 'seg' && !sinTam ? '<p class="filtro-nota seg-ej-nota">' + ops.filter(o => sel.includes(o[0])).map(o => o[1] + ': ' + o[2].replace(/, ([^,]+)$/, ' y $1')).join('. ') + '.</p>' : '') + '</fieldset>';
+    (q.k === 'seg' && !sinTam ? '<p class="filtro-nota seg-ej-nota">' + ops.filter(o => todos || sel.includes(o[0])).map(o => o[1] + ': ' + o[2].replace(/, ([^,]+)$/, ' y $1')).join('. ') + '.</p>' : '') + '</fieldset>';
 }
 // Por qué salió cada auto (2026-10-30, pedido de Mati): el puntaje desglosado en un cartel.
 function elegirPorqueHTML(x){
-  if (x.neutral){ const t = 'Por qué aparece. Todavía no respondiste dos preguntas: lo ordenamos por cuántos se patentaron en 2026 (registro oficial, DNRPA; la versión de la tabla o, si el registro no separa versiones, el modelo). Que se venda mucho no es una medida de calidad.' + (x.casi ? ' No cumple todo lo pedido: ' + x.casi.charAt(0).toLowerCase() + x.casi.slice(1) + '.' : '');
-    return ' <span class="elegir-porque" tabindex="0" role="button" aria-label="' + rkEsc(t) + '" data-tip="' + rkEsc(t) + '">?</span>'; }
   const f = n => n.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const p = x.parte, partes = ['Encaja con el uso y el enchufe: ' + f(p.fit) + ' de 3', 'Rinde en lo que importa para ese uso: ' + f(p.uso) + ' de 1,5',
     'Respaldo (quién lo trae, fábrica, red y garantías): ' + f(p.respaldo) + ' de 1'];
@@ -8244,7 +8238,7 @@ function elegirResumenHTML(r){
 }
 // Cero resultados: qué respuesta aflojar, con cuántos autos daría (GOV.UK: decir cómo salir).
 function elegirAflojarHTML(r){
-  const pruebas = [['presu', '', 'cualquier presupuesto'], ['carro', '', 'cualquier tipo de auto'], ['prop', '', 'cualquier propulsión'], ['seg', 'A,B,C,D', 'cualquier tamaño'], ['plazas', '', 'cualquier cantidad de plazas'], ['quien', '', 'me da igual quiénes viajen'], ['movilidad', '', 'sin silla de ruedas'], ['uso', '', 'cualquier uso']]
+  const pruebas = [['presu', '', 'cualquier presupuesto'], ['carro', '', 'cualquier tipo de auto'], ['prop', '', 'cualquier propulsión'], ['seg', '', 'cualquier tamaño'], ['plazas', '', 'cualquier cantidad de plazas'], ['quien', '', 'me da igual quiénes viajen'], ['movilidad', '', 'sin silla de ruedas'], ['uso', '', 'cualquier uso']]
     .filter(([k, v]) => r[k] !== v)
     .map(([k, v, t]) => { const o = elegirCalcular(elegirNorm(Object.assign({}, r, { [k]: v }, k === 'seg' ? { segMan: true } : k === 'prop' ? { propMan: true } : {}))); return [k, v, t, o.total]; })
     .filter(x => x[3] > 0);
@@ -8363,10 +8357,8 @@ elegirHoja.addEventListener('change', e => {
   if (mc){
     const k = mc[1], v = e.target.value, q = ELEGIR_PREG.find(x => x.k === k);
     let sel = elegirLista(elegirResp[k]);
-    if (k === 'seg' && sel.length === 0) sel = ['A', 'B', 'C', 'D'];
     if (v === '__igual') sel = [];
     else sel = e.target.checked ? sel.concat(v) : sel.filter(x => x !== v);
-    if (k === 'seg' && !sel.length) sel = ['A', 'B', 'C', 'D'];
     elegirResp[k] = q.ops.map(o => o[0]).filter(x => sel.includes(x)).join(',');
     if (k === 'seg') elegirResp.segMan = true; else if (k === 'prop') elegirResp.propMan = true;
     try { localStorage.setItem('elegir', JSON.stringify(elegirResp)); } catch (er) {}
@@ -8388,7 +8380,6 @@ elegirHoja.addEventListener('click', e => {
   if (sg){ elegirResp[sg.dataset.sugerir === 'seg' ? 'segMan' : 'propMan'] = false;
     try { localStorage.setItem('elegir', JSON.stringify(elegirResp)); } catch (er) {}
     const y = window.scrollY; pintarElegir(true); window.scrollTo(0, y); return; }
-  if (e.target.closest('#elegirTabla')) return irAVista('tabla');
   // Empezar de nuevo (issue #192): todas las respuestas y los tres filtros vuelven a como estaban al entrar.
   if (e.target.closest('#elegirReiniciar')){
     Object.assign(elegirResp, ELEGIR_INICIAL);

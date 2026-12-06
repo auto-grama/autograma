@@ -28,5 +28,5 @@ test('«Tamaño a escala» y «Fotos lado a lado» muestran que se abren', async
 
 test('Ayudame a elegir explica las preguntas en una frase que se entiende', async ({ page }) => {
   await page.goto('/index.html');
-  await expect(page.locator('#elegirHoja')).toContainText('Respondé 5 preguntas y te sugerimos');
+  await expect(page.locator('#elegirHoja')).toContainText('Marcá lo que buscás en un auto y te sugerimos las mejores opciones. Podés saltear lo que no te importe.');
 });

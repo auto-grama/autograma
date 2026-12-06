@@ -10,7 +10,8 @@ const { html } = leerIndex();
 const HIST = JSON.parse(/const HISTORIAL_PRECIOS = (\{.*?\});\n/.exec(html)[1]);
 
 let errores;
-test.beforeEach(async ({ page }) => { errores = vigilarErrores(page); });
+// Ayudame a elegir no sugiere nada sin plazas, uso y carga (issue #261): cada página arranca con esas tres respondidas.
+test.beforeEach(async ({ page }) => { errores = vigilarErrores(page); await page.addInitScript(() => { try { if (!localStorage.getItem('elegir')) localStorage.setItem('elegir', JSON.stringify({ plazas: '5', uso: 'mixto', enchufe: 'nose' })); } catch (e) {} }); });
 test.afterEach(() => expect(errores).toEqual([]));
 async function abrir(page, query = ''){
   await page.goto('/index.html' + (query || '?todos'));
@@ -152,7 +153,7 @@ test('la portada empieza en "Ayudame a elegir"; un link con parámetros o ?tabla
   await expect(page.locator('#elegirHoja')).toBeHidden();
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
   await page.locator('#vistaElegir').click();
-  await page.locator('#elegirTabla').click();
+  await page.locator('#vistaTabla').click();
   await expect(page.locator('#tbodyWrap')).toBeVisible();
   await page.goto('/index.html?autos=byd-shark,maxus-t60');
   await expect(page.locator(FILAS_DATOS)).toHaveCount(N_FILAS);
@@ -474,9 +475,9 @@ test('ayudame a elegir: sin presupuesto preelegido, resumen con "Cambiar" y, si 
   await expect(page.locator('#presuIgual')).toBeChecked();
   await fijarPresu(page, '0-28000');
   // Desde el 2026-10-29 las pickups en pesos entran en «Hasta USD 28.000» (issue #60): un SUV grande no.
-  // SUV del segmento D (tilda «SUV» y deja solo la D) y sin filtro de propulsión.
+  // SUV del segmento D (tilda «SUV» y la D) y sin filtro de propulsión.
   await page.locator('label:has(input[name="elm-carro"][value="suv"])').click();
-  for (const l of ['A', 'B', 'C']) await page.locator('label:has(input[name="elm-seg"][value="' + l + '"])').click();
+  await page.locator('label:has(input[name="elm-seg"][value="D"])').click();   // el tamaño arranca sin nada tildado (issue #261)
   await page.locator('label:has(input[name="elm-prop"][value="__igual"])').click();
   await expect(page.locator('[data-aflojar]').first()).toBeVisible();
   await page.locator('[data-aflojar="presu"]').click();
@@ -799,9 +800,9 @@ test('ayudame a elegir: siempre N sugeridos, con los «casi» marcados, 2 por ma
   await page.locator('#vistaElegir').click();
   await page.locator('label:has(input[name="el-quien"][value=""])').click();   // desde el 2026-11-07 arranca «Con niños»: acá se prueba sin ese filtro
   await fijarPresu(page, '0-28000');
-  // SUV del segmento D (tilda «SUV» y deja solo la D) y sin filtro de propulsión.
+  // SUV del segmento D (tilda «SUV» y la D) y sin filtro de propulsión.
   await page.locator('label:has(input[name="elm-carro"][value="suv"])').click();
-  for (const l of ['A', 'B', 'C']) await page.locator('label:has(input[name="elm-seg"][value="' + l + '"])').click();
+  await page.locator('label:has(input[name="elm-seg"][value="D"])').click();   // el tamaño arranca sin nada tildado (issue #261)
   await page.locator('label:has(input[name="elm-prop"][value="__igual"])').click();
   await expect(page.locator('.elegir-res > li')).toHaveCount(r.N);
   await expect(page.locator('.elegir-res > li.casi .elegir-casi').first()).toHaveText(/sobre tu franja|Otro tamaño|asientos/);

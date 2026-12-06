@@ -1,7 +1,7 @@
 // «¿Viaja alguien en silla de ruedas?» (2026-11-01, issue #112): filtra con lo que la tabla publica, sin prometer que la silla entra.
 // Entran los de baúl grande (el 40% de más litros) cuyos asientos traseros no se informan como fijos; sin dato de baúl no entran.
 const { test, expect } = require('@playwright/test');
-const { vigilarErrores } = require('./helpers');
+const { vigilarErrores, responderClave } = require('./helpers');
 
 let errores;
 test.beforeEach(async ({ page }) => { errores = vigilarErrores(page); await page.goto('/index.html?todos'); });
@@ -31,6 +31,7 @@ test('con silla de ruedas solo entran los de baúl al menos como el del BYD Song
 
 test('la silla de ruedas es un círculo chico con su ícono en el título de «quiénes viajan»: se toca para sumar o sacar', async ({ page }) => {
   await page.goto('/index.html');
+  await responderClave(page);
   const btn = page.locator('.elegir-leyenda.quien-leyenda #movilidadBtn');
   await expect(btn).toHaveAttribute('aria-pressed', 'false');
   await expect(btn).toHaveAttribute('aria-label', 'Viaja alguien en silla de ruedas');

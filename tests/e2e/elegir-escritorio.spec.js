@@ -1,6 +1,6 @@
 // Ayudame a elegir en la computadora (2026-11-02, pedido de Mati): cada pregunta en un solo renglón, con el título a la izquierda.
 const { test, expect } = require('@playwright/test');
-const { vigilarErrores } = require('./helpers');
+const { vigilarErrores, responderClave } = require('./helpers');
 
 let errores;
 test.beforeEach(async ({ page }) => { errores = vigilarErrores(page); await page.addInitScript(() => { try { localStorage.removeItem('elegir'); } catch (e) {} }); });
@@ -31,6 +31,7 @@ for (const [ancho, filas] of [[1024, 2], [1100, 1], [1280, 1], [1366, 1], [1536,
   test(`a ${ancho} px los sugeridos van en ${filas} fila${filas > 1 ? 's' : ''}, sin desbordar`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 900 });
     await page.goto('/index.html');
+    await responderClave(page);
     await page.waitForSelector('.elegir-res > li');
     const r = await page.evaluate(() => {
       const g = document.querySelector('.elegir-res').getBoundingClientRect(), li = [...document.querySelectorAll('.elegir-res > li')].map(x => x.getBoundingClientRect());
