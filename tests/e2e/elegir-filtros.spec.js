@@ -168,3 +168,15 @@ test('con 6 o 7 plazas entran la Spin y el Aircross de 7 asientos, que son chico
   expect(r.spin.map(x => x[0])).toEqual(['compact', 'compact']);
   for (const [, d] of r.spin) expect(d).not.toBeNull();
 });
+
+// 2026-12-06: a 375 px «Mediano» se partía en «Median / o» dentro de su botón. Ninguna palabra de los tamaños se parte, desde 360 px
+// (por debajo los botones van de a dos).
+for (const ancho of [360, 375, 390, 414]) {
+  test(`a ${ancho} px los nombres de los tamaños entran en un renglón`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 800 });
+    await page.goto('/index.html');
+    const renglones = await page.locator('.elegir-ops[data-q="seg"] b').evaluateAll(bs => bs.map(b => {
+      const r = document.createRange(); r.selectNodeContents(b); return b.textContent + ': ' + r.getClientRects().length; }));
+    expect(renglones).toEqual(['Urbano: 1', 'Chico: 1', 'Mediano: 1', 'Grande: 1']);
+  });
+}

@@ -1226,7 +1226,9 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
   .elegir-ops[data-q="seg"] b{font-size:1.15em;line-height:1.05}
   .elegir-ops[data-q="seg"] input:checked + span .seg-ej{color:inherit}
   .seg-ej-nota{display:none}
-  @media (max-width:640px){ .elegir-ops[data-q="seg"] .seg-ejs{display:none} .seg-ej-nota{display:block} }
+  @media (max-width:640px){ .elegir-ops[data-q="seg"] .seg-ejs{display:none} .seg-ej-nota{display:block}
+    /* «Mediano» medía 76,5 px en un botón de 76 a 375 px de ancho y se partía en «Median / o» (2026-12-06): con 1 em mide 70 px y entra hasta en 360 px (73 de lugar). */
+    .elegir-ops[data-q="seg"] b{font-size:1em} }
   /* Solo deportivos: el tamaño no aplica, las opciones quedan grisadas y sin efecto (issue #184, pedido de Sebastián). */
   fieldset.sin-efecto .elegir-ops{opacity:.45;pointer-events:none}
   .elegir-leyenda.con-igual{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px}
