@@ -939,6 +939,12 @@
     "moneda": "ARS",
     "monto": 82990000,
     "version": "Exclusive e-POWER e-4ORCE, única versión; lista de octubre 2026 (vigente del 1 al 31/10/2026). Nissan publica para el mismo período una bonificación especial de"
+   },
+   {
+    "desde": "2026-12-01",
+    "moneda": "ARS",
+    "monto": 71990000,
+    "version": "Exclusive e-POWER e-4ORCE, única versión; precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 31 de diciembre de 2026 inclusive», co"
    }
   ],
   "renault-koleos-esprit-alpine-full-hybrid": [
@@ -1343,6 +1349,12 @@
     "moneda": "ARS",
     "monto": 59990000,
     "version": "Nuevo Kicks Exclusive (1.0 turbo, doble embrague 6DCT), precio sugerido al público vigente del 1/10 al 31/10 de 2026, IVA incluido (nissan.com.ar). Con la bonif"
+   },
+   {
+    "desde": "2026-12-01",
+    "moneda": "ARS",
+    "monto": 56990000,
+    "version": "Nuevo Kicks Exclusive (1.0 turbo, doble embrague 6DCT), precio sugerido al público con IVA de nissan.com.ar (sin impuestos nacionales: $47.099.174), vigencia de"
    }
   ],
   "chevrolet-montana-rs": [
@@ -3293,6 +3305,12 @@
     "moneda": "ARS",
     "monto": 57990000,
     "version": "Kicks Advance, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026; con"
+   },
+   {
+    "desde": "2026-12-01",
+    "moneda": "ARS",
+    "monto": 51990000,
+    "version": "Kicks Advance, precio sugerido de venta al público con IVA de nissan.com.ar, vigencia del 1/12 al 31/12 de 2026, consultado el 7/12/2026; con la bonificación es"
    }
   ],
   "nissan-kicks-sense": [
@@ -3301,6 +3319,12 @@
     "moneda": "ARS",
     "monto": 52990000,
     "version": "Kicks Sense, precio sugerido al público con IVA de nissan.com.ar, «Precios vigentes del 1 al 30 de noviembre de 2026 inclusive», consultado el 28/11/2026; con l"
+   },
+   {
+    "desde": "2026-12-01",
+    "moneda": "ARS",
+    "monto": 48670000,
+    "version": "Kicks Sense, precio sugerido al público con IVA de nissan.com.ar (sin impuestos nacionales: $40.223.140), vigencia del 1/12 al 31/12 de 2026, consultado el 7/12"
    }
   ],
   "nissan-sentra-advance-cvt": [
