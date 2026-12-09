@@ -75,4 +75,11 @@ async function abrirDiferencias(page) {
   if (await b.isVisible() && (await b.getAttribute('aria-expanded')) !== 'true') await b.click();
 }
 
-module.exports = { leerIndex, vigilarErrores, abrirGeneral, abrirHerramientas, abrirDiferencias, FILAS_DATOS, FILAS_CAT, N_FILAS };
+// Ayudame a elegir no sugiere nada hasta que estén respondidas plazas, uso y carga (issue #261): los tests que miran las
+// sugerencias las responden con esto.
+async function responderClave(page, r = { plazas: '5', uso: 'mixto', enchufe: 'nose' }) {
+  await page.waitForSelector('#elegirHoja .elegir-preg', { state: 'attached' });
+  await page.evaluate(r => { Object.assign(elegirResp, r); try { localStorage.setItem('elegir', JSON.stringify(elegirResp)); } catch (e) {} pintarElegir(); }, r);
+}
+
+module.exports = { leerIndex, responderClave, vigilarErrores, abrirGeneral, abrirHerramientas, abrirDiferencias, FILAS_DATOS, FILAS_CAT, N_FILAS };
