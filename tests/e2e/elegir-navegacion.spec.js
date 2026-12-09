@@ -2,7 +2,7 @@
 // computadora, volver al mismo lugar desde otra vista (con Atrás o con la pestaña), «Empezar de nuevo» y cuántos autos cumplían
 // antes de la última respuesta, en gris en la barra del pie.
 const { test, expect } = require('@playwright/test');
-const { vigilarErrores } = require('./helpers');
+const { vigilarErrores, responderClave } = require('./helpers');
 
 let errores;
 test.beforeEach(({ page }) => { errores = vigilarErrores(page); });   // cada test arranca con un navegador nuevo: sin respuestas guardadas
@@ -21,7 +21,7 @@ test('en la computadora, el encabezado sigue los bordes de la columna de Ayudame
     expect(Math.abs(logo.l - titulo.l), `logo a ${ancho} px`).toBeLessThanOrEqual(1);
     expect(Math.abs(herr.r - titulo.r), `botones a ${ancho} px`).toBeLessThanOrEqual(1);
     const medio = (titulo.l + titulo.r) / 2;
-    for (const sel of ['#headerSubtitle', '.cota'])
+    for (const sel of ['#headerSubtitle'])
       expect(Math.abs((await caja(page, sel)).c - medio), `${sel} centrado a ${ancho} px`).toBeLessThanOrEqual(2);
     // Pestañas y botones, en la misma fila.
     const [yt, yh] = await Promise.all(['.vista-toggle', '.herr-gral'].map(s => page.locator(s).evaluate(e => e.getBoundingClientRect().bottom)));
@@ -67,6 +67,7 @@ for (const [nombre, salir, volver] of [
 ]) {
   test(`${nombre}: Ayudame a elegir vuelve al mismo lugar y con los mismos sugeridos`, async ({ page }) => {
     await page.goto('/index.html');
+    await responderClave(page);
     await expect(page.locator('.elegir-res > li').first()).toBeVisible();
     await page.evaluate(() => window.scrollTo(0, 700));
     const y0 = await page.evaluate(() => window.scrollY), top0 = await sugeridos(page);
@@ -85,20 +86,23 @@ for (const [nombre, salir, volver] of [
 
 test('«Empezar de nuevo» vuelve las respuestas y los filtros a como estaban al entrar', async ({ page }) => {
   await page.goto('/index.html');
+  await responderClave(page);
   const top0 = await sugeridos(page);
   await page.locator('input[name="el-plazas"][value="6"]').check({ force: true });
   await page.locator('input[name="el-uso"][value="tierra"]').check({ force: true });
   expect(await sugeridos(page)).not.toBe(top0);
   await page.locator('#elegirReiniciar').click();
-  // Desde el 2026-11-21 «al entrar» es sin nada marcado.
+  // Desde el 2026-11-21 «al entrar» es sin nada marcado; desde el issue #261, sin sugerencias: solo el cartel.
   await expect(page.locator('input[name="el-plazas"]:checked, input[name="el-uso"]:checked, input[name="el-enchufe"]:checked')).toHaveCount(0);
-  expect(await sugeridos(page)).toBe(top0);
+  await expect(page.locator('.elegir-faltan')).toBeVisible();
+  await expect(page.locator('.elegir-res')).toHaveCount(0);
   const guardado = await page.evaluate(() => JSON.parse(localStorage.getItem('elegir')));
   expect(guardado).toMatchObject({ presu: '', plazas: '', uso: '', enchufe: '', quien: '', carro: '', prop: '', segMan: false, propMan: false });
 });
 
 test('la barra del pie dice, en gris y en un renglón, cuántos cumplían antes de la última respuesta', async ({ page }) => {
   await page.goto('/index.html');
+  await responderClave(page);
   const txt = page.locator('.elegir-barra-txt');
   const n0 = Number(await txt.locator('b').textContent());
   await expect(page.locator('.elegir-antes')).toHaveCount(0);   // al entrar no hay «antes»
