@@ -19,8 +19,10 @@
     python3 herramientas-fotos.py letras SLUG "x0,y0,x1,y1[,p];…"  # en una espejada, pone al derecho esas zonas con letras
                                                           # (p = pendiente de la superficie en la foto sin espejar)
     python3 herramientas-fotos.py encuadrar IMAGEN SALIDA [espejar "x0,y0,x1,y1[,p];…"]
-                                                          # auto sobre fondo blanco: 900 × 570, centrado, 92% del ancho;
+                                                          # auto sobre fondo blanco: 900 × 570, centrado, 88% del ancho;
                                                           # con «espejar», lo espeja con las letras al derecho antes de achicar
+    python3 herramientas-fotos.py recortar IMAGEN SALIDA.png  # saca el fondo con rembg (BiRefNet) y deja el auto sobre blanco
+    python3 herramientas-fotos.py reponer SLUG IMAGEN     # cambia solo la imagen de la portada (900 × 570), sin tocar crédito ni fuente
     python3 herramientas-fotos.py desespejar SLUG...      # deshace un espejado hecho por error
 
 Todas las portadas miran al mismo lado (pedido de Mati, 2026-11-10): tres cuartos delantero con la
@@ -561,9 +563,27 @@ def espejar(slugs):
 LETRAS = 'letras al derecho'
 
 
-def encuadrar(origen, salida, cajas=None, ancho=900, alto=570, ocupa=0.92, umbral=18):
+def recortar(origen, salida, modelo='birefnet-general'):
+    """Saca el fondo de una foto de ambiente con rembg y BiRefNet y deja el auto sobre blanco, sin sombra
+    (2026-11-30, pedido de Sebastián: el recorte de Vision dejaba ruedas deformes, aureolas y sombras negras en
+    la S10, el Onix Plus, el Tiggo 4 Pro, el RAV4 y el Tera). Después va `encuadrar`. Necesita
+    `pip install "rembg[cpu]"` (la primera vez baja el modelo, ~1 GB, a ~/.u2net); conviene un entorno aparte."""
+    try:
+        from rembg import new_session, remove
+    except ImportError:
+        sys.exit('falta rembg: pip install "rembg[cpu]" (mejor en un entorno aparte) y correr con ese python')
+    from PIL import Image
+    im = Image.open(origen).convert('RGB')
+    cut = remove(im, session=new_session(modelo), post_process_mask=True)
+    fondo = Image.new('RGB', cut.size, 'white')
+    fondo.paste(cut, mask=cut.split()[3])
+    fondo.save(salida)
+    print(f'{salida}: recortada con {modelo}')
+
+
+def encuadrar(origen, salida, cajas=None, ancho=900, alto=570, ocupa=0.88, umbral=18):
     """Para una imagen de estudio sobre fondo blanco (el render de las tarjetas de versión o del menú del
-    sitio oficial): recorta al auto y lo centra en 900 × 570 ocupando el 92% del ancho (o el 90% del alto si
+    sitio oficial): recorta al auto y lo centra en 900 × 570 ocupando el 88% del ancho, como las portadas recortadas por Vision (o el 90% del alto si
     es más alto), sin recortar nada del auto ni pasar por Vision (2026-11-29, pedido de Sebastián: que las
     portadas se vean parejas, como en elcerokm.com). Devuelve (caja del auto en el origen, escala, desplazamiento)
     para pasar coordenadas del origen a la portada: x' = (x − caja[0])·escala + desplazamiento[0].
@@ -666,6 +686,21 @@ def letras(slug, cajas):
     html = html[:m.start()] + m.group(0).replace(cred.group(0), f' data-credito="{nuevo}"', 1) + html[m.end():]
     open(INDEX, 'w', encoding='utf-8', newline='\n').write(html)
     print(f'{slug}: {len(cajas.split(";"))} zonas al derecho')
+
+
+def reponer(slug, imagen_):
+    """Cambia solo la imagen de la portada (fotos/<slug>-1.jpg, la miniatura y la mediana) por IMAGEN, de 900 × 570,
+    sin tocar su crédito ni su fuente: para volver a procesar la misma foto (2026-11-29: las letras de las portadas
+    espejadas rehechas sobre su plano con `encuadrar … espejar`, desde la portada sin espejar que guarda git).
+    Si la imagen está espejada, el crédito ya tiene que decirlo."""
+    from PIL import Image
+    html = leer_index()
+    m, cred = _tag_portada(html, slug)
+    im = Image.open(imagen_).convert('RGB')
+    if im.size != (900, 570): sys.exit(f'{slug}: la imagen mide {im.size}, no 900 × 570')
+    im.save(os.path.join(FOTOS, f'{slug}-1.jpg'), 'JPEG', quality=88, optimize=True, progressive=True)
+    _rehacer_chicas(slug)
+    print(f'{slug}: portada repuesta ({cred.group(1) if cred else "sin crédito"})')
 
 
 def desespejar(slugs):
@@ -806,6 +841,8 @@ if __name__ == '__main__':
     elif a[:1] == ['espejar'] and len(a) > 1: espejar(a[1:])
     elif a[:1] == ['letras'] and len(a) == 3: letras(a[1], a[2])
     elif a[:1] == ['desespejar'] and len(a) > 1: desespejar(a[1:])
+    elif a[:1] == ['recortar'] and len(a) == 3: recortar(a[1], a[2])
+    elif a[:1] == ['reponer'] and len(a) == 3: reponer(a[1], a[2])
     elif a[:1] == ['encuadrar'] and len(a) == 3: encuadrar(a[1], a[2])
     elif a[:1] == ['encuadrar'] and len(a) == 5 and a[3] == 'espejar': encuadrar(a[1], a[2], a[4])
     elif a[:1] == ['instalar-oficial'] and len(a) == 2: instalar_oficial(a[1])

@@ -289,9 +289,7 @@ Yuan Pro	https://www.byd.com/material/byd-site/ar/yuan-pro/Navigation_bar.png
 
 BAIC EU5	BAIC EU5.jpg	CC BY-SA 3.0	최병찬루카스	https://commons.wikimedia.org/wiki/File:BAIC_EU5.jpg
 BYD Sealion 7	2024 BYD Sealion 7 Performance AWD (Thailand) front view.png	CC BY 3.0	iMoD Official	https://commons.wikimedia.org/wiki/File:2024_BYD_Sealion_7_Performance_AWD_(Thailand)_front_view.png
-Changan CS55 Plus	Changan CS55 Plus 001.jpg	CC BY-SA 4.0	Jengtingchen	https://commons.wikimedia.org/wiki/File:Changan_CS55_Plus_001.jpg
 Corolla Cross HEV	23 Toyota Corolla Cross Hybrid SE.jpg	CC0	HJUdall	https://commons.wikimedia.org/wiki/File:23_Toyota_Corolla_Cross_Hybrid_SE.jpg
-JAC T9	2025 JAC T9 silver front.jpg	CC0	Throwawayacc222	https://commons.wikimedia.org/wiki/File:2025_JAC_T9_silver_front.jpg
 MG ZS HEV	MG ZS Hybrid+ (2025) (54857666431).jpg	CC0	Charles from Port Chester, New York	https://commons.wikimedia.org/wiki/File:MG_ZS_Hybrid+_(2025)_(54857666431).jpg
 Maxus eTerron	Maxus eTerron 9 Auto Zuerich 2024 DSC 6159 (cropped).jpg	CC BY-SA 4.0	Alexander-93	https://commons.wikimedia.org/wiki/File:Maxus_eTerron_9_Auto_Zuerich_2024_DSC_6159_(cropped).jpg
 Tank 300	GWM Tank 300 HEV Ultra Crystal Black 01.jpg	CC BY-SA 4.0	Ethan Llamas	https://commons.wikimedia.org/wiki/File:GWM_Tank_300_HEV_Ultra_Crystal_Black_01.jpg
@@ -326,7 +324,6 @@ Tank 300	GWM Tank 300 HEV Ultra Crystal Black 01.jpg	CC BY-SA 4.0	Ethan Llamas	h
 # auto <TAB> ficha de la que se extrajo
 BAIC U5 Plus	tapa de baic-u5-plus.pdf
 BAIC BJ40 Plus	tapa de baic-bj40-plus-brochure.pdf
-BAIC X55 II	tapa de baic-x55-ii.pdf
 Poer 4WD	tapa de gwm-poer-luxury.pdf
 Geely EX5	tapa de geely-ex5-citydrive.pdf
 Kaiyi X7	tapa de kaiyi-x7.pdf
@@ -354,10 +351,8 @@ Chery Tiggo 2 Pro Max	tapa de chery-tiggo-2-pro-max.pdf
 Chery Tiggo 4 Hybrid	tapa de chery-tiggo-4-csh.pdf
 Chery Tiggo 4 Pro	tapa de chery-tiggo-4-pro.pdf
 Chery Tiggo 7 Pro MHEV	tapa de chery-tiggo-7-pro-hybrid.pdf
-Chery Himla	tapa de chery-himla.pdf
 Chery Tiggo 7 Pro PHEV	foto del auto en la página 1 de chery-precios-sep26.pdf
 Haval H7 HEV	página 4 de haval-h7-hev.pdf
-Haval H7 4WD	tapa de haval-h7-4wd.pdf
 Ora 5 HEV	tapa de gwm-ora-5.pdf
 MG 3 HEV	tapa de mg-3-hev.pdf
 Foton Tunland G7	tapa de foton-tunland-g7.pdf
@@ -389,11 +384,9 @@ DFSK Glory 500	tapa de dfsk-glory-500.pdf
 BYD Shark	tapa de byd-shark.pdf
 Deepal S05	imagen del sitio oficial (deepal.com.ar/s05/s05-img.png)
 GAC Aion V	tapa de gac-aion-v.pdf
-Omoda E5	página 9 de la ficha de Omoda Uruguay
 DFSK E5 Plus	tapa de dfsk-e5-plus.pdf
 DFSK Glory 600	tapa de dfsk-glory-600.pdf
 Forthing T5 HEV	tapa de forthing-t5-hev.pdf
-Foton Tunland V7	tapa de foton-tunland-v7.pdf
 JMC Grand Avenue Pro	sitio oficial (jmcargentina.com.ar/images/vehiculos/grand_avenue/grand_10_frente_lateral_derecho.jpg)
 Kaiyi X7 Hybrid	tapa de kaiyi-x7-hybrid.pdf
 MG 3	tapa de mg-3-ice.pdf
@@ -413,7 +406,6 @@ Forthing S7 REEV	DFM Forthing 7 REEV IAA 2025 DSC 1443.jpg	CC BY-SA 4.0	Alexande
 
 # PORTADAS CAMBIADAS DESPUÉS (herramientas-fotos.py portada)
 Jetour T2	página 3 de jetour-t2.pdf
-Omoda 5	página 1 de https://www.omodajaecoo.com.ar/omoda5.pdf
 Lynk & Co 06	https://www.lynkcoar.com.ar/images/model-06-home.jpg
 Chery Tiggo 8 Pro	https://chery.com.ar/wp-content/uploads/2025/12/t8oplata.png
 BAIC X35	https://baic.com.ar/wp-content/uploads/2023/07/X35-1-1.png
@@ -954,7 +946,6 @@ BMW M135 xDrive	Euro NCAP, BMW Serie 1 (2025)	https://www.euroncap.com/assessmen
 BMW M135 xDrive	resultados	https://www.latinncap.com/es/resultados	leída en línea, sin hash	2026-10-28
 Ford Ranger LTD+ 3.0L V6 4WD	2024 Ford Ranger V6 Limited (Argentina), front side.jpg	CC BY 4.0	Just a Man	https://commons.wikimedia.org/wiki/File:2024_Ford_Ranger_V6_Limited_(Argentina),_front_side.jpg
 Ford Maverick Tremor 2.0L 4WD	Ford Maverick Tremor 2026.jpg	CC BY-SA 4.0	RL GNZLZ	https://commons.wikimedia.org/wiki/File:Ford_Maverick_Tremor_2026.jpg
-Ford Everest Titanium 2.3L EcoBoost	2023 Ford Everest 2.0 Bi-Turbo Titanium+ in Sedona Orange, front left, 05-11-2024.jpg	CC BY-SA 4.0	Ethan Llamas	https://commons.wikimedia.org/wiki/File:2023_Ford_Everest_2.0_Bi-Turbo_Titanium%2B_in_Sedona_Orange,_front_left,_05-11-2024.jpg
 Ford F-150 Raptor 3.5L V6 EcoBoost	24 Ford F-150 Raptor.jpg	CC0	HJUdall	https://commons.wikimedia.org/wiki/File:24_Ford_F-150_Raptor.jpg
 Peugeot 3008 GT	Peugeot 3008 C Leonberg 2024 IMG 0831.jpg	CC BY-SA 4.0	Alexander-93	https://commons.wikimedia.org/wiki/File:Peugeot_3008_C_Leonberg_2024_IMG_0831.jpg
 Toyota Hilux GR-Sport IV	Toyota Hilux 2.8 GR Sport 4x4 2024 (1).jpg	CC BY-SA 4.0	Ethan Llamas	https://commons.wikimedia.org/wiki/File:Toyota_Hilux_2.8_GR_Sport_4x4_2024_(1).jpg
@@ -1019,7 +1010,6 @@ Volkswagen Polo Highline 170 TSI	https://media.vw.mediaservice.avp.tech/media/fa
 Volkswagen Saveiro Extreme Cabina Doble 1.6 MSI	https://assets.volkswagen.com/is/image/volkswagenag/slide-6-1?Zm10PXBuZy1hbHBoYSZ3aWQ9MTkyMCZiZmM9b2ZmJjdhNzA=
 Volkswagen Taos Highline Bi Tono 250 TSI	https://media.vw.mediaservice.avp.tech/media/fast/v3_02TTWhcdRTF_-_3_u-l-JEaE5JY62QSJ5OkySQzbz4yo8wiabQpWkkhxoLQ6cvMPy9j3nzkzcukxqIRBLtJsbixC63daAKVLpQqFppNF6IiiKDdFBS6aiMK4gfWgi9dFe7iXjjn3MPl3Iu_CmPFE7w8efGPrn_MPbM_I8TJuhD6jjD8FW--pgkhZnigXLEdNfZKXTldoeZqzG7Wx3y71hiz4lYmttvFLKcSKxab1l7RElCELkTLuhAyuysgWltXPLdue3ZltKTmV5y2wfR8Np3LxtPptJ1SqYydTVqlRCKZS8UTWWtBZRPjqVI2o4qPBuxrQrddV4SLTrmQyPi13Gq5pArJTLygTvqFou0tuGVn0U-Ih4uulXLXrHrDC0rIXXdib8T3yo6jvELFKyzWLSyPkRraEtpp-rcYrEARTjO0ATdgh-FVRh5jpI_R28jLyC-RV0i1Y4xiJEmdwyhgvI95gZYQLYOIfojT9Tv7riKfY_8bGFMY02h_QQvDhzAHMN9FPIJIEG7D7CS8SXgbUUCswbfox9BPkD6KcR2zjcwnmMcx1-iYRTtL1xTyGYw_Mc9gXiZyGzRowjJDp0i5pLYwvsMUmB2YvZjTcIxegfYO-h30v5EhjBv0fEHPTYwdwjnMbswa5jK9gZ8tIieIKAZ_ZGiK4a_RX2P0GmMdyCTyaWRgYBNjgPQvZG6RuYP5IkLRHUPfROoYMZ5YJ_QNBzoZvon-Nvv_Q_sN2mk9i3mJJ68QCQ71EP1voX1AdJuBn9D-Rb6H_JBUH2YRUzF-FzGB5tDxPdrnsAe64SidT0EZvQv9cfQl9HPs-xgpkH3IZ5EzyCKyjlzHyGNYhM7Q28rQAAd-QN9Av4B-CxlmLIc8TypHzzbhT-EUXEefxXid8TfhI7iKfhy5gWFjfIVxl_4q2mfiwcjEkcnDzx8-ND2buH-w7h-SQVYvqWqz7NWqFVX183MvFQ4enLMKkzW3FA1C6y_mEzkrHl1Uu3nNJ-LZeNR264t2fsF2GypatCvKs_MTczPWVGHiXsLjyQBSDd7PL9eqjfwLu8Row1fKK1cdu-q4KpCJVmol5XqqWW4EqPyRGSvquLV52_Xs1SX1akMtr6hqUeWtaEX5dsn27aby7kGtdj3Y9j8XyVCUBwQAAA.jpg?width=1280
 Volkswagen Tera Outfit 170 TSI	https://media.vw.mediaservice.avp.tech/media/fast/v3_x2TW4gbdRjF__ObmX9EbWvtdrOuu2tYk7i3bJJJNpsIqXRbXxTLou1aFRsmyT-TrJNLZyfZLVWp9VJFKu1LSykqoiKWSp-kRUFFffRKERERFARv9YJFFKvipB_fw_dwzvnOwzmnfxZm1xPct3D6YvgvecXOrxFirSOE_q4w_a5XbmtCiEWubDRtRyWXO8oJj_VWE3avk_SVZyetlJVL9K-EVaslKpWetUGEAorQhQgdEMLI9wXE-vVdz-3Ynt2crapy19k4kS9kCna6Vs6W7Wohk8_k0vPluVpZlXMZy67l0pVCLpOvWdVrA_Y7QrddV0QqTqOUzvntwmqjqkqZXKqk1vxSxfZqbsOp-2mxrlpLZ6uZVMeuByuMvjuxIep7DcdRXqnpleqdNKkC-vtoDWKvMXEIKvAkk4fhK7jA9CozSWZ_IvkDxhsYb5LdhDmLmSF7ArOE-SzyRfLPEEogYpAi_BtDNzJsoX-KcTsjBxHTaBdBIqeQxwndj5hDhom8TORtosuIB-ED9N1MP8fcXZhfIDciZ5B7kPsZ2Il2lPAY4QT60xi3Yn6J-QfyCeQ5op8Q2wca_enCXiZ3wSnMBbLLZB8ie4q5NcyPmHspsIAcQMaQt8EuIh8i19COoH-Gfgn9T4wxbjiHDCGHkW0ivyMfRr5KdDdRxcTnTN6CXkE_jv4ryQEMC-NmjO2Y35H7kdwl5A7kPYReZ2gGQ8c4gplg9ABjH2P-x9Qg09-iH2LkH656Ae0XuAZ5hvH3iE4grib2GLGzxNto36P9jXGS5DGy48gKUjH_OPIgoZNoDtpZNm9h8xoMMSgYtAhvQb8OfYThdegnGH4FQ8MYx7iT688zuoRZxLQYfYqxo0zexNR59MPoFzAiJAsYz5MtIO8lFMX8BvYz_Sjzj8Bb6Hswbcx_ibWDBJ5RrV7Da7eaquUXl-4ubdu2ZJUW2m41HkTRrxfTBSsVr6t-CovpVD4Vt91O3S7WbHdFxSt2MyhIcevSorW9tPVyblOZANIKSuU32q2V4o4-Mb7iK-U1Wo7dclwVyMSb7apyPdVrrASo4h2L6bjjtsu269mrD6h9K2pvV7UqqmjFm8q3q7Zv95R3GWpt0oNv_wNGk3lh3QMAAA.jpg?width=1280
-Volkswagen Vento GLI 350 TSI	https://assets.volkswagen.com/is/image/volkswagenag/vento24?Zm10PXBuZy1hbHBoYSZ3aWQ9MTkyMCZiZmM9b2ZmJjdhNzA=
 Volkswagen Virtus Exclusive 250 TSI	https://assets.volkswagen.com/is/image/volkswagenag/Imagen_24?Zm10PXBuZy1hbHBoYSZ3aWQ9MTkyMCZiZmM9b2ZmJjdhNzA=
 Peugeot 2008 GT T200	20260901-ft-2008.pdf	https://www.peugeot.com.ar/content/dam/peugeot/argentina/b2c/our-range/fichas-tecnicas/2008/20260901-ft-2008.pdf	f81bfa6e0dce9ea6e57ad8567061878deeb1874f7aa6ae5868933fa3a79bc106	2026-10-29
 Peugeot 2008 GT T200	20260901-ETIQUETAS-2008.pdf	https://www.peugeot.com.ar/content/dam/peugeot/argentina/b2c/our-range/etiquetas-de-consumo/2008/20260901-ETIQUETAS-2008.pdf	84dc49f67aaba1bd3f98d87df5105c1c437e543a12fd66699608495528428f96	2026-10-29
@@ -1168,12 +1158,9 @@ Kia Sportage X-Line 2.0 CRDi AWD	Kia Sportage X-Line NQ5 PE (01).jpg	CC BY 4.0	A
 Mitsubishi Outlander 2.5L GLS AT Full	https://www.mitsubishi-motors.com.ar/outlander_front-left_w85.webp
 RAM 1500 Laramie Night Edition	https://www.ram.com.ar/content/dam/ram/1500/my25/jellies-1500-laramie-ne/galeria-1/07-galeria.webp
 Kia Seltos LX 1.5 A/T	https://www.kia.com.ar/static/media/Seltos.f2b91729578469c9f1b5.webp
-DS 7 Plug-in Hybrid AWD 300 Pallas	DS 7 E-TENSE Rivioli Platinum Grey Metallic Unmarked (1).jpg	CC BY-SA 4.0	Damian B Oh	https://commons.wikimedia.org/wiki/File:DS_7_E-TENSE_Rivioli_Platinum_Grey_Metallic_Unmarked_(1).jpg
-BMW M340i xDrive M Performance	BMW G20 LCI M340i Black Sapphire Metallic (1).jpg	CC BY-SA 4.0	Damian B Oh	https://commons.wikimedia.org/wiki/File:BMW_G20_LCI_M340i_Black_Sapphire_Metallic_(1).jpg
 Peugeot 408 GT	2023 - Peugeot 408 GT hybride - 03.jpg	CC BY-SA 4.0	A.BourgeoisP	https://commons.wikimedia.org/wiki/File:2023_-_Peugeot_408_GT_hybride_-_03.jpg
 Audi Q2 40 TFSI quattro	Audi Q2 FL 1X7A0303.jpg	CC BY-SA 4.0	Alexander Migl	https://commons.wikimedia.org/wiki/File:Audi_Q2_FL_1X7A0303.jpg
 BMW X4 xDrive30i M Sport	BMW G02 LCI X4 xDrive 20i M Sport Phytonic Blue Metallic (1).jpg	CC BY-SA 4.0	Damian B Oh	https://commons.wikimedia.org/wiki/File:BMW_G02_LCI_X4_xDrive_20i_M_Sport_Phytonic_Blue_Metallic_(1).jpg
-Volvo XC60 T8 AWD Plus	Volvo XC60 T8 PHEV, Dassel (20260514-P1075277).jpg	CC BY-SA 4.0	Matti Blume	https://commons.wikimedia.org/wiki/File:Volvo_XC60_T8_PHEV,_Dassel_(20260514-P1075277).jpg
 Audi Q2 40 TFSI quattro	página del modelo: precio desde, origen, baúl	https://www.audi.com.ar/es/modelos/q2/q2/	leída en línea, sin hash	2026-10-29
 DS 7 Plug-in Hybrid AWD 300 Pallas	20260317-etiqueta-ds7etense.png	https://www.dsautomobiles.com.ar/content/dam/ds/argentina/etiquetas-de-consumo/20260317-etiqueta-ds7etense.png	6d119477f0540198a3b586d43c5809f4b8c1326feb08c5f8e1033645b5c2f955	2026-10-29
 MINI Countryman S ALL4 Favoured	página de la Countryman	https://www.mini.com.ar/es_AR/home/range/new-mini-countryman.html	leída en línea, sin hash	2026-10-29
@@ -1232,17 +1219,14 @@ BMW M2 Coupé	https://bmw.scene7.com/is/image/BMW/g87_stage_dsk_sl?qlt=90&wid=16
 BMW X6 xDrive40i M Sport Pro	BMW G06 LCI X6 xDrive40i M Sport Carbon Black Metallic (1).jpg	CC BY-SA 4.0	Damian B Oh	https://commons.wikimedia.org/wiki/File:BMW_G06_LCI_X6_xDrive40i_M_Sport_Carbon_Black_Metallic_(1).jpg
 Porsche 911 Turbo S Cabriolet	2025 Porsche 992 Turbo S convertible Auto Zuerich 2025 DSC 3268.jpg	CC BY-SA 4.0	Alexander Migl	https://commons.wikimedia.org/wiki/File:2025_Porsche_992_Turbo_S_convertible_Auto_Zuerich_2025_DSC_3268.jpg
 Porsche Cayenne Turbo GT	2024 Porsche Cayenne Coupe Turbo GT.jpg	CC BY-SA 4.0	Oleg Yunakov	https://commons.wikimedia.org/wiki/File:2024_Porsche_Cayenne_Coupe_Turbo_GT.jpg
-Porsche Macan GTS	Porsche Macan GTS (55021474436).jpg	CC BY-SA 4.0	Alexandre Prevot from Nancy, France	https://commons.wikimedia.org/wiki/File:Porsche_Macan_GTS_(55021474436).jpg
 Subaru All New WRX 2.4T Performance ES	https://www.subaru.com.ar/subaru/site/artic/20240718/imag/foto_0000000120240718133424/thumbnail_Subaru_WRX_Imagenes_Web-36.png
 Subaru All New Impreza 2.0 Limited ES	https://www.subaru.com.ar/subaru/site/artic/20250922/imag/foto_0000001620250922154127/Subaru_Impreza_Version_Touring-01.png
 Kia K4 Sedán GT-Line 2.0 A/T	https://www.kia.com.ar/static/media/k4-exterior-1.6ec3579f5b006e045df9.webp
 Hyundai Santa Fe 2.5 T-GDI 4WD	https://www.hyundai.com.ar/images/models/santafe2025/360/exterior/T2X/r20/05.webp
 Honda Civic Advanced Hybrid	https://autos.honda.com.ar/uploads/modelos/30/images/sliders/img_web_civic_hybrid_disenoexterior.jpg
 Citroën C5 Aircross MAX	https://www.citroen.com.ar/content/dam/citroen/argentina/c5/c5-aircross-2026/galeria-mosaico/2.png
-Peugeot 5008 GT	Peugeot 5008 C DSC 2949.jpg	CC BY-SA 4.0	Alexander Migl	https://commons.wikimedia.org/wiki/File:Peugeot_5008_C_DSC_2949.jpg
 Lexus NX 450h+	2024 Lexus NX 450h+ AWD, Electrify Expo Orlando.jpg	CC BY 4.0	Pokemonprime	https://commons.wikimedia.org/wiki/File:2024_Lexus_NX_450h+_AWD,_Electrify_Expo_Orlando.jpg
 Volkswagen T-Cross Highline 200 TSI	Flyer_TCross_MY27.pdf	https://www.volkswagen.com.ar/idhub/content/dam/onehub_pkw/importers/ar/modelos/t-cross/2027/Flyer_TCross_MY27.pdf	3bfdc18f6a10805c880d1b7a06ffa887f05221d1fc1bfe56b7da7d9cfcb352bc	2026-10-29
-Volkswagen T-Cross Highline 200 TSI	https://media.vw.mediaservice.avp.tech/media/fast/v3_yWTXWhbdRjG_-d3zvlHxK3OdU1da1fXJPaDNCcnOWkjZLJugkzceuHqRFw4Ofn3NDbJyU5O0g03HH7gLqw6vRiDOS-EyXSiiKPiwAneqgjKcILg5fCDiUMUp2KqV-_zwvPjfS-e58LPwuyEgsfmLtyI_yFvefh7hDjcEkI_K8yoE1YCTQgxz621huurzBMt5ccT3ZW0221lIi8M2u2Mbdkz6f913U3bvkp7XtfuE7EeKHQhYsd745P1RWzc2AnrLTd0G9NVVen4m8Zn7KJVcXLZSsWbdXKVmazjWIVqrujYFcuzHceddSuW4-Xu6NGXhO7W66KvWmgEi24uvxgGzajliVhlMZdfzlnCWH9F9CWisOb7Kiw3wvJSK4ttMr0BbRntBMnzjB8AD04wsQrfwU9MrTD9I5mrGB9hXCK_GXMaM0f-NPlPMV9DvsHsi8TSiDGwiP_C4Bj61xgPMvwU5gOIKbQbECOfQU4iX0VsQRSRcUbfY_QyiSOIo_A5-gGmzuLsw_wGuYnCO8iDyKP070c7SXyEeBrjfsxvMX9DvsLdiyS-JHkYNOjAIXgLc478MfI98QUSZD8yidwD-xn9DLmMXEF7Gf0K-k303zFG2PYhMoYcRAaM_oo8T-JxEorxK0zch-6hn0K_TqYfI4dxL8ZunGsUfqBwE7kX-Sgza8Quog9g6Jhp7jqO-T7mP0wOoLfQn2f4L7TrcDvyXcZSJMYRt5F8luQaqQDtGtqfGKfIvER-O9JDKmaeQz6N5qOtsWUHDDLQx4ANNeI7iO8jfgb9TvRhtm5AP83WNzHA2M5QlqEXGDqHcQzjA8wSps3ISSbuYfIr9FWmL2KMYrxOvkgswbbL8CRcZeoZ-Bj9IMYqpov5N8mgl623VbNb6-WpoZpRaeGR8q5dC3Z5LqhXUyu1arRUyhZtK7Wkav5SVCoWrJRbby25pSjsqJTnNlTolnYuzNu7yzvLdtmysim32StMVAua7dLedSjVjpQKa03fbfp1Vco6qUZQVfVQdWvtnqv00Hw25deDilsP3ZVldaStDnVU01MlO9VQkVt1I7erwv-s9ma9d-tfVl6ZTLkDAAA.webp
 Mercedes-Benz GLE 450 4MATIC AMG-Line	gle_450_4matic.pdf	https://nd-mediagallery2-public-production.s3.amazonaws.com/abcfd6c6336107ee639c8c3563f78f3c/gle_450_4matic.pdf	d7d029b0e4954dacf545ea223cf66c16636e62336ce884d1adc320a1029a7a39	2026-10-29
 Mercedes-Benz GLE 450 4MATIC AMG-Line	ABRIL.Lista-de-precios-sugeridos-al-publico-Mercedes-Benz-ABRIL-2026.pdf	https://www.16valvulas.com.ar/wp-content/uploads/2026/03/ABRIL.Lista-de-precios-sugeridos-al-publico-Mercedes-Benz-ABRIL-2026.pdf	7f61c6f2beb40a3d1fd36ccc2aeda820a66bc126d37b202a43d97bcb0e799273	2026-10-29
 Mercedes-Benz GLE 450 4MATIC AMG-Line	garantía	https://www.mercedes-benz.com.ar/services/warranty/	leída en línea, sin hash	2026-10-29
@@ -1378,7 +1362,6 @@ Volkswagen T-Cross Extreme 200 TSI	lanzamiento de la T-Cross Extreme (16 Válvul
 Volkswagen T-Cross Extreme 200 TSI	como-es-nuevo-t-cross-volkswagen-vende-argentina-n75387	https://eleconomista.com.ar/autos/como-es-nuevo-t-cross-volkswagen-vende-argentina-n75387	leída en línea, sin hash	2026-10-28
 Range Rover Evoque S	https://media.cdn-jaguarlandrover.com/api/v2/images/102859/w/640/h/360.jpg	https://www.landroverargentina.com/range-rover/range-rover-evoque/models-and-specifications
 BMW 220i Coupé	página 1 de https://www.bmw.com.ar/content/dam/bmw/marketLATAM/bmw_com_ar/descargas/2025/G42-2023-06_v1.pdf.coredownload.pdf
-Volkswagen T-Cross Extreme 200 TSI	página 1 de https://www.volkswagen.com.ar/idhub/content/dam/onehub_pkw/importers/ar/modelos/t-cross/2026/Flyer_TCross_MY26.pdf
 Haval H6 HEV	página 1 de https://gwm.com.ar/FT-H6-HEV.pdf
 Arcfox Koala S	https://arcfox.com.ar/wp-content/uploads/2025/01/Arcfox_Argentina_Menu_Miniatura_Kaola_S.png	https://arcfox.com.ar/arcfox-kaola-s/
 Arcfox S5	Arcfox αS5, Shenzhen Auto Show 2025 01.jpg	CC0	LKS1990	https://commons.wikimedia.org/wiki/File:Arcfox_%CE%B1S5,_Shenzhen_Auto_Show_2025_01.jpg
@@ -1388,8 +1371,6 @@ GAC S7	https://framerusercontent.com/assets/kqPa4xCtEeN8HPSnwqReZioqi8.jpg	https
 Leapmotor C10	Leapmotor C10 EREV Classic-Gala 2025 DSC 0779.jpg	CC BY-SA 4.0	Alexander-93	https://commons.wikimedia.org/wiki/File:Leapmotor_C10_EREV_Classic-Gala_2025_DSC_0779.jpg
 Lynk & Co 08	2023 Lynk & Co 08 EM-P.jpg	CC BY-SA 4.0	User3204	https://commons.wikimedia.org/wiki/File:2023_Lynk_%26_Co_08_EM-P.jpg
 Ora 03	2024 GWM Ora 03 400 in Coral Blue, 06-29-2024.jpg	CC0	Ethan Llamas	https://commons.wikimedia.org/wiki/File:2024_GWM_Ora_03_400_in_Coral_Blue,_06-29-2024.jpg
-BMW X2 xDrive20i M Sport	https://bmw.scene7.com/is/image/BMW/u10_ice_stage_dsk_fb?qlt=80&wid=1024&fmt=webp	https://www.bmw.com.ar/es/all-models/x-series/x2/caracteristicas.html
-BMW 430i Coupé M Sport	https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331rjFhnOqIbqCTe%25L3hTxVN0JeivOm0GM%25K9ZG10tfnZ1oEiyCIbH8OjnWzO1VJ00KE%25poKG5%25ioZO3qICmsO2B3i3UPIjedwdGQBDMztzOUeqhk7kPYMLoACtLvhJHFl7xpou%25KXCJDHSfWQluC%25V1PaXslfNEbnQrb10s9OaZvE4riIqgRscZwBE%254rxRtesxVZ857Mr8fRUgChZ%2595GvloRkEgp2XH5Azv6jQ%25gF82YDafv2xjmqn12u5DyLOEjxDqTJIsHT6L3uBr%254YJdSeZfc3uzVMR1KHSkNh5EJCVA0ogsu5NF4HvUDd0Kc%252Gnb4WxfjpiScP81D6wOxbUEqYtB89GsLmMKUiprJyaBGw6ZuTAmptYRS3yL67m5VdO5YCygNOzimlTv0ISyyX324B8tTQdjcett3azDxMsddnkq8kpYzOALUAZvkIFJGF8RABKupK%25ZFeWS6WmEKMPVYPyqWhbNmbMvPo90y9r7bHi4TiZy9%25wc31S8ifG%250hlXw8j7guGFe0PL5kiLSMfbYznQBLvmtUi56TMmQGZIYuaWiptvWcbpqHsix2md4WsiBO3qImvhz2vJdoVKjfbYE5IUyg19wtPoxvqkZdqfPHO7ptvYaSwN65eO%25uF4WsDnTNM3mlD2ERgvtb7GqBVxGWhcX826njl6JmADG	https://www.bmw.com.ar/es/all-models/4-series/4-series-coupe/caracteristicas.html
 Tesla Model Y Premium Long Range RWD	modely (especificaciones del Model Y Premium Long Range RWD)	https://www.tesla.com/es_ar/modely	leída en línea, sin hash	2026-11-20
 Tesla Model Y Premium Long Range RWD	configurador del Model Y: precio, colores y llantas	https://www.tesla.com/es_ar/modely/design	leída en línea, sin hash	2026-11-20
 Tesla Model Y Premium Long Range RWD	garantía del vehículo	https://www.tesla.com/es_ar/support/vehicle-warranty	leída en línea, sin hash	2026-11-20
@@ -1479,8 +1460,27 @@ Maxus T60	https://www.maxus.com.ar/images/Maxus---T-60-manual---1DX_4300.jpg	htt
 Jetour T2 i-DM	https://jetour.com.ar/wp-content/uploads/2026/05/Gris-4.png	https://jetour.com.ar/t2-hibrido/
 Kia K3 Sedán GT-Line 1.6 A/T	https://www.kia.com.ar/static/media/sedan-atributes-mobile.77f17449b08089a6b8ac.webp	https://www.kia.com.ar/k3-sedan
 JMC Grand Avenue	https://jmcargentina.com.ar/templates/yootheme/cache/88/draft_gls_01_diseno_revolucionario-88a7a732.webp	https://jmcargentina.com.ar/index.php/vehiculos/jmc-grand-avenue-gl-slx
-Nissan Sentra Exclusive CVT	https://www.nissan-cdn.net/content/dam/Nissan/ar/vehicles/sentra-mc24/versiones/colores/251014_sentra_exclusive_blanco.jpg
 Chevrolet S10 High Country	https://www.chevrolet.com.ar/content/dam/chevrolet/sa/argentina/espanol/vdc-collections/2025/pickups/s10/jelly-flyout-s10-my27.jpg
 Toyota Corolla Cross SEG HEV	https://media.toyota.com.ar/dfe8d188-9a15-4624-92f5-1154bce0a1ab.webp	https://www.toyota.com.ar/modelos/corolla-cross-hybrid
 Toyota Yaris Cross SEG HEV	https://media.toyota.com.ar/057bd110-e0f6-419e-a0c8-3937b4c074dc.webp	https://www.toyota.com.ar/modelos/yaris-cross-hybrid
 Peugeot 208 GT T200	https://www.peugeot.com.ar/content/dam/peugeot/argentina/b2c/our-range/208/my27/versiones-208-gt-my27.png	https://www.peugeot.com.ar/gama/208.html
+BAIC X55 II	https://baic.com.ar/wp-content/uploads/2024/07/BAIC-X55II-360-12.png	https://baic.com.ar/baic-x55-ii/
+Haval H7 4WD	https://gwm.com.ar/360/h7-4wd/gris-mate/32.webp	https://gwm.com.ar/modelos/h7
+Foton Tunland V7	https://foton.com.ar/wp-content/uploads/2026/07/pick-ups_v7-3.png	https://foton.com.ar/tunland-v7/
+Volkswagen Vento GLI 350 TSI	https://media.vw.mediaservice.avp.tech/media/fast/v3_02Tb2hbZRTG3_u7730jCutqt7bWrV23NO1W0yQ3adooV2lX7YpuVK3VKRhvkjdp2vzz9iaZm8gY4hyjsH3rBhMHMjc2FGGgiEwZAz-oH0RQv8w_MJyIA0FRmQqm-7RP5zyH8zw8B55z4Yaw6p7guckLv3f9re6Y-wEh9tWEMC8Ly697maohhJjlzmLZLejIYk0XurY0mmG3UYssat93I3bUToZvteHY2EQ4m23YbSLQIglTiMDBVvlkDYh16-peqeZ6bnkkpzP1QvtQNuHGxjJ2Ppm08zmdSmbiqaybyY_r6Fg8loxl43ZMu6mkvrvFviJMt1QSbblkuZp37Xjeq1b8WlYEMvXRVH1_VMg1H6It6HvFQkF76bKXXqjFsE8S9jCWMF7HWGXoAOTgCNtX4Cr8ynCT-wYYuU7kO-SHRNcjPyLRgTWCFSdxAmse6xTqLQKbGT-D2AZRun6j5xLyUTYdQp7HmsLahfEnBBieRq0SmCdwBOMdVCfKQU0TbCKa8DnmM5gvMPo4qp3ku6jnUfsxjsM1zKPIh7H-QB2j_0mC70EDzpM4x2gT6wuUQG0k-RpqBp5CLdEvMI7Rc5mebzD_QvZiXaXvA_quYd1AdaOqKI_-dtQ5gnsJaoa-ZvsUw59hHmDkCrKDyAZkHOkgp5BnsQYZ_RGVIPkPag8iS3cE8yzSxAqz-SC919nRyXDL8GE2_cvgT9DSb93yPcEhgg8x8CrGGwwexvgZ4yZyFfkmia2oLCrP2E2MAhu-xHifjQ9CN53r6YzCIl0PYHZh3ss992MuYZ6g522kQG5FPoJ8AplF1pCvIC9iOVg2vUcZ2AuH2PEV5grmacxfkFuIpJCnSIyjnqXvY9QwvAzfYs6hinAGLmGmkStYLtanWP9h7MO4KO4KTuyenHlsZnrXXOx2YN8O4q1QntSVRrEVxLKu-M780-mdO-ft9GS1lAs1izl_wYml7GhoQRcLC76TSkZDbqm24Dq-V9ehrFvWnutMzM_aU-mJtJ2ORu2QW2l9mV-sVpadPWukULma0yVPN4rLraGzezYWKpSqGbfkuc0l_dKyfrGuK1nt2KGy9t2c67sN7d1atTvMlvT_9qsQH90DAAA.webp	https://www.volkswagen.com.ar/es/modelos/vento.html
+Chery Himla	https://chery.com.ar/storage/uploads/version_color/476b0e1372b67fc9.98243639.webp	https://chery.com.ar/himla/
+BMW 430i Coupé M Sport	https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-7331pKAuhFqIbVBIHS9jBqH7TAJei1ZIjAOihIQBzcQt3aJDW2aK0De2VrtGZH9urxRtetFOZ857M7K1RUgChCrF5GvlolObgp2XHhpcv6jQ%25okW2YDafH6Ujmqn1%25YHDyLOEfu%25qTJIs1SIL3uBrEVcJdSeZG4NuzVMRJDdSkNh5ukyVA0ogSAqNF4HvVDB0Kc%252NlJ4Wxfj0XCcP81D4QAxbUEqcxk89GsLxY0UiprJ8kUGw6ZujwPptYRSDdb67m5VqztYCygNLajmlTv0J6HyX324uY0TQdjcFU73azDxKsIdnkq8WemzOALUPMrkIFJGbhRABKup9gaFeWS6iERKMPVYwX9WhbNmtipPo90y7r0bHi4TrCe9%25wc3ZmiiftxdRAhw178z5hhtECUkgu77slGAlWbCrXpFXVclZQ6KQANXRaYWaDVQ5nmPn9JagOybOiGnvIT9IgcO2B3iBSoIjedweViBDMztLmAeqKRGZIXRu3mzzOSGrt3v7ifG%25nClXw8jK4oXBUYR2zByXql5tkATjHdMsqUi5pXJ9SGZIaoLkNF1cGa8w0%25lx2tdF4Ws8wSRCzgqHyAL5lQa7sYJNbjWNR7ron3aJ9Ss4trb4gxmZNzOSFjr3PjLIoKGTXCnjRp9cPrcYBLgvy2oysXDSTQLDrg2jCil6JM0U6	https://www.bmw.com.ar/es/all-models/4-series/4-series-coupe/caracteristicas.html
+JAC T9	https://jacargentina.com.ar/wp-content/uploads/2025/11/galeria-T9_0000s_0006_T9-EX-004_derecha.jpg	https://jacargentina.com.ar/modelos/jact9/
+Omoda 5	https://www.omodajaecoo.com.ar/omoda5.pdf	https://www.omodajaecoo.com.ar/
+Omoda E5	https://www.omodajaecoo.com.ar/omoda5-ev.pdf	https://www.omodajaecoo.com.ar/
+BMW X2 xDrive20i M Sport	https://prod.cosy.bmw.cloud/bmwweb/cosySec?COSY-EU-100-73317K9wt0u4fXBIUEL3huKrTRJeiPlsUgpn0WNR10m7illZy%25i1lz0UswTaB9%25UnpqyBLayV3WJYw1pZSJeAuO30hd3KM4eJOiwWNRbsj43aJDW2aKafagbjmqn1n%255DyLOEfK9qTJIs1ywL3uBrU1PJdSeZGjNuzVMRpP7SkNh5ukyVA0ogSAqNF4HvVaA0Kc%252NmJ4Wxfj0i7cP81D4GSxbUEqgmP89GsLvS6UiprJ2CrGw6Zuj8JptYRS30b67m5VdQ8YCygNza%25mlTv0kzjyX324BwwTQdjce0i3azDxzG6dnkikVdb65XYcrW672pST68YgMDNRUQvwFrDwCGy2os4N8wWHLBDFBfpCb9EiyEjZtUscC4D5gvrt3H9NvJ7Q6TeJnvzBLlFSrWwmfRtKV04uzH5CpLn6Ui5Bo0aVo7UwFyjmBLViuADOPJEFZz	https://www.bmw.com.ar/es/all-models.html
+BMW M340i xDrive M Performance	https://content.presspage.com/uploads/3243/1a17e92b-568f-465e-a68a-b93651b2e046/P90479583_highRes_the-new-bmw-m340i-xd.jpg	https://www.press.bmwgroup.com/argentina/article/detail/T0429858ES
+Volkswagen T-Cross Extreme 200 TSI	https://cdn.vwfslm.com/vehicles/volkswagen/t-cross/BF3XN3/color-F14-0QA1-five-six.webp	https://www.vw.com.br/pt/configurador.html/__app/t-cross--carline-.app
+Nissan Sentra Exclusive CVT	https://www.nissan-cdn.net/content/dam/Nissan/ar/vehicles/sentra-mc24/versiones/colores/251014_sentra_exclusive_blanco.jpg	https://www.nissan.com.ar/vehiculos/nuevos/sentra/versiones.html
+Volkswagen T-Cross Highline 200 TSI	https://media.vw.mediaservice.avp.tech/media/fast/v3_yWTXWhbdRjG_-d3zvlHxK3OdU1da1fXJPaDNCcnOWkjZLJugkzceuHqRFw4Ofn3NDbJyU5O0g03HH7gLqw6vRiDOS-EyXSiiKPiwAneqgjKcILg5fCDiUMUp2KqV-_zwvPjfS-e58LPwuyEgsfmLtyI_yFvefh7hDjcEkI_K8yoE1YCTQgxz621huurzBMt5ccT3ZW0221lIi8M2u2Mbdkz6f913U3bvkp7XtfuE7EeKHQhYsd745P1RWzc2AnrLTd0G9NVVen4m8Zn7KJVcXLZSsWbdXKVmazjWIVqrujYFcuzHceddSuW4-Xu6NGXhO7W66KvWmgEi24uvxgGzajliVhlMZdfzlnCWH9F9CWisOb7Kiw3wvJSK4ttMr0BbRntBMnzjB8AD04wsQrfwU9MrTD9I5mrGB9hXCK_GXMaM0f-NPlPMV9DvsHsi8TSiDGwiP_C4Bj61xgPMvwU5gOIKbQbECOfQU4iX0VsQRSRcUbfY_QyiSOIo_A5-gGmzuLsw_wGuYnCO8iDyKP070c7SXyEeBrjfsxvMX9DvsLdiyS-JHkYNOjAIXgLc478MfI98QUSZD8yidwD-xn9DLmMXEF7Gf0K-k303zFG2PYhMoYcRAaM_oo8T-JxEorxK0zch-6hn0K_TqYfI4dxL8ZunGsUfqBwE7kX-Sgza8Quog9g6Jhp7jqO-T7mP0wOoLfQn2f4L7TrcDvyXcZSJMYRt5F8luQaqQDtGtqfGKfIvER-O9JDKmaeQz6N5qOtsWUHDDLQx4ANNeI7iO8jfgb9TvRhtm5AP83WNzHA2M5QlqEXGDqHcQzjA8wSps3ISSbuYfIr9FWmL2KMYrxOvkgswbbL8CRcZeoZ-Bj9IMYqpov5N8mgl623VbNb6-WpoZpRaeGR8q5dC3Z5LqhXUyu1arRUyhZtK7Wkav5SVCoWrJRbby25pSjsqJTnNlTolnYuzNu7yzvLdtmysim32StMVAua7dLedSjVjpQKa03fbfp1Vco6qUZQVfVQdWvtnqv00Hw25deDilsP3ZVldaStDnVU01MlO9VQkVt1I7erwv-s9ma9d-tfVl6ZTLkDAAA.webp	https://www.volkswagen.com.ar/es/modelos/nuevo-t-cross.html
+Changan CS55 Plus	https://changan.com.ar/360/img3-cs55.png	https://changan.com.ar/modelos/cs55
+Porsche Macan GTS	configurador de Porsche Argentina, escena de estudio (render pictures.porsche.com)	https://configurator.porsche.com/es-AR/mode/model/95BBW1?viz-environment=studio
+Ford Everest Titanium 2.3L EcoBoost	https://www.ford.com.ar/content/dam/na/ford/es_ar/nameplate/everest/2026/model-walk/far-everest-model-walk-titanium-desk.png	https://www.ford.com.ar/suvs/everest/
+DS 7 Plug-in Hybrid AWD 300 Pallas	https://www.dsautomobiles.com.ar/content/dam/ds/argentina/home/slider-financiacion/financiacion-ds7.jpg	https://www.dsautomobiles.com.ar/
+Peugeot 5008 GT	https://www.peugeot.com.ar/content/dam/peugeot/argentina/b2c/our-range/bbc/5008/bbc-5008.png	https://www.peugeot.com.ar/
+Volvo XC60 T8 AWD Plus	https://wizz.volvocars.com/images/2027/246/exterior/studio/threeQuartersFrontRight/transparent_exterior-studio-threeQuartersFrontRight_33037A2621587D2BC7A4C0A61470557DC4CC910E.png	https://www.volvocars.com/ar/build/xc60-hybrid/
