@@ -240,7 +240,7 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
 - **El mejor se marca con una copa y la palabra «Mejor»**, no con una estrella (2026-11-05, pedido de Mati: la estrella se lee como puntaje o favorito). Sale de `MEJOR_HTML` en `index.html`; la clase sigue siendo `.mejor-sel` (la usan los tests) y la explicación de cada caso va en el `title`. Donde estos textos dicen «★» se lee la copa.
 - **La barra resumen NO es sticky** — decisión explícita del usuario.
 - **La barra del sitio no se esconde nunca** (2026-11-17, issue #200: el primer "Comparar" escondía el logo y no quedaba cómo volver al
-  inicio). El título grande, la bajada y la cota van solo en Ayudame a elegir; en las demás vistas el `h1` queda para los lectores de pantalla.
+  inicio). El título grande y la bajada van solo en Ayudame a elegir (la cota «268 autos» se sacó el 2026-12-06, issue #261: repetía la bajada); en las demás vistas el `h1` queda para los lectores de pantalla.
 - **Dropdown de Marca/Modelo en `position:static`**, no `absolute` (quedaba recortado).
 - El **indicador de percentiles** (una barra rojo → amarillo → verde al pie de la celda, cuyo
   largo es el percentil; reemplazó a los 4 cuadraditos el 2026-10-07, pedido del usuario). Con 2
@@ -413,7 +413,7 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   encabezado de la Tabla (`.th-nombre`, 17 a 20 px) recibe el toque en 24 px con un `::before` absoluto, sin cambiar el alto del encabezado
   ni el `top` de `compactarThead`; «Desde … N versiones» va en `<small>` como los pesos y la fecha (en `<span>` salía más grande que ellos) y
   sin «·»; «Tamaño a escala» y «Fotos lado a lado» tienen un triángulo que gira al abrir (el `display:flex` del `<summary>` lo había sacado);
-  la bajada de Ayudame a elegir dice «Respondé 5 preguntas y te sugerimos N autos…». `zonas-tactiles.spec.js` y `cuarta-pasada.spec.js`.
+  la bajada de Ayudame a elegir dice «Respondé 5 preguntas y te sugerimos N autos…» (desde el issue #261, «Marcá lo que buscás en un auto y te sugerimos las mejores opciones. Podés saltear lo que no te importe.», sin «Ver la tabla», y «Empezar de nuevo» es un `ficha-btn`). `zonas-tactiles.spec.js` y `cuarta-pasada.spec.js`.
   **Propuestas aprobadas por Mati (mismo día):** el botón de ayuda dice «Cómo leer los datos» (sirve a la Tabla y al Ranking), el título
   es «Elegí tu 0 km» y la barra de las páginas que arma `herramientas-paginas.py` en el celular es como `#barra`: logo y «Más» (un `<details>`,
   Esc lo cierra) en una fila y las pestañas debajo; Novedades y Quién hace esto se marcan con `aria-current`. `barra.spec.js`.
@@ -742,7 +742,7 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
 - **Tres filtros que se arman solos** (2026-11-07, pedido de Mati): en Ayudame a elegir, debajo del uso y el enchufe, hay tres filtros de casillas que las
   respuestas dejan armados y que se pueden cambiar a mano (`elegirResp.seg`, `.prop`, `.carro`; lista separada por comas, `''` = me da igual; `elegirNorm` aplica lo
   sugerido a los que no se tocaron, `segMan` y `propMan` marcan los tocados y «Volver a la sugerencia» los suelta).
-  **Tamaño (A a D)**: «Me da igual» deja los cuatro; «Con niños» los cuatro (decisión de Mati del 2026-11-07: los límites los ponen las plazas y el ISOFIX, como en la regla del 1/11); «Adulto atrás» C y D; 6 o 7 plazas, los cuatro (issue #184: el filtro de plazas ya garantiza los asientos; solo D dejaba afuera a la Spin y al Aircross de 7). La D incluye los muy grandes (`SEG_ABCD`). El
+  **Tamaño (A a D)**: desde el 2026-12-06 (issue #261, pedido de Sebastián) arranca sin nada tildado y con la casilla «Me da igual», como el tipo de auto y la propulsión (`''` = me da igual; los cuatro tildados guardados se migran a `''`); «Con niños», me da igual (decisión de Mati del 2026-11-07: los límites los ponen las plazas y el ISOFIX, como en la regla del 1/11); «Adulto atrás» C y D; 6 o 7 plazas, me da igual (issue #184: el filtro de plazas ya garantiza los asientos; solo D dejaba afuera a la Spin y al Aircross de 7). La D incluye los muy grandes (`SEG_ABCD`). El
   segmento de al lado queda como «casi» («Otro tamaño (chico)»); sin segmento en la tabla, «No informa su tamaño». **Propulsión**: con dónde cargar, ciudad = EV y
   ciudad y ruta o mucha ruta = PHEV; «No sé» PHEV, que sirve con o sin enchufe; sin responder el enchufe, me da igual (desde el 2026-11-21); sin carga, HEV (no depende de cargadores); tierra y trabajo, me da igual (casi no hay híbridos 4x4 ni pickups híbridas).
   **Nunca se sugiere mild-hybrid ni nafta**, pero se pueden tildar a mano. La propulsión elegida **excluye**, no solo prioriza (el puntaje por propulsión sigue
@@ -757,11 +757,12 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   Lenguaje: «silla de ruedas», nunca «discapacitado». `movilidad.spec.js`.
 - **Arranca vacío** (2026-11-21, auditoría de UX con Impeccable, decisión de Mati): lo marcado se lee como recomendación, y el arranque
   viejo (5 plazas, «Con niños», «Ciudad y ruta», «No sé» y el presupuesto más barato) dejaba sugeridos enchufables sin que nadie los pidiera.
-  `ELEGIR_INICIAL` no marca nada ('' = sin responder; `ELEGIR_ENCHUFE['']`, `ELEGIR_USO['']` y `ELEGIR_FILAS['']` son neutros) y, mientras
-  la persona responda menos de `ELEGIR_MIN_RESP` (2) preguntas con algo que no sea «Me da igual» (`elegirRespondidas`), la lista se llama
-  **«Los más vendidos»**: los que cumplen lo marcado, ordenados por la fila Patentamientos 2026 (sin repetir dos de la misma marca con la
-  misma cifra compartida, como los BJ30), con la cifra en la tarjeta y una nota que pide responder. Las respuestas guardadas en el navegador
-  se respetan. `elegir-vacio.spec.js`.
+  `ELEGIR_INICIAL` no marca nada ('' = sin responder; `ELEGIR_ENCHUFE['']`, `ELEGIR_USO['']` y `ELEGIR_FILAS['']` son neutros).
+  **Sin las tres preguntas clave no se sugiere nada** (2026-12-06, issue #261, decisión de Sebastián; reemplaza a «Los más vendidos»):
+  cinco preguntas arrancan en «Me da igual» y tres no tienen esa opción: cuántos pasajeros, el uso y si puede cargarlo (`ELEGIR_CLAVE`,
+  `elegirFaltan`). Hasta que las tres estén respondidas, debajo de «Te sugerimos» va solo un cartel (`.elegir-faltan`) que nombra las que
+  faltan, sin autos ni barra del pie. No se supone ninguna respuesta: sin el uso y el enchufe la lista se ordenaría casi solo por respaldo.
+  Las respuestas guardadas en el navegador se respetan. `elegir-vacio.spec.js`.
 - **Presupuesto con deslizador** (2026-11-01, pedido de Mati): «¿Cuánto querés gastar?» ya no son franjas sino un deslizador de dos mangos
   (de a USD 1.000, con los pesos al BNA al lado y la cantidad de autos con precio). Desde el 2026-11-21 arranca en «Me da igual el precio», con el rango más bajo a la vista y apagado (`presuInicial()`, unos 12
   autos que cumplen lo demás): al destildarlo, queda ese. **Arrastrar la barra del medio traslada todo el rango con el ancho en dólares fijo** (`presuTrasladar`; hasta el 2026-11-08 estiraba
@@ -787,7 +788,7 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   («Ver todos sus datos en la tabla», «Sumar a mi comparación» y «Comparar con…») llevan a la **vista Tabla** (`mostrarVista('tabla')`) también cuando se abrió
   desde Ayudame a elegir, Grupos o Ranking; antes cerraban la ventana y dejaban la pantalla anterior (`ficha-ver-tabla.spec.js`).
 - **Navegación de Ayudame a elegir** (2026-11-15, issue #192, pedido de Sebastián): **(1)** en la computadora (≥ 900 px) y solo en esa vista, el
-  encabezado sigue los bordes de la columna de `.elegir` (1100 px), con título, bajada y cota centrados; desde el 2026-11-17 (issue #200) el
+  encabezado sigue los bordes de la columna de `.elegir` (1100 px), con título y bajada centrados; desde el 2026-11-17 (issue #200) el
   encabezado sigue esa columna en todas las vistas (la tabla, debajo, sigue a todo el ancho). **(2)** Ayudame a elegir vuelve al lugar donde estaba, se vuelva con Atrás o con la pestaña:
   `mostrarVista` anota `elegirY` al salir y lo repone al entrar, y `pasoHist` crea el paso nuevo con la página por un instante en `elegirY`,
   porque Chrome anota el scroll de un paso recién cuando se crea el siguiente y lo repone después del popstate. **(3)** «Empezar de nuevo»
