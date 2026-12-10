@@ -318,7 +318,7 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   **Las marcas también arrancan sin tildar** (2026-12-10, pedido de Mati: había que tocar «Ninguna» antes de elegir una): sin tildar ninguna
   entran todas (`selectedBrands` vacío; `matchesFacets` y `simHabilitar` lo respetan), el botón dice «Todas las marcas (57)», una ayuda lo
   explica y «Destildar todas» (`#brandAllBtn`) aparece cuando hay alguna tildada. Ya no hay «Todas» ni «Ninguna». La lista es compacta: cada
-  marca ocupa 38 px (antes 46) y el logo mide 24 px (antes 12). Los demás filtros del panel siguen arrancando con todo tildado.
+  marca ocupa 41 px (antes 46) y el logo, hasta 33 px de alto (antes 12; ver «Claro, oscuro y sin margen»). Los demás filtros del panel siguen arrancando con todo tildado.
 - **Presupuesto** en el selector: rango en USD sobre `PRECIO_CMP`, con su equivalente en pesos a la
   vista. Los autos sin ningún precio publicado entran por defecto (tilde aparte): no esconder un auto
   porque falte el dato.
@@ -1078,15 +1078,38 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
 - **Logos oficiales de la marca, sin modificarlos, o de Wikimedia Commons con licencia libre** (decisión de Mati del 2026-11-02, issue #124: no le
   preocupan las licencias de marca). Se prefiere el de Commons cuando existe y es el vigente; si no, el que publica la marca (kit de prensa o su sitio). Cada
   uno se anota en `logos-fuentes.tsv` con su `origen` (`commons` u `oficial`), y el cartel dice «Logo: Wikimedia Commons, dominio público» o «Logo oficial de la marca».
-  **Lo único que no se hace es recortar, recolorear ni redibujar un logo** (a un SVG sin `viewBox` solo se le agrega). Ese día entraron 33 de las 40 marcas que
+  **Lo único que no se hace es recolorear, invertir ni redibujar un logo** (el margen vacío sí se recorta: ver «Claro, oscuro y sin margen»). Ese día entraron 33 de las 40 marcas que
   faltaban (24 de Commons y 9 oficiales: GAC, Changan, Skywell, Chevrolet, Nissan, Stelato, DFSK, Forthing y JMC, más Maxus). Los blancos o claros llevan `osc: true` (placa oscura).
   Dudas: Peugeot, Porsche y DS solo tienen el logotipo con letras (no el escudo); Honda, el logotipo y no la H; Fiat, el roundel de 2006; JMC trae un cartel de
   «15 años en Argentina»; Skywell, solo el símbolo. **Todas las marcas tienen logo** (JMEV entró el 2026-11-09, pedido de Mati: logo oficial de `jmevargentina.com.ar/JMEV-Logo.png`, 600×338 con fondo transparente; no está en Commons y `jmev.com.cn` no abre por un certificado inválido: se encontró abriendo el sitio argentino con el navegador integrado y leyendo los `<img>` de la página). El 2026-11-09 (pedido de Mati) entraron Arcfox (vertical del sitio oficial, arcfox.com.ar), Rely
   (relyargentina.com.ar; es blanco, `osc`), smart y Subaru (Commons, dominio público; el vigente de Subaru con 13 imágenes embebidas sigue descartado: va `Subaru logo.svg`) y SWM, con el
   **emblema de Shineray** de shineray.com.ar (SWM no publica un logo propio en su importador: dudoso, cambiarlo si aparece). **Las marcas salen en orden alfabético** (filtro Marca,
   Concesionarios, y en Grupos los grupos y las marcas de cada grupo). **Regla general** (`ordenarLista`, pedido de Mati del 2026-11-09): una lista de más de 6 elementos va alfabética; con 6 o menos, por popularidad (unidades patentadas en 2026, `popularidadMarca`). Con un grupo filtrado, la lista de Marca muestra solo las marcas de ese grupo. Las ventas siguen por unidades).
-- Un grupo usa el logo de su marca solo si es el mismo logo. Los logos van sobre placa
-  blanca en los dos temas (`--logo-fondo`); los blancos (Soueast), sobre `--logo-fondo-osc`.
+- Un grupo usa el logo de su marca solo si es el mismo logo.
+- **Claro, oscuro y sin margen** (2026-12-10, pedido de Mati; reglas generales en el skill personal **`logos-e-isologos`**, que manda sobre
+  esta sección). Reemplaza la placa blanca en los dos temas, que contradecía lo que Mati enseñó con el manual de kamiPay:
+  - **Una versión por fondo.** `LOGOS[k].f` es la versión de la marca para fondo claro y `LOGOS[k].fo` la de fondo oscuro, como la publica
+    la marca (manual, kit de prensa, sitio oficial o Commons), anotadas en `logos-fuentes.tsv` (`logos/<k>-oscuro.*`). `logoHTML` pone las dos
+    (`.lg-c`, `.lg-o`) y el tema muestra una; al imprimir va la clara. Ford y BAIC usan el mismo logo en los dos fondos (`fo` = `f`). Rely solo
+    publica la blanca (`osc`, placa oscura en el tema claro).
+  - **Placa blanca solo en el tema oscuro y solo para las marcas sin versión oscura** (27 al 2026-12-10: Chery, Haval, Tank, MG, Omoda, Jetour,
+    Toyota, Honda, Mitsubishi, Mercedes-Benz, Porsche, RAM, DS, Volkswagen, Volvo, Land Rover, smart, Suzuki, Subaru, Tesla, Forthing, Arcfox,
+    JMEV, SWM y los grupos SAIC, Seres y Skyworth). En varias la marca publica la versión oscura con otra composición (Land Rover sin
+    el óvalo, smart sin el símbolo, Mercedes solo letras, Jetour y Forthing con eslogan) o como un filtro CSS de su sitio (Mitsubishi): no
+    se usa. Si aparece la versión oficial, se suma como `fo`.
+  - **Sin margen propio**: `node herramientas-logos.js` recorta el aire vacío de cada archivo (SVG: el `viewBox`; PNG: la imagen) y deja 1%;
+    `--check` lo verifica (lo corre `logos.spec.js`). No recorta un SVG que dibuja con un `<symbol>` con `viewBox` propio (Omoda).
+    Los PNG van a 200 px de alto como máximo (`sips --resampleHeight 200`).
+  - **Tamaño parejo**: `logoMedida` da a cada logo un alto según su proporción (`LOGOS[k].r` y `ro`, ancho/alto del archivo ya recortado):
+    alto de la caja × proporción^-0,4, nunca menos de la mitad, sin pasar el ancho de la caja (`LOGO_CAJA`). Al cambiar un archivo, se
+    vuelve a anotar su proporción: `logos.spec.js` falla si no coincide.
+  - Cambiaron de identidad en esta tanda (la vigente de la marca): Fiat (letras FIAT), Peugeot (escudo del león), Dongfeng (DONGFENG en letras
+    latinas), Ora (ORA con GWM chico), JAC (JAC MOTORS), Geely (horizontal), Porsche (letras negras), Foton (sin los caracteres chinos),
+    BAIC (solo «BAIC», el de baic.com.ar, que la marca usa sobre fondo claro y oscuro).
+  - **Sin la parte en chino** (pedido de Mati, el mismo día): cuando el logo trae el nombre en letras latinas y al lado el nombre en chino, se
+    saca la parte en chino. Seres y Skyworth (archivos de Commons) quedaron sin sus caracteres; en los demás se eligió la versión oficial sin
+    ellos. **Sin fondo propio**: el rectángulo negro de Stelato y el cartel de «15 años en Argentina» de JMC se sacaron del archivo; los dos
+    logos (plateado y rojo) se ven en los dos temas.
 - Un SVG sin `viewBox` no escala dentro de `<img>`: se le agrega con su ancho y alto.
   `tests/e2e/logos.spec.js` falla si un logo no está anotado, si un SVG trae scripts o
   recursos externos, o si alguno queda roto en pantalla.
