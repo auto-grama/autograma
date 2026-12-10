@@ -59,7 +59,6 @@ test.describe('similares en el selector', () => {
     const base = 'Lynk & Co 06';
     await page.click('#openModalBtn');
     await page.click('#brandDropdownBtn');
-    await page.click('#brandNoneBtn');
     await page.locator('#brandList input[data-val="Lynk & Co"]').check();
     await page.click('#modelDropdownBtn');
     for (const c of CARS.filter(c => c.brand === 'Lynk & Co' && c.name !== base))

@@ -104,7 +104,6 @@ test.describe('selector de autos', () => {
   test('mientras no se tilda un modelo, lo elegido sigue a los filtros', async ({ page }) => {
     await page.click('#openModalBtn');
     await page.click('#brandDropdownBtn');
-    await page.click('#brandNoneBtn');
     await page.locator('#brandList input[data-val="DFSK"]').check();
     const dfsk = CARS.filter(c => c.brand === 'DFSK').length;
     await expect(page.locator('#compareCount')).toHaveText(String(dfsk));
@@ -120,13 +119,35 @@ test.describe('selector de autos', () => {
     await expect(columnasVisibles(page)).toHaveCount(N);
   });
 
-  test('sin marcas elegidas no se puede comparar', async ({ page }) => {
+  // 2026-12-10, pedido de Mati: las marcas arrancan sin tildar (había que tocar «Ninguna» para elegir una) y sin tildar entran todas.
+  test('las marcas arrancan sin tildar; tildar una filtra y «Destildar todas» vuelve a todas', async ({ page }) => {
     await page.click('#openModalBtn');
     await page.click('#brandDropdownBtn');
-    await page.click('#brandNoneBtn');
-    await expect(page.locator('#compareCount')).toHaveText('0');
-    await expect(page.locator('#compareBtn')).toBeDisabled();
-    await expect(page.locator('#brandDropdownBtn')).toContainText('Ninguna marca');
+    await expect(page.locator('#brandList input:checked')).toHaveCount(0);
+    await expect(page.locator('#brandDropdownBtn')).toContainText('Todas las marcas');
+    await expect(page.locator('#brandAyuda')).toBeVisible();
+    await expect(page.locator('#brandAllBtn')).toBeHidden();
+    await page.locator('#brandList input[data-val="BYD"]').check();
+    await expect(page.locator('#brandDropdownBtn')).toContainText('BYD');
+    await expect(page.locator('#compareCount')).toHaveText(String(CARS.filter(c => c.brand === 'BYD').length));
+    await expect(page.locator('.filtro-activo')).toContainText('Marca: BYD');
+    await page.click('#brandAllBtn');
+    await expect(page.locator('#brandList input:checked')).toHaveCount(0);
+    await expect(page.locator('#brandDropdownBtn')).toContainText('Todas las marcas');
+    await expect(page.locator('#compareCount')).toHaveText('0');   // sin filtros, el panel no tilda ningún modelo (issue #214)
+  });
+
+  test('la lista de marcas es compacta y con logos legibles', async ({ page }) => {
+    // Antes cada marca ocupaba 46 px (49 en el celular) y el logo medía 12 px.
+    await page.click('#openModalBtn');
+    await page.click('#brandDropdownBtn');
+    const m = await page.locator('#brandList label').evaluateAll(ls => ls.slice(0, 10).map(l => ({
+      alto: l.getBoundingClientRect().height, logo: l.querySelector('.logo img') ? l.querySelector('.logo img').getBoundingClientRect().height : null })));
+    for (const x of m){
+      expect(x.alto).toBeLessThanOrEqual(40);
+      expect(x.alto).toBeGreaterThanOrEqual(24);   // zona táctil de WCAG 2.5.8
+      if (x.logo != null) expect(x.logo).toBeGreaterThanOrEqual(20);
+    }
   });
 
   test('elegir una marca compara solo sus modelos y esconde el título grande', async ({ page }) => {
@@ -134,7 +155,6 @@ test.describe('selector de autos', () => {
     const esperados = CARS.filter(c => c.brand === marca);
     await page.click('#openModalBtn');
     await page.click('#brandDropdownBtn');
-    await page.click('#brandNoneBtn');
     await page.locator('#brandList input[data-val="DFSK"]').check();
     await expect(page.locator('#compareCount')).toHaveText(String(esperados.length));
     await page.click('#compareBtn');

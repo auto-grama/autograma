@@ -142,7 +142,6 @@ test.describe('vista ranking', () => {
     const esperados = CARS.filter(c => c.brand === marca).map(c => c.name);
     await page.click('#openModalBtn');
     await page.click('#brandDropdownBtn');
-    await page.click('#brandNoneBtn');
     await page.locator(`#brandList input[data-val="${marca}"]`).check();
     await page.click('#compareBtn');
     await abrirRanking(page);
