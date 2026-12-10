@@ -1165,8 +1165,12 @@ document.documentElement.classList.add('esperando-letra');setTimeout(function(){
   .logo img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain}
   .logo-grupo{height:30px;max-width:140px}
   .logo-marca{height:20px;max-width:100px;margin-right:4px}
-  .logo-hueco{display:inline-flex;align-items:center;width:72px;margin:0 6px 0 2px;vertical-align:middle}  /* mismo lugar con o sin logo: los nombres quedan alineados */
-  .logo-lista{height:16px;max-width:72px;padding:2px 4px}
+  .logo-hueco{display:inline-flex;align-items:center;width:104px;margin:0 4px 0 2px;vertical-align:middle}  /* mismo lugar con o sin logo: los nombres quedan alineados */
+  .logo-lista{height:30px;max-width:104px;padding:3px 6px}
+  /* Lista de marcas (2026-12-10, pedido de Mati): con 10 px arriba y abajo cada marca ocupaba 46 px y el logo medía 12. Ahora
+     el logo mide 24 y la marca 38 px de alto (sigue arriba de los 24 px de zona táctil de WCAG 2.5.8). */
+  #brandList label{padding:4px 8px}
+  .dropdown-ayuda{font-size:.75rem;color:var(--ink-2);flex:1 1 200px}
   .grupo-marca-cab{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
   .grupo-rel{font-size:.75rem;font-weight:700;background:var(--chip-bg);color:var(--ink-2);border-radius:10px;padding:1px 8px;vertical-align:1px}
   .grupo-det,.grupo-imp{font-size:.74rem;line-height:1.45;color:var(--ink)}
@@ -2123,8 +2127,8 @@ input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--byd-blue)}
           <button class="dropdown-btn" id="brandDropdownBtn" type="button">Todas las marcas ▾</button>
           <div class="dropdown-panel" id="brandPanel" style="display:none;">
             <div class="dropdown-actions">
-              <button class="mini-btn" id="brandAllBtn" type="button">Todas</button>
-              <button class="mini-btn" id="brandNoneBtn" type="button">Ninguna</button>
+              <span class="dropdown-ayuda" id="brandAyuda">Tildá las marcas que querés ver. Sin tildar ninguna, entran todas.</span>
+              <button class="mini-btn" id="brandAllBtn" type="button" hidden>Destildar todas</button>
             </div>
             <div class="dropdown-list" id="brandList"></div>
           </div>
@@ -3706,7 +3710,7 @@ function simHabilitar(i){
   panelSigueFiltros = false;
   const antes = CARS.map((_, k) => matchesFacets(k));
   const c = CARS[i];
-  selectedBrands.add(c.brand);
+  if (selectedBrands.size) selectedBrands.add(c.brand);   // sin marcas tildadas ya entran todas
   selectedSegments.add(segLabel(c));
   selectedBodies.add(c.body);
   selectedProps.add(c.type);
@@ -3982,7 +3986,7 @@ function ordenarLista(items, nombre, pop){
   const alfa = (a, b) => nombre(a).localeCompare(nombre(b), 'es', { sensitivity: 'base' });
   return items.slice().sort(items.length > 6 ? alfa : (a, b) => pop(b) - pop(a) || alfa(a, b));
 }
-let selectedBrands = new Set(BRANDS);
+let selectedBrands = new Set();   // sin tildar ninguna = todas las marcas (2026-12-10, pedido de Mati)
 let selectedSegments = new Set(SEGMENTS);
 let selectedBodies = new Set(BODIES);
 let selectedProps = new Set(PROPS);
@@ -4017,7 +4021,7 @@ function precioConVersiones(){
 function matchesFacets(i){
   const car = CARS[i];
   const seg = segLabel(car);
-  return selectedBrands.has(car.brand)
+  return (!selectedBrands.size || selectedBrands.has(car.brand))
       && selectedSegments.has(seg)
       && selectedBodies.has(car.body)
       && selectedProps.has(car.type)
@@ -4076,7 +4080,7 @@ function pintarFiltrosActivos(){
   if (!box) return;
   const chips = [];
   const faceta = (sel, todos, nombre, btn, txt) => { if (sel.size < todos.length) chips.push([btn, nombre + ': ' + txt([...sel])]); };
-  faceta(selectedBrands, BRANDS, 'Marca', 'brandAllBtn', v => v.length <= 2 ? v.join(' y ') : v.length + ' marcas');
+  if (selectedBrands.size) chips.push(['brandAllBtn', 'Marca: ' + (selectedBrands.size <= 2 ? [...selectedBrands].join(' y ') : selectedBrands.size + ' marcas')]);
   faceta(selectedGrupos, GRUPOS, 'Grupo', 'grupoAllBtn', v => v.length <= 2 ? v.join(' y ') : v.length + ' grupos');
   faceta(selectedStatus, STATUSES, 'Disponibilidad', 'statusAllBtn', v => v.map(x => STATUS_LABELS[x] || x).join(', '));
   faceta(selectedSegments, SEGMENTS, 'Segmento', 'segmentAllBtn', v => v.join(', '));
@@ -4156,9 +4160,11 @@ function renderBrandList(){
 function updateBrandBtnLabel(){
   const btn = document.getElementById('brandDropdownBtn');
   const n = selectedBrands.size, total = BRANDS.length;
-  if(n===0) btn.innerHTML = 'Ninguna marca elegida <span>▾</span>';
-  else if(n===total) btn.innerHTML = 'Todas las marcas ('+total+') <span>▾</span>';
+  if(n===0) btn.innerHTML = 'Todas las marcas ('+total+') <span>▾</span>';
+  else if(n===1) btn.innerHTML = simEsc([...selectedBrands][0])+' <span>▾</span>';
   else btn.innerHTML = n+' de '+total+' marcas <span>▾</span>';
+  document.getElementById('brandAllBtn').hidden = !n;
+  document.getElementById('brandAyuda').hidden = !!n;
 }
 renderBrandList();
 updateBrandBtnLabel();
@@ -4170,10 +4176,6 @@ brandList.addEventListener('change', e=>{
   renderModelList();
 });
 document.getElementById('brandAllBtn').addEventListener('click', ()=>{
-  selectedBrands = new Set(BRANDS);
-  renderBrandList(); updateBrandBtnLabel(); renderModelList();
-});
-document.getElementById('brandNoneBtn').addEventListener('click', ()=>{
   selectedBrands = new Set();
   renderBrandList(); updateBrandBtnLabel(); renderModelList();
 });
@@ -6171,7 +6173,7 @@ function sincronizarSeleccion(){
   if (autos.length) simFijar(autos);
   else {
     // Se rellenan, no se reemplazan: cada fila de filtros escucha su conjunto original (buildFacetRow).
-    selectedBrands = new Set(BRANDS);
+    selectedBrands = new Set();
     [[selectedSegments, SEGMENTS], [selectedBodies, BODIES], [selectedProps, PROPS], [selectedTracs, TRACS], [selectedSeats, SEATS],
      [selectedStatus, STATUSES], [selectedGrupos, GRUPOS]].forEach(([set, todos]) => { set.clear(); todos.forEach(x => set.add(x)); });
     CARS.forEach((_, i) => modelChecked.set(i, true));

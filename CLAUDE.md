@@ -315,6 +315,10 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   mano, lo elegido **sigue a los filtros** (`panelSigueFiltros`, en `renderModelList`): elegir una marca o un presupuesto tilda los que quedan,
   y sin ningún filtro no queda ninguno. Tildar o destildar un modelo, «Todos», «Ninguno» o Similares cortan el seguimiento. Cerrar sin comparar
   no cambia la tabla.
+  **Las marcas también arrancan sin tildar** (2026-12-10, pedido de Mati: había que tocar «Ninguna» antes de elegir una): sin tildar ninguna
+  entran todas (`selectedBrands` vacío; `matchesFacets` y `simHabilitar` lo respetan), el botón dice «Todas las marcas (57)», una ayuda lo
+  explica y «Destildar todas» (`#brandAllBtn`) aparece cuando hay alguna tildada. Ya no hay «Todas» ni «Ninguna». La lista es compacta: cada
+  marca ocupa 38 px (antes 46) y el logo mide 24 px (antes 12). Los demás filtros del panel siguen arrancando con todo tildado.
 - **Presupuesto** en el selector: rango en USD sobre `PRECIO_CMP`, con su equivalente en pesos a la
   vista. Los autos sin ningún precio publicado entran por defecto (tilde aparte): no esconder un auto
   porque falte el dato.
