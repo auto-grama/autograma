@@ -31,7 +31,7 @@ case "${1:-}" in
   ""|--ahora) ;;          # --ahora se acepta por compatibilidad: toda corrida es completa
   *)          print -u2 "uso: $0 [--ahora]"; exit 2 ;;
 esac
-REPO="/Users/mgorganchian/Projects/autolofy"
+REPO="/Users/mgorganchian/Projects/autograma"
 LOG="$REPO/.chequeo-diario.log"
 SITIO="https://autograma.vercel.app/"
 UA='autolofy-comparativo/1.0 (https://github.com/auto-grama/autograma)'

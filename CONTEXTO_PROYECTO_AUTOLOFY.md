@@ -326,7 +326,7 @@ Longitud/Ancho/Alto/Distancia entre ejes → Volumen de baúl → Número de asi
 
 ## 9. Entorno en la máquina local
 
-El repo de Autolofy tiene que tener su **propio `.git` independiente**: la carpeta padre es un repo Git de otro proyecto. Verificar con `git rev-parse --show-toplevel`, que debe devolver la carpeta del proyecto (`~/Projects/autolofy`). Si devuelve la carpeta padre, **avisar antes de commitear**, no asumir.
+El repo de Autolofy tiene que tener su **propio `.git` independiente**: la carpeta padre es un repo Git de otro proyecto. Verificar con `git rev-parse --show-toplevel`, que debe devolver la carpeta del proyecto (`~/Projects/autograma`). Si devuelve la carpeta padre, **avisar antes de commitear**, no asumir.
 
 Hay otros proyectos sin relación en la misma máquina — no tocar. El detalle está en `CONTEXTO_LOCAL_PRIVADO.md` (fuera de Git).
 
