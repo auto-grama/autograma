@@ -62,7 +62,8 @@ async function medir(page, url, W, H, recorte){
 
 (async () => {
   const archivos = fs.readdirSync(DIR).filter(f => /\.(svg|png)$/i.test(f) && (!SOLO.length || SOLO.includes(f))).sort();
-  const b = await chromium.launch();
+  // El Chrome instalado, como la suite (channel: 'chrome'): en GitHub no está el navegador propio de Playwright.
+  const b = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch());
   const page = await b.newPage();
   const conMargen = [];
   for (const f of archivos){
