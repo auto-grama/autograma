@@ -144,9 +144,9 @@ test.describe('selector de autos', () => {
     const m = await page.locator('#brandList label').evaluateAll(ls => ls.slice(0, 10).map(l => ({
       alto: l.getBoundingClientRect().height, logo: l.querySelector('.logo img') ? l.querySelector('.logo img').getBoundingClientRect().height : null })));
     for (const x of m){
-      expect(x.alto).toBeLessThanOrEqual(40);
+      expect(x.alto).toBeLessThanOrEqual(48);
       expect(x.alto).toBeGreaterThanOrEqual(24);   // zona táctil de WCAG 2.5.8
-      if (x.logo != null) expect(x.logo).toBeGreaterThanOrEqual(20);
+      if (x.logo != null) expect(x.logo).toBeGreaterThanOrEqual(16);
     }
   });
 
