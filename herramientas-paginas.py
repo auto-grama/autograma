@@ -63,26 +63,33 @@ LOGO_BARRA = _logo_barra()
 BARRA_CSS = ('.barra{border-bottom:1px solid var(--line)}'
              '.barra-in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px}'
              '.barra-marca{display:flex;flex-shrink:0}.barra-marca svg{display:block;height:36px;width:auto}'
-             '.lg-t{fill:var(--ink)}.lg-v{fill:var(--accent)}'
+             '.lg-t{fill:var(--ink)}.lg-v{fill:var(--logo-verde)}'
              '.barra nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}'
-             '.barra a{text-decoration:none}.barra nav a{color:var(--ink2)}.barra nav a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}'
-             '.barra-vistas a{padding:4px 0}.barra-gral{margin-left:auto}.barra-mas{display:none}'
+             '.barra a{text-decoration:none}.barra nav a{color:var(--ink2)}.barra nav a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--accent)}'
+             '.barra-vistas a{padding:6px 0;font-weight:600}.barra-gral{margin-left:auto}.barra-mas{display:none}'
              # En el celular (2026-11-29, como #barra de index.html): logo y «Más» en una fila, las pestañas debajo; «Más» abre lo general.
              '@media (max-width:640px){.barra-in{gap:6px 16px;position:relative}.barra-vistas{order:3;flex-basis:100%;font-size:1rem}'
              '.barra .barra-gral{display:none}.barra-mas{display:block;margin-left:auto}'
-             '.barra-mas summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:4px;font-size:1rem}'
+             '.barra-mas summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:8px;font-size:1rem}'
              '.barra-mas summary::-webkit-details-marker{display:none}.barra-mas summary::after{content:"";margin-left:8px;border:5px solid transparent;border-top-color:currentColor;transform:translateY(3px)}'
              '.barra-mas[open] summary::after{transform:translateY(-2px) rotate(180deg)}'
-             '.barra-mas nav{position:absolute;right:16px;top:100%;z-index:10;flex-direction:column;gap:0;min-width:12rem;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 0}'
-             '.barra-mas nav a{display:block;padding:12px 16px;font-size:1rem}.barra-mas nav a[aria-current]{box-shadow:inset 3px 0 0 var(--accent)}}')
-# Títulos en Barlow Condensed, como el sitio (quinta pasada, 2026-11-29). Solo esa letra: la @font-face pesa unos 20 KB y
-# cada página pesa unos 30; las cinco de index.html (105 KB) triplicaban cada una de las ~700 páginas. El texto sigue
-# con la letra del sistema.
-def _fuente_titulos():
-    s = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
-    m = re.search(r"@font-face\{font-family:'Barlow Condensed';[^}]*\}", s)
-    return m.group(0) + "h1,h2{font-family:'Barlow Condensed','Arial Narrow',Arial,sans-serif;font-weight:700}" if m else ''
-BARRA_CSS = _fuente_titulos() + BARRA_CSS
+             '.barra-mas nav{position:absolute;right:16px;top:100%;z-index:10;box-shadow:0 8px 24px rgb(0 0 0 / .25);flex-direction:column;gap:0;min-width:12rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 0}'
+             '.barra-mas nav a{display:block;padding:12px 16px;font-size:1rem}.barra-mas nav a[aria-current]{box-shadow:none;background:var(--paper)}}')
+# Base de todas las páginas generadas (2027-01-01, «Carta de colores»): los mismos colores, la misma letra y las mismas placas que
+# index.html. La letra va en un archivo aparte (/fuentes/archivo.woff2, la misma que index.html lleva embebida): embebida en cada una de
+# las ~700 páginas sumaría unos 70 KB por página. Si no llega, queda la letra del sistema.
+PLACAS = {'ice': '#D5D2CB', 'mhev': '#D3CDE0', 'hev': '#C9BDEB', 'phev': '#B3C0F5', 'ev': '#A5DDF2'}
+BASE_CSS = ("@font-face{font-family:Archivo;font-weight:400 700;font-stretch:75% 125%;font-display:swap;src:url(/fuentes/archivo.woff2) format('woff2')}"
+            ':root{--paper:#ECEFF7;--surface:#fff;--ink:#131A2E;--ink2:#414B66;--line:#CBD2E4;--accent:#2347E0;--sobre-accent:#fff;--link:#1F3FC9;--logo-verde:#00843D;color-scheme:light}'
+            '@media (prefers-color-scheme:dark){:root{--paper:#0F1424;--surface:#181F34;--ink:#EEF1FA;--ink2:#B7BFD6;--line:#2B3552;--accent:#3D63FF;--link:#A3B6FF;--logo-verde:#2FA866;color-scheme:dark}}'
+            'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}@media screen and (max-width:640px){html{font-size:115%}}'
+            'body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}'
+            'h1,h2{font-family:Archivo,system-ui,sans-serif;font-weight:700;font-stretch:108%}'
+            'table{font-stretch:88%}'
+            # La placa: el fondo blanco de la portada toma el color de la propulsión del auto.
+            '.placa{display:block;border-radius:12px;isolation:isolate;line-height:0}figure .placa img{background:none;mix-blend-mode:multiply;border-radius:12px}'
+            + ''.join(f'.p-{k}{{background:radial-gradient(ellipse 62% 60% at 50% 54%,rgb(255 255 255 / .62),rgb(255 255 255 / 0) 100%),{v}}}' for k, v in PLACAS.items()) + '@media print{.placa{background:none}}')
+placa = lambda car: 'placa p-' + (car['type'] if car['type'] in PLACAS else 'ice')
 # Esc cierra «Más» y devuelve el foco a su botón.
 BARRA_JS = ('<script>document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;'
             'document.querySelectorAll("details.barra-mas[open]").forEach(function(d){d.open=false;d.querySelector("summary").focus()})})</script>')
@@ -177,6 +184,24 @@ def service_llamados_html(slug, extra):
 GALERIA = {}
 
 
+# Las cinco placas de la portada (2027-01-01): la clave de colores del sitio, con el auto de la tabla más patentado de 2026 en cada
+# propulsión. Sale de la fila Patentamientos 2026: es un dato, no una recomendación.
+PLACA_TXT = [('ice', 'Nafta o diésel', 'ice', '0 0 12 16'), ('mhev', 'Mild-hybrid', 'hev', '0 0 21 16'), ('hev', 'Híbrido', 'hev', '0 0 21 16'),
+             ('phev', 'Enchufable', 'phev', '0 0 22 16'), ('ev', 'Eléctrico', 'ev', '0 0 11 16')]
+def placas_html(data, cars, slugs):
+    fila = next(r for c in data for r in c[1] if r[0] == 'Patentamientos 2026 (unidades)')
+    lis = []
+    for tipo, nombre, icono, caja in PLACA_TXT:
+        cand = [(numero(celda(fila[i + 1])[0]) or 0, -i) for i, c in enumerate(cars) if c['type'] == tipo]
+        n, i = max(cand, default=(0, 0)); i = -i
+        if not n: continue
+        sl = slugs[i]
+        lis.append(f'<li><a href="/?auto={sl}" data-p="{tipo}" data-placa="{sl}"><b><svg class="prop-icon" viewBox="{caja}" aria-hidden="true"><use href="#p-{icono}"/></svg>{nombre}</b>'
+                   f'<span class="placa-foto"><img src="fotos/med/{sl}.jpg{fv(sl)}" alt="" width="480" height="304"></span><small>{H.escape(cars[i]["name"])}</small></a></li>')
+    return ('<nav class="placas" aria-label="Qué dice cada color"><p>El color de fondo de cada auto dice cómo se mueve. Estos son los más patentados de 2026 de cada tipo.</p><ul>'
+            + ''.join(lis) + '</ul></nav>')
+
+
 def galeria_html(slug, nombre):
     """Las fotos 2 en adelante de un auto (la 1 es la portada, que va arriba), cada una con su vista y su crédito."""
     n = GALERIA.get('FOTOS_POR_AUTO', {}).get(slug, 0)
@@ -265,18 +290,15 @@ def pagina(i, data, car, slug, credito, colores, videos, vs=(), extra=None, ver=
 {'' if ver else f'<link rel="alternate" type="application/rss+xml" title="{e(nombre)}: cambios de precio y promociones" href="/autos/{slug}.xml">'}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>
-:root{{--paper:#EEF1EE;--ink:#17211D;--ink2:#4B5A53;--line:#C9D4CE;--accent:#00843D;--sobre-accent:#fff;--link:#006B32}}
-@media (prefers-color-scheme:dark){{:root{{--paper:#141B18;--ink:#E4EAE6;--ink2:#9DB3A8;--line:#2E3A35;--accent:#3FB57A;--sobre-accent:#0B110E;--link:#5FD08E}}}}
-html{{-webkit-text-size-adjust:100%;text-size-adjust:100%}} @media screen and (max-width:640px){{html{{font-size:115%}}}}
-body{{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+{BASE_CSS}
 main{{max-width:880px;margin:0 auto;padding:16px}}
-a{{color:var(--link)}} h1{{font-size:2rem;line-height:1.1;margin:8px 0 4px;text-wrap:balance}}
-.sub{{color:var(--ink2);margin:0 0 12px}} figure{{margin:0}} figure img{{width:100%;height:auto;background:#fff;border-radius:2px}}
-figcaption{{font-size:.75rem;color:var(--ink2)}} .galeria{{display:grid;gap:14px;margin:18px 0}} .galeria h2{{margin:0}} .cta{{display:inline-block;margin:12px 0;padding:8px 14px;border-radius:4px;background:var(--accent);color:var(--sobre-accent);text-decoration:none;font-weight:600}}
-h2{{font-size:1.15rem;margin:24px 0 6px;border-bottom:2px solid var(--ink)}} table{{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}}
+a{{color:var(--link)}} h1{{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.1;margin:8px 0 4px;text-wrap:balance}}
+.sub{{color:var(--ink2);margin:0 0 12px}} figure{{margin:0}} figure img{{width:100%;height:auto;background:#fff;border-radius:12px}}
+figcaption{{font-size:.75rem;color:var(--ink2)}} .galeria{{display:grid;gap:14px;margin:18px 0}} .galeria h2{{margin:0}} .cta{{display:inline-block;margin:12px 0;padding:11px 18px;border-radius:8px;background:var(--accent);color:var(--sobre-accent);text-decoration:none;font-weight:600}}
+h2{{font-size:1.15rem;margin:24px 0 6px;border-bottom:1px solid var(--line);padding-bottom:5px}} table{{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}}
 th,td{{text-align:left;vertical-align:top;padding:5px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}} th{{font-weight:500;width:42%;color:var(--ink2)}}
 td small{{display:block;font-size:.75rem;color:var(--ink2)}} .colores{{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}}
-.colores li{{border:1px solid var(--line);border-radius:3px;padding:2px 8px}}
+.colores li{{border:1px solid var(--line);border-radius:6px;padding:3px 9px}}
 .muestra{{display:inline-block;width:.9em;height:.9em;border-radius:50%;border:1px solid var(--line);vertical-align:-.1em;margin-right:5px}}
 .vs{{padding-left:18px}} .vs li{{margin:3px 0}} .videos{{padding-left:18px}} .videos li{{margin:4px 0}} .videos small{{display:block;color:var(--ink2)}} .nota,footer{{font-size:.8rem;color:var(--ink2)}}
 {BARRA_CSS}
@@ -285,7 +307,7 @@ td small{{display:block;font-size:.75rem;color:var(--ink2)}} .colores{{list-styl
 <p class="sub"><a href="/">Inicio</a> / {e(car['brand'])}{f' / <a href="/autos/{slug}">{e(car["name"])}</a>' if ver else ''}</p>
 <h1>{e(nombre)}</h1>
 <p class="sub">{e(tipo.capitalize())}, {e(car.get('body', ''))}. {e(ESTADO.get(car['status'], ''))}. Precio de lista: {e(precio)}.</p>
-{f'<p>{e(ver["intro"])}</p>' if ver else ''}<figure><img src="{img_auto(slug)}" alt="{e(car['name'] if ver else nombre)}" width="900" height="570">{f'<figcaption>{e(("Las fotos son de la " + car["name"] + ", la versión de la tabla. " if ver else "") + credito)}</figcaption>' if credito else ''}</figure>
+{f'<p>{e(ver["intro"])}</p>' if ver else ''}<figure><span class="{placa(car)}"><img src="{img_auto(slug)}" alt="{e(car['name'] if ver else nombre)}" width="900" height="570"></span>{f'<figcaption>{e(("Las fotos son de la " + car["name"] + ", la versión de la tabla. " if ver else "") + credito)}</figcaption>' if credito else ''}</figure>
 <a class="cta" href="{f'/?autos={slug}~{ver["sufijo"]}' if ver else f'/?auto={slug}'}">Compararlo con otros autos</a>
 {galeria_html(slug, car["name"])}
 {f'<p class="nota">Los colores, el service oficial, los llamados a revisión, las reseñas en video y las comparaciones están en <a href="/autos/{slug}">la página del {e(car["name"])}</a>.</p>' if ver else f'<p class="nota">Para enterarte cuando cambie su precio o salga una promoción, sumá <a href="/autos/{slug}.xml">su RSS</a> a tu lector de noticias.</p>'}
@@ -348,11 +370,8 @@ def novedades(cars, slugs):
 <link rel="canonical" href="{SITIO}/novedades">
 <link rel="alternate" type="application/rss+xml" title="Novedades" href="/novedades.xml">
 <style>
-:root{{--paper:#EEF1EE;--ink:#17211D;--ink2:#4B5A53;--line:#C9D4CE;--accent:#00843D;--sobre-accent:#fff;--link:#006B32}}
-@media (prefers-color-scheme:dark){{:root{{--paper:#141B18;--ink:#E4EAE6;--ink2:#9DB3A8;--line:#2E3A35;--accent:#3FB57A;--sobre-accent:#0B110E;--link:#5FD08E}}}}
-html{{-webkit-text-size-adjust:100%;text-size-adjust:100%}} @media screen and (max-width:640px){{html{{font-size:115%}}}}
-body{{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
-main{{max-width:760px;margin:0 auto;padding:16px}} a{{color:var(--link)}} h1{{font-size:2rem;line-height:1.1;margin:8px 0;text-wrap:balance}}
+{BASE_CSS}
+main{{max-width:760px;margin:0 auto;padding:16px}} a{{color:var(--link)}} h1{{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.1;margin:8px 0;text-wrap:balance}}
 .sub{{color:var(--ink2);margin:0 0 16px}} ol{{list-style:none;margin:0;padding:0}}
 li{{border-bottom:1px solid var(--line);padding:10px 0}} time{{font-size:.8rem;color:var(--ink2)}}
 h2{{font-size:1.05rem;margin:2px 0}} p{{margin:2px 0}}
@@ -471,7 +490,7 @@ def pagina_vs(a, b, data, cars, slugs, creditos):
             td = lambda t, n: f'<td>{e(t)}' + (f'<small>{e(n)}</small>' if n else '') + '</td>'
             trs.append(f'<tr><th scope="row">{e(f[0])}</th>{td(ta, na)}{td(tb, nb)}</tr>')
         if trs: difs.append(f'<tr class="cat"><th colspan="3" scope="colgroup">{e(cat)}</th></tr>' + ''.join(trs))
-    fig = lambda k: (f'<figure><img src="{img_auto(slugs[k])}" alt="{e(cars[k]["name"])}" width="900" height="570">'
+    fig = lambda k: (f'<figure><span class="{placa(cars[k])}"><img src="{img_auto(slugs[k])}" alt="{e(cars[k]["name"])}" width="900" height="570"></span>'
                      f'<figcaption><b>{e(cars[k]["name"])}</b>' + (f'<br>{e(creditos[k])}' if creditos[k] else '') + '</figcaption></figure>')
     return f'''<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/marca/icono-oscuro.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Autograma">
@@ -482,16 +501,13 @@ def pagina_vs(a, b, data, cars, slugs, creditos):
 <meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITIO}{img_auto(slugs[a]) if tiene_foto(slugs[a]) else '/og.jpg'}">
 <style>
-:root{{--paper:#EEF1EE;--ink:#17211D;--ink2:#4B5A53;--line:#C9D4CE;--accent:#00843D;--sobre-accent:#fff;--link:#006B32}}
-@media (prefers-color-scheme:dark){{:root{{--paper:#141B18;--ink:#E4EAE6;--ink2:#9DB3A8;--line:#2E3A35;--accent:#3FB57A;--sobre-accent:#0B110E;--link:#5FD08E}}}}
-html{{-webkit-text-size-adjust:100%;text-size-adjust:100%}} @media screen and (max-width:640px){{html{{font-size:115%}}}}
-body{{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
+{BASE_CSS}
 main{{max-width:880px;margin:0 auto;padding:16px}}
-a{{color:var(--link)}} h1{{font-size:2rem;line-height:1.1;margin:8px 0 4px;text-wrap:balance}}
+a{{color:var(--link)}} h1{{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.1;margin:8px 0 4px;text-wrap:balance}}
 .sub{{color:var(--ink2);margin:0 0 12px}} .fotos{{display:grid;grid-template-columns:1fr 1fr;gap:10px}} figure{{margin:0}}
-figure img{{width:100%;height:auto;background:#fff;border-radius:2px}} figcaption{{font-size:.75rem;color:var(--ink2)}} figcaption b{{color:var(--ink);font-size:.9rem}}
-.cta{{display:inline-block;margin:12px 0;padding:8px 14px;border-radius:4px;background:var(--accent);color:var(--sobre-accent);text-decoration:none;font-weight:600}}
-h2{{font-size:1.15rem;margin:24px 0 6px;border-bottom:2px solid var(--ink)}} table{{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}}
+figure img{{width:100%;height:auto;background:#fff;border-radius:12px}} figcaption{{font-size:.75rem;color:var(--ink2)}} figcaption b{{color:var(--ink);font-size:.9rem}}
+.cta{{display:inline-block;margin:12px 0;padding:11px 18px;border-radius:8px;background:var(--accent);color:var(--sobre-accent);text-decoration:none;font-weight:600}}
+h2{{font-size:1.15rem;margin:24px 0 6px;border-bottom:1px solid var(--line);padding-bottom:5px}} table{{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}}
 th,td{{text-align:left;vertical-align:top;padding:5px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}} th{{font-weight:500;width:34%;color:var(--ink2)}}
 thead th{{color:var(--ink);font-weight:700}} tr.cat th{{color:var(--ink);font-weight:700;padding-top:14px}}
 td small{{display:block;font-size:.75rem;color:var(--ink2)}} .nota,footer{{font-size:.8rem;color:var(--ink2)}}
@@ -523,12 +539,9 @@ def quien():
 <meta name="description" content="Un comparativo hecho por un particular, sin relación comercial con marcas ni concesionarios: por qué existe y cómo se arman los datos.">
 <link rel="canonical" href="{SITIO}/quien-hace-esto">
 <style>
-:root{{--paper:#EEF1EE;--ink:#17211D;--ink2:#4B5A53;--line:#C9D4CE;--accent:#00843D;--sobre-accent:#fff;--link:#006B32}}
-@media (prefers-color-scheme:dark){{:root{{--paper:#141B18;--ink:#E4EAE6;--ink2:#9DB3A8;--line:#2E3A35;--accent:#3FB57A;--sobre-accent:#0B110E;--link:#5FD08E}}}}
-html{{-webkit-text-size-adjust:100%;text-size-adjust:100%}} @media screen and (max-width:640px){{html{{font-size:115%}}}}
-body{{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}}
-main{{max-width:680px;margin:0 auto;padding:16px}} a{{color:var(--link)}} h1{{font-size:2rem;line-height:1.1;margin:8px 0 12px;text-wrap:balance}}
-h2{{font-size:1.15rem;margin:24px 0 6px;border-bottom:2px solid var(--ink)}} .sub{{color:var(--ink2);margin:0 0 12px}} ul{{padding-left:20px}} li{{margin:4px 0}}
+{BASE_CSS}
+main{{max-width:680px;margin:0 auto;padding:16px}} a{{color:var(--link)}} h1{{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.1;margin:8px 0 12px;text-wrap:balance}}
+h2{{font-size:1.15rem;margin:24px 0 6px;border-bottom:1px solid var(--line);padding-bottom:5px}} .sub{{color:var(--ink2);margin:0 0 12px}} ul{{padding-left:20px}} li{{margin:4px 0}}
 {BARRA_CSS}
 </style>{CLARITY}</head><body>{barra('Quién hace esto')}<main>
 <p class="sub"><a href="/">Inicio</a> / Quién hace esto</p>
@@ -668,6 +681,7 @@ def generar():
     cats = ('<button type="button" class="cat-btn active" data-cat="all">Todas</button>' +
             ''.join(f'<button type="button" class="cat-btn" data-cat="{i}">{H.escape(c[0])}</button>' for i, c in enumerate(data) if i != cat_precio))
     s = re.sub(r'(<!-- cats:inicio[^>]*-->).*?(<!-- cats:fin -->)', lambda m: m.group(1) + cats + m.group(2), s, flags=re.S)
+    s = re.sub(r'(<!-- placas:inicio[^>]*-->).*?(<!-- placas:fin -->)', lambda m: m.group(1) + placas_html(data, cars, slugs) + m.group(2), s, flags=re.S)
     # Resumen de la red oficial por marca (2026-10-10), para mostrar talleres sin bajar los 440 KB de
     # concesionarios.json en la portada. Una marca cuya red no distingue el taller lleva talleres: null.
     red = red_oficial()

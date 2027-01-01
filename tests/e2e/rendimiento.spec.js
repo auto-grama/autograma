@@ -1,6 +1,6 @@
 // Rendimiento al cargar (2026-11-26, auditoría con Impeccable). La vista Tabla saltaba 0,73 de CLS en la computadora: los botones de
 // categorías los creaba el script después del primer pintado y empujaban la tabla (y el pie, que se veía porque el cuerpo estaba
-// vacío), y la letra Barlow reacomodaba esos botones al llegar. Ahora los botones vienen en el HTML (los escribe herramientas-paginas.py),
+// vacío), y la letra embebida reacomodaba esos botones al llegar. Ahora los botones vienen en el HTML (los escribe herramientas-paginas.py),
 // se muestran cuando la letra está lista y el cuerpo ocupa la pantalla mientras el script arma las filas.
 const { test, expect } = require('@playwright/test');
 const { vigilarErrores } = require('./helpers');
