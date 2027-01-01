@@ -153,7 +153,7 @@ test('textos de la quinta pasada', async () => {
   expect(new Set(flechas)).toEqual(new Set(['Foto anterior', 'Foto siguiente']));
 });
 
-test('las páginas generadas usan Barlow Condensed en los títulos', async ({ page }) => {
+test('las páginas generadas usan Archivo en los títulos', async ({ page }) => {
   await page.goto('/autos/byd-song-pro.html');
-  expect(await page.locator('h1').evaluate(e => getComputedStyle(e).fontFamily)).toContain('Barlow Condensed');
+  expect(await page.locator('h1').evaluate(e => getComputedStyle(e).fontFamily)).toContain('Archivo');
 });

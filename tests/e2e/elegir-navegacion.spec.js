@@ -17,7 +17,7 @@ test('en la computadora, el encabezado sigue los bordes de la columna de Ayudame
   for (const ancho of [1024, 1440, 1920]) {
     await page.setViewportSize({ width: ancho, height: 900 });
     await page.goto('/index.html');
-    const titulo = await caja(page, '#elegirTitulo'), logo = await caja(page, '.barra-marca'), herr = await caja(page, '.herr-gral');
+    const titulo = await caja(page, '.elegir-preg'), logo = await caja(page, '.barra-marca'), herr = await caja(page, '.herr-gral');
     expect(Math.abs(logo.l - titulo.l), `logo a ${ancho} px`).toBeLessThanOrEqual(1);
     expect(Math.abs(herr.r - titulo.r), `botones a ${ancho} px`).toBeLessThanOrEqual(1);
     const medio = (titulo.l + titulo.r) / 2;

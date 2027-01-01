@@ -24,7 +24,7 @@
       ]
     },
     {
-      "source": "/(fotos|logos)/(.*)",
+      "source": "/(fotos|logos|fuentes)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

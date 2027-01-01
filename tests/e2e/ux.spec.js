@@ -212,11 +212,11 @@ test.describe('modo oscuro', () => {
     await abrir(page);
     const fondo = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     const oscuro = await fondo();
-    expect(oscuro).not.toBe('rgb(238, 241, 238)');
+    expect(oscuro).not.toBe('rgb(236, 239, 247)');
     await abrirGeneral(page); await page.click('#temaBtn');
-    await expect.poll(fondo).toBe('rgb(238, 241, 238)');
+    await expect.poll(fondo).toBe('rgb(236, 239, 247)');
     await page.reload();
-    await expect.poll(fondo).toBe('rgb(238, 241, 238)');           // quedó guardado
+    await expect.poll(fondo).toBe('rgb(236, 239, 247)');           // quedó guardado
   });
 });
 

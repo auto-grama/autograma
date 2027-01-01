@@ -57,7 +57,7 @@ El 2026-10-29 (pedido de Mati) se sumaron **73 de los 100 modelos más patentado
 Todo vive en un único `index.html` autocontenido: sin CSS, JS ni imágenes externas.
 Ese principio es deliberado — **no agregar dependencias externas ni partir el
 archivo.** Las únicas excepciones, servidas junto a la página y bajadas cuando hacen
-falta: `fotos/` (con `fotos/mini/`, las miniaturas del encabezado), `logos/`, `og.jpg`, `apple-touch-icon.png`, `manifest.webmanifest` y sus `icono-*.png`,
+falta: `fuentes/` (la letra de las páginas generadas), `fotos/` (con `fotos/mini/`, las miniaturas del encabezado), `logos/`, `og.jpg`, `apple-touch-icon.png`, `manifest.webmanifest` y sus `icono-*.png`,
 `fichas-fuentes.tsv`, `logos-fuentes.tsv`, `concesionarios.json`, `versiones.json` (ver «Versiones de cada modelo») y `/api/dolar` (la cotización del
 día, del mismo sitio; ver "Precios en pesos y dólar BNA").
 **Excepción de JS externo: Microsoft Clarity** (2026-11-04, decisión de Mati): el script de
@@ -434,8 +434,8 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   pasa por encima (`hover:hover`) o con el foco del teclado, nunca al tocar, y elegir una opción lo cierra; en el celular la ayuda del
   deslizador va detrás de un «?» (`.presu-ayuda-btn`); «Empezar de nuevo» se muestra solo si hay alguna respuesta. **Concesionarios:** filtros
   en grilla y el segundo desplegable se llama «Tu provincia» («Tu partido o departamento»). En la Tabla, un auto sin video reserva el lugar del
-  botón (`.th-video-vacio`, invisible). Las páginas que arma `herramientas-paginas.py` usan Barlow Condensed en `h1` y `h2` (solo esa
-  `@font-face`, ~20 KB por página; las cinco de `index.html` triplicaban cada una de las ~700 páginas). Textos: «Dónde flojea», «Similares para
+  botón (`.th-video-vacio`, invisible). Las páginas que arma `herramientas-paginas.py` usan desde el 2027-01-01 la letra
+  Archivo del archivo compartido `/fuentes/archivo.woff2` (ver «Diseño: carta de colores»). Textos: «Dónde flojea», «Similares para
   comparar», «Buscar una característica…», «Todavía no hay una foto de esta versión…», estados largos «Todavía no se lanzó en Argentina» y
   «Ya no se vende» (cortos «No lanzado» y «Discontinuado»; las páginas generadas usan los largos), el error de la red de concesionarios
   pide recargar y su estado vacío dice qué probar. `revisiones-29-11.spec.js` y `pulido.spec.js`.
@@ -663,7 +663,7 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
 - **Página de cada auto** (`?auto=slug`): lee `fichas-fuentes.tsv` del propio sitio para
   los links a fuentes oficiales. **No renombrar ni mover ese archivo** (lo sirve Vercel).
 - `og.jpg` (vista previa al compartir) se genera con fotos oficiales sin créditos de Commons: `node herramientas-og.js` (logo de
-  Autograma de `marca/`, la Barlow embebida en `index.html` y 8 portadas oficiales; se niega a usar una de Commons).
+  Autograma de `marca/`, la Archivo embebida en `index.html` y 8 portadas oficiales, cada una sobre la placa de su propulsión; se niega a usar una de Commons).
 
 ## Patentamientos, choques, historial y novedades (2026-10-08)
 
@@ -1114,23 +1114,28 @@ sí quedan en inglés, porque no muestran la palabra. Se coló con `YES` dos vec
   `tests/e2e/logos.spec.js` falla si un logo no está anotado, si un SVG trae scripts o
   recursos externos, o si alguno queda roto en pantalla.
 
-## Diseño: ficha técnica oficial (2026-10-04)
+## Diseño: carta de colores (2027-01-01)
 
-Rediseño con la skill frontend-design, dirección elegida por el usuario. Para no deshacerlo:
-- **Tipografía**: Barlow (texto), Barlow Semi Condensed (tabla y números, cifras
-  tabulares), Barlow Condensed (títulos, nombres de autos, categorías). **Embebidas en
-  base64** al principio del `<style>`: no cargar Google Fonts (el archivo es autocontenido).
-- **Color**: papel frío `--paper`, tinta `--byd-blue-dark` (el nombre es histórico) y la
-  escala A–E de la etiqueta de eficiencia (`--etq-a`…`--etq-e`) **solo para codificar
-  información**: percentil (`.pct.n0`…`n4`) y origen del dato. Nada de colores fijos nuevos.
-- **Lo memorable es la franja de origen** a la izquierda de cada celda: ámbar = otro
-  mercado o prensa (EXT), gris azulado = aclaración (NOTE), rayado = sin dato (NR). Los
-  emojis 🔶 ℹ️ ya no se usan; el texto para lectores de pantalla va en `.sr`, anclado a su
-  celda (un `.sr` suelto estiró la página a 15.000 px en el celular: lo cubre un test).
-- **Sin chrome de plantilla**: nada de emojis en botones ni títulos, etiquetas en
-  mayúsculas, separadores "·" en textos de estado, ni flechas "➜". Radios por jerarquía
-  (3px chips, 4px botones, 6px paneles, 2px fotos); ranking y ficha como planilla con
-  reglas, no tarjetas con sombra.
+Rediseño de todo el sitio (reemplaza la «ficha técnica oficial» del 2026-10-04). Para no deshacerlo:
+- **El color dice cómo se mueve el auto.** Cada auto va sobre una **placa** del color de su propulsión (`--p-ice` gris, `--p-mhev`
+  lavanda, `--p-hev` lila, `--p-phev` azul, `--p-ev` celeste), igual en todo el sitio y en los dos temas: Tabla, Ranking, Ayudame a
+  elegir, ficha, zoom, `autos/` y `comparar/`. El color sale de `data-p` (`propDe(slug)`, el `type` de `CARS`). La portada
+  (`data-k="0"`) viene sobre blanco y toma el color con `mix-blend-mode:multiply`; por eso **una portada nueva tiene que tener fondo
+  blanco**. Las demás fotos van como son. Las placas no aparecen al imprimir.
+- **Verde y rojo, solo para mejor y peor**; ámbar, para el dato de otro mercado. Lo que se toca es azul (`--byd-blue`, `--link`) y lo
+  elegido es un tinte (`--sel-bg`, `--sel-borde`). El verde del logo es `--logo-verde` y no cambia. Ningún color fijo nuevo en el CSS.
+  Donde este archivo dice «verde de acción», hoy es azul.
+- **Tipografía**: Archivo variable (ancho 75 a 125, peso 400 a 700) para todo; cambia el ancho y no la familia: `--an-titulo`,
+  `--an-tabla`. En `index.html` va **embebida en base64**; las páginas generadas usan `/fuentes/archivo.woff2` (el mismo archivo, con su
+  licencia al lado). No cargar Google Fonts.
+- **Las cinco placas del inicio** (`.placas`, entre `<!-- placas:inicio -->` y `<!-- placas:fin -->`) son la clave de los colores: el auto
+  más patentado de 2026 de cada propulsión. Las escribe `herramientas-paginas.py` (`placas_html()`) desde `DATA`. No son sugerencias:
+  Ayudame a elegir sigue sin sugerir nada hasta tener las tres respuestas clave.
+- **Ranking**: desde 900 px los criterios van en una columna a la izquierda (`.rk-marco`); en el celular siguen en el desplegable.
+- **La franja de origen** a la izquierda de cada celda sigue: ámbar = EXT, gris azulado = NOTE, rayado = NR. El texto para lectores de
+  pantalla va en `.sr`, anclado a su celda (un `.sr` suelto estiró la página a 15.000 px en el celular: lo cubre un test).
+- **Sin chrome de plantilla**: nada de emojis (tampoco en las notas del pie), etiquetas en mayúsculas, separadores «·» en textos de
+  estado ni flechas «➜» en botones. Las pestañas son texto con subrayado; ranking y ficha son planillas con reglas, no tarjetas con sombra.
 
 ## Editar `DATA`
 
